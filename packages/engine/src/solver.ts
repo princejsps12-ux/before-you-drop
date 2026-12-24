@@ -36,7 +36,12 @@ export interface Solution {
   /** Actions with no allowed date that respects the student's limits. */
   rejected: RejectedOption[];
   /** What the student was about to do, priced for today. null if nothing was named. */
-  idea: { outcome: Outcome; brokenLimits: string[] } | null;
+  idea: {
+    outcome: Outcome;
+    brokenLimits: string[];
+    /** The same action on its cheapest allowed date, with its place in the ranking. null if no date is allowed. */
+    ranked: RankedOption | null;
+  } | null;
   /** Every action on every allowed date. */
   optionsChecked: number;
 }
@@ -210,8 +215,13 @@ export function solve(scenario: Scenario): Solution {
     const dropIds = student.classes.map((c) => c.id).filter((id) => student.thinkingOfDropping.includes(id));
     const kind = dropIds.length === student.classes.length ? 'withdraw' : 'drop';
     const outcome = evaluate({ kind, date: student.today, dropIds, addIds: [] });
-    const tooLate = !actions.has(actionKey(outcome.option));
-    idea = { outcome, brokenLimits: [...(tooLate ? ["the school's deadline has passed"] : []), ...brokenLimits(scenario, outcome)] };
+    const key = actionKey(outcome.option);
+    const tooLate = !actions.has(key);
+    idea = {
+      outcome,
+      ranked: ranked.find((r) => actionKey(r.outcome.option) === key) ?? null,
+      brokenLimits: [...(tooLate ? ["the school's deadline has passed"] : []), ...brokenLimits(scenario, outcome)],
+    };
   }
   return { best: ranked[0] ?? null, ranked, rejected, idea, optionsChecked: sum([...actions.values()].map((o) => o.length)) };
 }

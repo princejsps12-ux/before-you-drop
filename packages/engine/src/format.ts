@@ -55,12 +55,13 @@ function buckets(o: Outcome): string[] {
   ];
 }
 
-function table(options: readonly RankedOption[]): string[] {
+function table(options: readonly RankedOption[], idea: RankedOption | null): string[] {
   const head = `  ${'#'.padStart(2)}  ${'Option'.padEnd(42)} ${'Date'.padEnd(9)} ${cell('Cash now', 11)} ${cell('Future', 10)} ${cell('TOTAL', 10)}  ${cell('Loans*', 9)}`;
-  const rows = options.map(({ rank, outcome: o }) =>
-    `  ${String(rank).padStart(2)}  ${clip(o.title, 42)} ${when(o).padEnd(9)} ${cell(usd(o.cashLost.totalCents), 11)} ${cell(usd(o.futureRisk.totalCents), 10)} ${cell(usd(o.totalCostCents), 10)}  ${cell(usd(o.loanAccessLostCents), 9)}`,
-  );
-  return [head, `  ${'-'.repeat(head.length - 2)}`, ...rows, '  * Borrowing you could no longer use. This is not money lost, so it is not in the total.'];
+  const rows = options.map((r) => {
+    const { rank, outcome: o } = r;
+    return `${r === idea ? '>' : ' '} ${String(rank).padStart(2)}  ${clip(o.title, 42)} ${when(o).padEnd(9)} ${cell(usd(o.cashLost.totalCents), 11)} ${cell(usd(o.futureRisk.totalCents), 10)} ${cell(usd(o.totalCostCents), 10)}  ${cell(usd(o.loanAccessLostCents), 9)}`;
+  });
+  return [head, `  ${'-'.repeat(head.length - 2)}`, ...rows, '  * Borrowing you could no longer use. This is not money lost, so it is not in the total.', ...(idea && options.includes(idea) ? ['  > Your idea.'] : [])];
 }
 
 /** Shows the price of one action by date. Long day-by-day changes are shortened in the middle. */
@@ -74,7 +75,7 @@ function calendar(windows: readonly CostWindow[]): string[] {
   return [...windows.slice(0, 2).map(line), `  ... the price changes ${windows.length - 4} more times ...`, ...windows.slice(-2).map(line)];
 }
 
-const cite = ({ title, url }: Source): string => `      ${title}\n      ${url}`;
+const cite = ({ title, url }: Source): string => `${wrap(title, '      ')}\n      ${url}`;
 
 /** Turns a solved scenario into plain text. Every word comes from fixed templates, not from AI. */
 export function formatSolution({ student, school }: Scenario, solution: Solution, options: FormatOptions): string {
@@ -94,6 +95,13 @@ export function formatSolution({ student, school }: Scenario, solution: Solution
   if (idea) {
     section(`YOUR IDEA: ${idea.outcome.title} today`);
     out.push(...buckets(idea.outcome));
+    const later = idea.ranked?.outcome;
+    const waiting = later ? idea.outcome.totalCostCents - later.totalCostCents : 0;
+    if (later && waiting > 0) {
+      const only = later.option.kind === 'withdraw' ? ' This is only true if you really keep attending until then.' : '';
+      const text = `The date matters: the same step on ${niceDate(later.option.date)} costs ${usd(later.totalCostCents)}. Waiting saves ${usd(waiting)}.`;
+      out.push(strong(wrap(text + only, '  ')));
+    }
     if (idea.brokenLimits.length > 0) out.push(wrap(`Not possible within your limits: ${idea.brokenLimits.join('; ')}.`, '  '));
   }
 
@@ -110,23 +118,22 @@ export function formatSolution({ student, school }: Scenario, solution: Solution
     if (loanAccessLostCents > 0) {
       out.push(wrap(`Know this first: it is the cheapest, but you can borrow ${usd(loanAccessLostCents)} less this year.`, '  '));
     }
-    out.push('', '  Rules behind this result:');
-    for (const f of best.outcome.findings) out.push(wrap(f.reason, '    ', '  - '), cite(f.source));
-    for (const w of best.outcome.warnings) out.push(wrap(`Watch out: ${w.text}`, '    ', '  ! '), cite(w.source));
-
     const shown = ranked.slice(0, options.show);
     section(`RANKING (${ranked.length} actions, each on its cheapest date; ${solution.optionsChecked} options checked)`);
-    out.push(...table(shown));
+    out.push(...table(shown, idea?.ranked ?? null));
     if (shown.length < ranked.length) out.push(`  ${ranked.length - shown.length} more with --all.`);
 
     section('WHY EACH ONE WON OR LOST');
     for (const r of shown) out.push(wrap(`${r.outcome.title}. ${r.why}`, '      ', `  ${String(r.rank).padStart(2)}  `));
 
-    const ideaRanked = ranked.find((r) => r.outcome.title === idea?.outcome.title);
-    if (ideaRanked && ideaRanked.windows.length > 1) {
-      section(`HOW THE DATE CHANGES THE PRICE: ${ideaRanked.outcome.title}`);
-      out.push(...calendar(ideaRanked.windows));
+    if (idea?.ranked && idea.ranked.windows.length > 1) {
+      section(`HOW THE DATE CHANGES THE PRICE: ${idea.outcome.title}`);
+      out.push(...calendar(idea.ranked.windows));
     }
+
+    section('RULES BEHIND THE BEST OPTION');
+    for (const f of best.outcome.findings) out.push(wrap(f.reason, '    ', '  - '), cite(f.source));
+    for (const w of best.outcome.warnings) out.push(wrap(`Watch out: ${w.text}`, '    ', '  ! '), cite(w.source));
   }
 
   if (solution.rejected.length > 0) {

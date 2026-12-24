@@ -17,6 +17,11 @@ describe('printed report', () => {
     expect(text).toContain('You save $2,124.37');
     expect(text).toContain('not financial advice');
   });
+  it('puts the cheaper date next to the first idea', () => {
+    expect(print(maya).replace(/\s+/g, ' ')).toContain('the same step on Sep 15, 2026 costs $240. Waiting saves $2,124.37.');
+    expect(print(sam).replace(/\s+/g, ' ')).toContain('Waiting saves $787.32. This is only true if you really keep attending');
+    expect(print(jordan)).not.toContain('The date matters');
+  });
   it('warns when the cheapest option still cuts borrowing', () => {
     expect(print(jordan)).toContain('you can borrow $780 less this year');
     expect(print(jordan)).toContain('already has the lowest total cost');
@@ -44,6 +49,10 @@ describe('command', () => {
     expect(run('Maya')).toContain('BEST OPTION: Swap Chemistry');
     expect(JSON.parse(run('sam', '--json'))).toMatchObject({ best: { rank: 1 } });
     expect(run()).toContain('Usage');
+  });
+  it('can pretend it is another day', () => {
+    expect(run('maya', '--today', '2026-09-15')).toContain('TOTAL COST (1 + 2)                                    $240');
+    expect(() => run('maya', '--today', '2026-02-30')).toThrow(/Not a real YYYY-MM-DD date/);
   });
   it('fails clearly for an unknown student', () => {
     expect(() => run('nobody')).toThrow(/Unknown student "nobody"/);
