@@ -22,7 +22,8 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "check": "npm run typecheck && npm run lint && npm test"
+    "check": "npm run typecheck && npm run lint && npm test",
+    "video": "npm run release -w @before-you-drop/extension && node scripts/video/record.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -33,6 +34,7 @@
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "jiti": "^2.7.0",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.2"
