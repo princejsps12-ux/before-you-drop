@@ -8,9 +8,9 @@ The tool does not call any AI. Every dollar, date, ranking and sentence comes fr
 
 ## In building it: a lot
 
-All three phases were built with **Claude Code** (Anthropic, model Claude Opus 5.6) on 25 December 2026. Phase 1 is the engine. Phase 2 is the portal, the extension, the debt estimate and the email. Phase 3 is the fixes, the guided story, the design polish, the extension release and the documents for judges.
+All four phases were built with **Claude Code** (Anthropic, model Claude Opus 5.6) on 25 December 2026. Phase 1 is the engine. Phase 2 is the portal, the extension, the debt estimate and the email. Phase 3 is the fixes, the guided story, the design polish, the extension release and the documents for judges. Phase 4 is the demo video, the pictures and the text for Devpost.
 
-**Prince Pandey (the entrant)** chose the idea, the rules to cover, the project structure, the kinds of options, the three-bucket idea, the tests to require and the quality bar. For Phase 2 the entrant also chose the pages, the panel and its buttons, the privacy rules and the GradBuddy comparison. For Phase 3 the entrant found the confusing date and the missing name, asked for the check of the late-start Pell rule, and chose the story's steps and the order of the README. Prince gave all of this to the AI as written instructions.
+**Prince Pandey (the entrant)** chose the idea, the rules to cover, the project structure, the kinds of options, the three-bucket idea, the tests to require and the quality bar. For Phase 2 the entrant also chose the pages, the panel and its buttons, the privacy rules and the GradBuddy comparison. For Phase 3 the entrant found the confusing date and the missing name, asked for the check of the late-start Pell rule, and chose the story's steps and the order of the README. For Phase 4 the entrant chose the order, the length and the first line of the video, the pictures to take, and what the Devpost text must cover. Prince gave all of this to the AI as written instructions.
 
 **The AI** did the following from those instructions:
 
@@ -23,11 +23,14 @@ All three phases were built with **Claude Code** (Anthropic, model Claude Opus 5
 - put the portal online, after Prince asked for it, and tested the live site
 - read the sites of other tools, and wrote the fair comparison in the README
 - wrote the documents, this page included. The questions in `docs/FEEDBACK.md` have no answers, because nobody has been asked yet
+- wrote the video script and the Devpost text, filmed the live site with a program, and made the captions, cards and pictures
 - made the Git commits, which name the AI as co-author
+
+**Two things come from Prince and not from AI:** the voice in the video, and the personal answers on Devpost. In [DEVPOST.md](DEVPOST.md) each place for such an answer is marked `[PRINCE: ...]`.
 
 ## How AI mistakes were limited
 
-- Each rule was compared with the official text before it was coded. Search summaries were not trusted on their own.
+- Each federal rule was compared with the official text before it was coded. Search summaries were not trusted on their own.
 - The government's own worked examples are tests.
 - A second calculator checks the solver. The same AI wrote both, so a shared misunderstanding of a rule is still possible.
 - Points that official sources do not settle are marked "Unverified" in `docs/RULES.md`.
