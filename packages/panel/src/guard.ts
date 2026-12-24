@@ -1,6 +1,6 @@
 import type { Option, Scenario } from '@before-you-drop/engine';
 import { openPanel } from './panel.ts';
-import { viewForDrop } from './view.ts';
+import { borrowingLine, viewForDrop } from './view.ts';
 
 /*
  * How a page and the panel talk. The page marks its Drop buttons and shares the student's facts in
@@ -17,6 +17,13 @@ export const RESULTS_ATTRIBUTE = 'data-byd-results';
 export const EXTENSION_ATTRIBUTE = 'data-byd-extension';
 /** Sent to the page when the student picks the better option. The detail is an Option as JSON. */
 export const CHOOSE_EVENT = 'before-you-drop:choose';
+
+/** Sent to the page when the panel opens. The detail is the class id. */
+export const OPEN_EVENT = 'before-you-drop:open';
+/** Sent to the page when the panel closes, for any reason. */
+export const CLOSE_EVENT = 'before-you-drop:close';
+/** Sent by the page, if it has a debt estimate for the open panel. The detail is a Borrowing as JSON. */
+export const BORROWING_EVENT = 'before-you-drop:borrowing';
 
 export interface GuardSettings {
   owner: 'extension' | 'page';
@@ -63,13 +70,20 @@ export function guardDropButtons({ owner, enabled = () => true }: GuardSettings)
     try {
       const page = document.querySelector(`[${SCENARIO_ATTRIBUTE}]`);
       const results = page?.getAttribute(RESULTS_ATTRIBUTE);
-      openPanel({
+      const onBorrowing = (e: Event): void => { if (e instanceof CustomEvent) panel.showBorrowing(borrowingLine(e.detail, classId)); };
+      const panel = openPanel({
         opener: button,
         load: () => viewForDrop(JSON.parse(page?.getAttribute(SCENARIO_ATTRIBUTE) ?? '') as Scenario, classId),
         onDropAnyway: repeatClick,
         onChoose: (option: Option) => document.dispatchEvent(new CustomEvent(CHOOSE_EVENT, { detail: JSON.stringify(option) })),
+        onClose: () => {
+          document.removeEventListener(BORROWING_EVENT, onBorrowing);
+          document.dispatchEvent(new CustomEvent(CLOSE_EVENT));
+        },
         ...(results ? { onSeeAll: () => { goToResults(results, classId); } } : {}),
       });
+      document.addEventListener(BORROWING_EVENT, onBorrowing);
+      document.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: classId }));
     } catch {
       return; // The panel could not open. The student's click goes through as normal.
     }

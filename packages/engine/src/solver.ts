@@ -173,6 +173,16 @@ function costWindows(outcomes: Outcome[]): CostWindow[] {
 
 const actionKey = ({ kind, dropIds, addIds }: Option): string => JSON.stringify([kind, dropIds, addIds]);
 
+/** What the student named, as an option for today. null if no class was named. */
+export function ideaOption({ student, school }: Scenario): Option | null {
+  const dropIds = student.classes.map((c) => c.id).filter((id) => student.thinkingOfDropping.includes(id));
+  if (dropIds.length === 0) return null;
+  // Leaving every class is always priced as a full withdrawal, the safer reading of the rule.
+  if (dropIds.length === student.classes.length) return { kind: 'withdraw', date: student.today, dropIds, addIds: [] };
+  const addIds = school.lateClasses.map((c) => c.id).filter((id) => student.thinkingOfAdding?.includes(id));
+  return { kind: addIds.length > 0 ? 'swap' : 'drop', date: student.today, dropIds, addIds };
+}
+
 /** Prices every option on every allowed day, removes those that break a limit, and ranks the rest. */
 export function solve(scenario: Scenario): Solution {
   assertValid(scenario);
@@ -209,21 +219,15 @@ export function solve(scenario: Scenario): Solution {
     why: winner && i > 0 ? whyLost(outcome, winner) : whyWon(outcome, allowed[1]?.outcome),
   }));
 
-  const { student, school } = scenario;
+  const named = ideaOption(scenario);
   let idea: Solution['idea'] = null;
-  if (student.thinkingOfDropping.length > 0) {
-    const dropIds = student.classes.map((c) => c.id).filter((id) => student.thinkingOfDropping.includes(id));
-    const leavesAll = dropIds.length === student.classes.length;
-    // Leaving every class is always priced as a full withdrawal, the safer reading of the rule.
-    const addIds = leavesAll ? [] : school.lateClasses.map((c) => c.id).filter((id) => student.thinkingOfAdding?.includes(id));
-    const kind = leavesAll ? 'withdraw' : addIds.length > 0 ? 'swap' : 'drop';
-    const outcome = evaluate({ kind, date: student.today, dropIds, addIds });
-    const key = actionKey(outcome.option);
-    const tooLate = !actions.has(key);
+  if (named) {
+    const outcome = evaluate(named);
+    const key = actionKey(named);
     idea = {
       outcome,
       ranked: ranked.find((r) => actionKey(r.outcome.option) === key) ?? null,
-      brokenLimits: [...(tooLate ? ["the school's deadline has passed"] : []), ...brokenLimits(scenario, outcome)],
+      brokenLimits: [...(actions.has(key) ? [] : ["the school's deadline has passed"]), ...brokenLimits(scenario, outcome)],
     };
   }
   return { best: ranked[0] ?? null, ranked, rejected, idea, optionsChecked: sum([...actions.values()].map((o) => o.length)) };

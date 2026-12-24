@@ -1,6 +1,6 @@
 import { FICTIONAL_STUDENTS, solve, type Scenario } from '@before-you-drop/engine';
 import { describe, expect, it } from 'vitest';
-import { cost, headingFor, viewForDrop, viewOf } from '../src/view.ts';
+import { borrowingLine, cost, headingFor, viewForDrop, viewOf } from '../src/view.ts';
 
 const { nina, maya, jordan, sam } = FICTIONAL_STUDENTS;
 
@@ -26,6 +26,11 @@ describe('panel text', () => {
     const census: Scenario = { ...maya, student: { ...maya.student, today: '2026-09-14' } };
     expect(viewForDrop(census, 'chem').questions.map((q) => q.id)).toEqual(['censusDay', 'lateStartPell', 'swapRefund']);
   });
+  it('says beside the best option when its Pell depends on a class that has not begun', () => {
+    expect(viewForDrop(nina, 'chem').best?.condition).toBe('We assume you go to Psychology (late start) at least one day and your school counts it. If not, you lose $775 more of Pell this term.');
+    const noSwap: Scenario = { ...nina, school: { ...nina.school, lateClasses: [] } };
+    expect(viewForDrop(noSwap, 'chem').best?.condition).toBe('');
+  });
   it('says when the first idea is already the best', () => {
     expect(viewForDrop(jordan, 'calculus').bestIs).toBe('same');
   });
@@ -43,6 +48,17 @@ describe('panel text', () => {
   });
   it('shows money back as money back', () => {
     expect([cost(-240_00), cost(0), cost(5_00)]).toEqual(['$240 back', '$0', '$5']);
+  });
+  it('says what borrowing the loss could add', () => {
+    const answer = { classId: 'chem', lostCents: 1285_00, extraCents: 1600_00, testServer: false };
+    expect(borrowingLine(JSON.stringify(answer), 'chem')).toBe('If borrowed, the $1,285 lost now could add $1,600 to what you repay.');
+    expect(borrowingLine(JSON.stringify({ ...answer, testServer: true }), 'chem')).toContain('Test server, not a real estimate');
+  });
+  it('shows no debt line for another class, no extra debt, or data it cannot read', () => {
+    const answer = { classId: 'chem', lostCents: 1285_00, extraCents: 1600_00, testServer: false };
+    for (const wrong of [{ ...answer, classId: 'english' }, { ...answer, extraCents: 0 }, { ...answer, extraCents: -1 }, { ...answer, lostCents: '1285' }, null]) expect(borrowingLine(JSON.stringify(wrong), 'chem')).toBe('');
+    expect(borrowingLine('{', 'chem')).toBe('');
+    expect(borrowingLine(undefined, 'chem')).toBe('');
   });
   it('needs a class', () => {
     const none = { ...maya, student: { ...maya.student, thinkingOfDropping: [] } };

@@ -27,6 +27,8 @@ export interface BestView {
   /** "About $2,275 less than dropping today", or empty. */
   saving: string;
   reason: string;
+  /** What the school or the student still has to do for this price to hold, or empty. */
+  condition: string;
   warnings: string[];
   option: Option;
 }
@@ -68,6 +70,33 @@ const reasonsOf = (o: Outcome): Reason[] =>
     .filter((f) => f.assumption === undefined)
     .map((f) => ({ amount: f.amountCents === 0 ? '' : f.rule === 'directLoan' ? `${usd(f.amountCents)} less to borrow` : cost(f.amountCents), text: f.reason, source: f.source }));
 
+/** Pell that rests on attending a class that has not begun. Shown beside the option, not only in the list of questions. */
+export const conditionOf = (o: Outcome): string => o.askAidOffice.find((q) => q.id === 'lateStartPell')?.assumed ?? '';
+
+/** GradBuddy's answer for the class in the panel, as the page sends it. */
+export interface Borrowing {
+  classId: string;
+  /** Cash lost now, the amount that would be borrowed. */
+  lostCents: Cents;
+  /** How much more is paid back over the whole loan. */
+  extraCents: Cents;
+  testServer: boolean;
+}
+
+/** One sentence, or empty when the answer is for another class or adds no debt. */
+export function borrowingLine(detail: unknown, classId: string): string {
+  let answer: Partial<Borrowing> | null;
+  try {
+    answer = typeof detail === 'string' ? (JSON.parse(detail) as Partial<Borrowing> | null) : null;
+  } catch {
+    return '';
+  }
+  const { lostCents, extraCents } = answer ?? {};
+  if (answer?.classId !== classId || !Number.isSafeInteger(lostCents) || !Number.isSafeInteger(extraCents)) return '';
+  if (!lostCents || !extraCents || lostCents < 0 || extraCents < 0) return '';
+  return `If borrowed, the ${usd(lostCents)} lost now could add ${usd(extraCents)} to what you repay.${answer.testServer === true ? ' (Test server, not a real estimate.)' : ''}`;
+}
+
 export function uniqueQuestions(outcomes: readonly Outcome[]): OpenQuestion[] {
   const all = outcomes.flatMap((o) => o.askAidOffice);
   return all.filter((q, i) => all.findIndex((other) => other.question === q.question) === i);
@@ -102,6 +131,7 @@ export function viewOf(scenario: Scenario, solution: Solution): DropView {
       total: cost(best.outcome.totalCostCents),
       saving: saving > 0 ? `About ${usd(saving)} less than your first idea` : '',
       reason: plainReason(best.outcome),
+      condition: conditionOf(best.outcome),
       warnings: best.outcome.warnings.map((w) => w.text),
       option: best.outcome.option,
     },

@@ -33,7 +33,7 @@ export const openQuestion = {
   lateStartPell: (names: string, credits: number, firstDay: IsoDate, censusDate: IsoDate, atStake: Cents): OpenQuestion => ({
     id: 'lateStartPell',
     question: `If I join ${names} and attend from ${niceDate(firstDay)}, do those ${credits} credits count for my Pell Grant? Your census date, ${niceDate(censusDate)}, is before that.`,
-    assumed: `We assume yes, if you attend at least one day. If you never start, or your school does not count these credits, you lose ${usd(atStake)} more of Pell this term.`,
+    assumed: `We assume you go to ${names} at least one day and your school counts it. If not, you lose ${usd(atStake)} more of Pell this term.`,
   }),
   nextYearPell: (): OpenQuestion => ({
     id: 'nextYearPell',
