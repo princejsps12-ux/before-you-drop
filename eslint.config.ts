@@ -1,9 +1,10 @@
 import js from '@eslint/js';
 import { defineConfig } from 'eslint/config';
+import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  { ignores: ['**/node_modules/**', '**/coverage/**', '**/dist/**'] },
+  { ignores: ['**/node_modules/**', '**/coverage/**', '**/dist/**', '**/.next/**', '**/next-env.d.ts', 'playwright-report/**', 'test-results/**'] },
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
   {
@@ -12,8 +13,10 @@ export default defineConfig(
     },
     rules: {
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
+      '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }],
     },
   },
+  { files: ['apps/web/src/**/*.{ts,tsx}'], ...reactHooks.configs.flat.recommended },
   {
     // The engine must stay pure: same input, same answer. No network, clock, randomness or files.
     files: ['packages/engine/src/**/*.ts'],

@@ -1,6 +1,6 @@
 {
   "name": "before-you-drop",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Shows a US college student what dropping a class really costs in aid, and finds the cheapest alternative.",
   "license": "MIT",
@@ -13,21 +13,33 @@
     "apps/*"
   ],
   "scripts": {
+    "dev": "npm run dev -w @before-you-drop/web",
+    "build": "npm run build -w @before-you-drop/web && npm run build -w @before-you-drop/extension",
+    "start": "npm run start -w @before-you-drop/web",
     "options": "node packages/engine/bin/options.ts",
-    "typecheck": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p packages/panel && tsc -p apps/web && tsc -p apps/extension && tsc -p e2e",
     "lint": "eslint .",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
     "check": "npm run typecheck && npm run lint && npm test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.65.2",
     "@types/node": "^24.19.5",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "jiti": "^2.7.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@axe-core/playwright": {
+      "playwright-core": "1.65.2"
+    }
   }
 }

@@ -18,5 +18,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["packages/*/src", "packages/*/bin", "packages/*/test", "*.config.ts"]
+  "include": ["packages/engine", "*.config.ts"]
 }

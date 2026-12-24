@@ -1,0 +1,12 @@
+{
+  "name": "@before-you-drop/panel",
+  "version": "0.2.0",
+  "private": true,
+  "description": "The panel that opens when a student clicks Drop. Shared by the extension and the demo portal.",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@before-you-drop/engine": "*"
+  }
+}
