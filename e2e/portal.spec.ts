@@ -1,6 +1,14 @@
 import { expect, test } from '@playwright/test';
 import { dropButton, expectAccessible, expectNoSideScroll, openPanel, panel } from './helpers.ts';
 
+test('the first page names the product and has one main button', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('banner')).toHaveText('Before You Drop');
+  await expect(page.getByRole('link', { name: 'See Nina’s story' })).toBeVisible();
+  await page.getByRole('link', { name: /Nina Brooks/ }).click();
+  await expect(page.getByRole('banner')).toContainText('Demo College Portal Fictional. Not a real college.');
+});
+
 test('pick a student, click Drop, and see the cost before anything happens', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: /Nina Brooks/ }).click();
@@ -13,6 +21,7 @@ test('pick a student, click Drop, and see the cost before anything happens', asy
   await expect(p).toContainText('At risk later, not certain$1,230');
   await expect(p).toContainText('Assumes you still need these 3 credits');
   await expect(p.getByRole('heading', { name: 'Swap Chemistry for Psychology (late start) today' })).toBeVisible();
+  await expect(p).toContainText('Depends on your school. We assume you go to Psychology (late start) at least one day');
   await expect(p).toContainText('Ask your aid office');
   await expect(p).toContainText('This is an estimate, not financial advice');
   await expect(p.getByRole('link', { name: /Pell recalculation/ }).first()).toHaveAttribute('href', /^https:\/\/fsapartners\.ed\.gov\//);
@@ -33,7 +42,7 @@ test('choose the better option', async ({ page }) => {
 test('a better option on a later date becomes a plan, and nothing is dropped', async ({ page }) => {
   // Without a late-start class to join, waiting is the best option for Maya.
   await page.goto('/students/maya');
-  await page.getByLabel('Today’s date in the demo').fill('2026-09-10');
+  await page.getByLabel('Today’s date in the demo').selectOption('Thu, Sep 10, 2026');
   await page.evaluate(() => {
     const host = document.querySelector('[data-byd-scenario]');
     const data = JSON.parse(host?.getAttribute('data-byd-scenario') ?? '{}') as { school: { lateClasses: unknown[] } };
@@ -108,19 +117,58 @@ test('switched off, Drop works at once like on most sites', async ({ page }) => 
   await expect(page.getByRole('status')).toContainText('Chemistry dropped');
 });
 
+test('dates are always in words, whatever the device uses', async ({ browser }) => {
+  for (const locale of ['en-GB', 'en-IN', 'de-DE', 'ja-JP']) {
+    const page = await browser.newPage({ locale });
+    await page.goto('/students/nina');
+    await expect(page.getByLabel('Today’s date in the demo').locator('option:checked')).toHaveText('Thu, Sep 10, 2026');
+    await expect(page.locator('input[type=date]')).toHaveCount(0);
+    await page.close();
+  }
+});
+
+test('the panel adds what borrowing could cost, with credit to GradBuddy', async ({ page }) => {
+  const p = await openPanel(page);
+  // The stand-in server charges $1.25 for each borrowed dollar: $1,285 becomes $1,606.
+  await expect(p).toContainText('If borrowed, the $1,285 lost now could add $1,606 to what you repay. (Test server, not a real estimate.) Estimate by GradBuddy');
+});
+
+test('the panel never waits for GradBuddy, and hides the line when it is down', async ({ page }) => {
+  let answer = (): void => undefined;
+  const asked = new Promise<void>((resolve) => { answer = resolve; });
+  await page.route('**/api/debt', async (route) => { await asked; await route.abort(); });
+  const p = await openPanel(page);
+  await expect(p.getByRole('button', { name: 'Choose this option' })).toBeVisible();
+  const failed = page.waitForEvent('requestfailed', (r) => r.url().endsWith('/api/debt'));
+  answer();
+  await failed;
+  await expect(p).not.toContainText('If borrowed');
+  await expect(p).not.toContainText('GradBuddy');
+});
+
+test('changed details are not sent anywhere when the panel opens', async ({ page }) => {
+  let asked = 0;
+  page.on('request', (r) => { if (r.url().endsWith('/api/debt')) asked += 1; });
+  await page.goto('/students/nina');
+  await page.getByText('Edit the student’s details').click();
+  await page.getByLabel('Chemistry: expected grade').selectOption('D');
+  await page.getByRole('button', { name: 'Save details' }).click();
+  await dropButton(page, 'Chemistry').click();
+  await expect(panel(page).getByRole('button', { name: 'Choose this option' })).toBeVisible();
+  expect(asked).toBe(0);
+});
+
 test('changing today changes the price, and survives a reload', async ({ page }) => {
   await page.goto('/students/maya');
-  await page.getByLabel('Today’s date in the demo').fill('2026-09-15');
+  await page.getByLabel('Today’s date in the demo').selectOption('Tue, Sep 15, 2026');
   await page.reload();
   await dropButton(page, 'Chemistry').click();
   await expect(panel(page).getByText('$240', { exact: true }).first()).toBeVisible();
   await expect(panel(page)).toContainText('Cash back now$240');
 });
 
-test('a wrong date or detail is explained, not guessed', async ({ page }) => {
+test('a wrong detail is explained, not guessed', async ({ page }) => {
   await page.goto('/students/nina');
-  await page.getByLabel('Today’s date in the demo').fill('2027-01-05');
-  await expect(page.getByText('Today must be inside the term.')).toBeVisible();
   await page.getByText('Edit the student’s details').click();
   await page.getByLabel('Pell Grant for the full year ($)').fill('9000');
   await page.getByRole('button', { name: 'Save details' }).click();
@@ -154,6 +202,8 @@ for (const path of ['/', '/students/nina']) {
     if (path !== '/') await page.getByText('Edit the student’s details').click();
     await expectAccessible(page);
     await expectNoSideScroll(page);
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expectAccessible(page);
   });
 }
 
@@ -161,6 +211,8 @@ test('the panel is accessible and fits the screen', async ({ page }) => {
   await openPanel(page, 'maya');
   await expectAccessible(page);
   await expectNoSideScroll(page);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expectAccessible(page);
   for (const name of ['See all options', 'Drop anyway', 'Cancel']) await expect(panel(page).getByRole('button', { name })).toBeInViewport({ ratio: 1 });
 });
 

@@ -2,10 +2,10 @@
 
 import type { Outcome } from '@before-you-drop/engine';
 import { useEffect, useState } from 'react';
+import { askDebt } from '../lib/askDebt.ts';
 import { changeFor, type DebtAnswer, type DebtOption, type DebtPlan, type DebtProfile, type DebtRequest } from '../lib/debt.ts';
 
 const money = (dollars: number): string => Math.round(dollars).toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-const DOWN: DebtAnswer = { status: 'unavailable', message: 'We could not reach the debt service, so there is no debt estimate right now. Everything else on this page still works.' };
 
 function Difference({ now, before }: { now: number; before: number }) {
   const gap = Math.round(now) - Math.round(before);
@@ -29,16 +29,6 @@ function Row({ label, title, option, before }: { label: string; title: string; o
   );
 }
 
-async function askServer(request: DebtRequest, signal: AbortSignal): Promise<DebtAnswer> {
-  try {
-    const response = await fetch('/api/debt', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(request), signal });
-    const body = (await response.json()) as Partial<DebtAnswer>;
-    return typeof body.status === 'string' ? (body as DebtAnswer) : DOWN;
-  } catch {
-    return DOWN;
-  }
-}
-
 interface Props {
   profile: DebtProfile;
   idea: Outcome;
@@ -55,7 +45,7 @@ export function DebtEstimate({ profile, idea, best, ask }: Props) {
     if (!agreed || answer !== null) return;
     const stop = new AbortController();
     const request: DebtRequest = { profile, changes: [changeFor('idea', idea), ...(best ? [changeFor('best', best)] : [])] };
-    void askServer(request, stop.signal).then((next) => { if (!stop.signal.aborted) setAnswer(next); });
+    void askDebt(request, stop.signal).then((next) => { if (!stop.signal.aborted) setAnswer(next); });
     return () => { stop.abort(); };
   }, [agreed, answer, profile, idea, best]);
 
@@ -72,7 +62,7 @@ export function DebtEstimate({ profile, idea, best, ask }: Props) {
           <p><button type="button" className="button solid" onClick={() => { setAgreed(true); }}>Send and get the estimate</button></p>
         </div>
       )}
-      <div aria-live="polite" aria-busy={agreed && answer === null}>
+      <div className="debtbox" aria-live="polite" aria-busy={agreed && answer === null}>
         {agreed && answer === null && <p className="empty">Asking GradBuddy for the plan before and after…</p>}
         {answer?.status === 'unavailable' && <div className="empty"><p><strong>Debt estimate unavailable.</strong> {answer.message}</p><p>{retry}</p></div>}
         {answer?.status === 'badInput' && (

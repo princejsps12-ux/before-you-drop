@@ -36,6 +36,10 @@ test('opens one panel, and the page steps back', async ({ page }) => {
   await expect(p.getByText('$2,515', { exact: true })).toBeVisible();
 });
 
+test('shows the debt line that the page sends', async ({ page }) => {
+  await expect(await openPanel(page)).toContainText('If borrowed, the $1,285 lost now could add $1,606 to what you repay.');
+});
+
 test('drop anyway repeats the click, once', async ({ page }) => {
   const p = await openPanel(page);
   await p.getByRole('button', { name: 'Drop anyway' }).click();
@@ -71,8 +75,8 @@ test('sends and stores nothing', async ({ page }) => {
   await dropButton(page, 'Chemistry').click();
   await expect(panel(page).getByRole('button', { name: 'Choose this option' })).toBeVisible();
   await panel(page).getByRole('button', { name: 'Cancel' }).click();
-  // The page itself prefetches its own links (_rsc). The extension adds nothing.
-  expect(requests.filter((url) => !url.includes('_rsc='))).toEqual([]);
+  // The page prefetches its own links (_rsc) and asks for the debt line. The extension adds nothing.
+  expect(requests.filter((url) => !url.includes('_rsc=') && !url.endsWith('/api/debt'))).toEqual([]);
   expect(await stored()).toBe(before);
 });
 

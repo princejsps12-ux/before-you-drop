@@ -1,22 +1,25 @@
 'use client';
 
 import { joinNames, niceDate, type Option } from '@before-you-drop/engine';
-import { CHOOSE_EVENT, DROP_ATTRIBUTE, guardDropButtons, RESULTS_ATTRIBUTE, SCENARIO_ATTRIBUTE } from '@before-you-drop/panel';
+import { BORROWING_EVENT, CHOOSE_EVENT, DROP_ATTRIBUTE, guardDropButtons, RESULTS_ATTRIBUTE, SCENARIO_ATTRIBUTE } from '@before-you-drop/panel';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { borrowingFor } from '../lib/askDebt.ts';
 import type { StudentId } from '../lib/demo.ts';
-import { readOption, stepFor } from '../lib/steps.ts';
+import { gradeName } from '../lib/grades.ts';
+import { useOpenPanel } from '../lib/panelHost.ts';
 import { scenarioWithIdea, usePortal } from '../lib/session.ts';
+import { readOption, stepFor } from '../lib/steps.ts';
 import { useExtension } from '../lib/useExtension.ts';
 import { DetailsForm, TodayField } from './DetailsForm.tsx';
-import { gradeName } from '../lib/grades.ts';
 
 export function MyClasses({ id }: { id: StudentId }) {
   const portal = usePortal(id);
+  const panel = useOpenPanel();
   const extension = useExtension();
   const [notice, setNotice] = useState('');
   const message = useRef<HTMLDivElement>(null);
-  const { scenario, done, planned, builtIn, update } = portal;
+  const { scenario, done, planned, builtIn, edited, profile, update } = portal;
   const { student, school } = scenario;
   const nameOf = (classId: string): string => [...student.classes, ...school.lateClasses].find((c) => c.id === classId)?.name ?? classId;
   const added = school.lateClasses.filter((c) => done.addIds.includes(c.id));
@@ -39,6 +42,17 @@ export function MyClasses({ id }: { id: StudentId }) {
     return () => { document.removeEventListener(CHOOSE_EVENT, onChoose); };
   }, [scenario, student.today, update]);
 
+  // One more line for the open panel: what borrowing the loss could add. The panel never waits for it.
+  const openClass = panel?.classId;
+  useEffect(() => {
+    if (openClass === undefined || edited) return; // Someone's own details are only sent when they agree.
+    const stop = new AbortController();
+    void borrowingFor(scenarioWithIdea({ scenario, done }, [openClass]), openClass, profile, stop.signal).then((answer) => {
+      if (answer && !stop.signal.aborted) document.dispatchEvent(new CustomEvent(BORROWING_EVENT, { detail: JSON.stringify(answer) }));
+    });
+    return () => { stop.abort(); };
+  }, [openClass, edited, scenario, done, profile]);
+
   const drop = (classId: string): void => {
     setNotice('');
     update({ done: { ...done, dropIds: [...done.dropIds, classId] }, planned: null });
@@ -53,7 +67,7 @@ export function MyClasses({ id }: { id: StudentId }) {
         <div>
           <h1>{student.name}</h1>
           <p>{school.name}</p>
-          {!portal.edited && <p>{student.story}</p>}
+          {!edited && <p>{student.story}</p>}
         </div>
         <TodayField portal={portal} />
       </div>
@@ -113,7 +127,7 @@ export function MyClasses({ id }: { id: StudentId }) {
         <p><Link href={`/students/${id}/results`}>See every option and its cost</Link></p>
       </section>
 
-      <DetailsForm key={JSON.stringify([scenario, portal.profile])} portal={portal} onSaved={(text) => { setNotice(text); message.current?.focus(); }} />
+      <DetailsForm key={JSON.stringify([scenario, profile])} portal={portal} onSaved={(text) => { setNotice(text); message.current?.focus(); }} />
     </div>
   );
 }
