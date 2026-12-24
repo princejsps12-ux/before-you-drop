@@ -7,7 +7,7 @@ import type { Scenario } from './scenario.ts';
 export const MAX_PELL_CENTS = dollars(7395);
 /** Every subset of classes is tried, so the list has to stay small. */
 const MAX_CLASSES = 8;
-const MAX_LATE_CLASSES = 4;
+const MAX_LATE_CLASSES = 3;
 
 export class ScenarioError extends Error {
   readonly problems: string[];
@@ -55,6 +55,12 @@ export function findProblems({ student, school }: Scenario): string[] {
       return s.percent >= 0 && s.percent <= 100 && (previous === undefined || (s.through > previous.through && s.percent <= previous.percent));
     }),
     'Refund steps must be in date order, with shares from 100 down to 0.',
+  );
+  const { tuition } = school;
+  need(
+    tuition.kind === 'perCredit' ||
+      (tuition.minCredits <= tuition.maxCredits && (tuition.minCredits - 1) * tuition.perCreditCents <= tuition.flatCents),
+    'The flat tuition price is lower than the price just below it, so dropping a class would raise the bill. Phase 1 does not cover that.',
   );
   need(school.sap.maxTimeframePercent <= 150, 'Maximum timeframe cannot be above 150% (34 CFR 668.34).');
   need(!school.sap.givesWarningTerm || school.sap.checksAfterThisTerm, 'A warning term is only allowed if progress is checked every term (34 CFR 668.34).');

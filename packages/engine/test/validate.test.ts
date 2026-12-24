@@ -28,6 +28,11 @@ describe('input checks', () => {
     expect(school({ sap: { ...maya.school.sap, maxTimeframePercent: 151 } })).toContain('150%');
     expect(school({ sap: { ...maya.school.sap, checksAfterThisTerm: false } })).toContain('warning term');
   });
+  it('refuse a flat price that would make dropping a class cost more', () => {
+    const tuition = { kind: 'flat', flatCents: dollars(4000), minCredits: 12, maxCredits: 18, perCreditCents: dollars(500) } as const;
+    expect(school({ tuition })).toContain('would raise the bill');
+    expect(school({ tuition: { ...tuition, flatCents: dollars(5500) } })).toBe('');
+  });
   it('refuse calendars that make no sense', () => {
     expect(school({ dropDeadline: '2026-09-01' })).toContain('drop deadline');
     expect(school({ fullWithdrawalDeadline: '2027-01-01' })).toContain('withdrawal deadline');
