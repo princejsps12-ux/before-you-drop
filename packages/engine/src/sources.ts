@@ -43,6 +43,11 @@ export const SOURCES = {
     url: `${CFR}/section-668.22`,
     checkedOn,
   },
+  degreeCourses: {
+    title: '2026-27 FSA Handbook, Vol. 1, Ch. 1: only courses that count toward the degree count for aid',
+    url: `${HANDBOOK}/vol1/ch1-school-determined-requirements`,
+    checkedOn,
+  },
   gracePeriod: {
     title: 'studentaid.gov: Subsidized and Unsubsidized Loans (six-month grace period)',
     url: 'https://studentaid.gov/understand-aid/types/loans/subsidized-unsubsidized',

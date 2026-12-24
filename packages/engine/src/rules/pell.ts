@@ -101,12 +101,12 @@ export function pellChange(
   const name = lockedOn === null ? '' : niceDate(lockedOn);
   let reason: string;
   if (amountCents === 0) {
-    if (after.intensityPercent === 100) {
-      reason = 'Pell does not change: you still count as full-time.';
-    } else if (lockedOn === null) {
+    if (lockedOn === null) {
       reason = 'Pell does not change: this school does not recalculate Pell after classes begin.';
     } else if (changedOn > lockedOn) {
       reason = `Pell does not change: the school locked your credits on its census date, ${name}.`;
+    } else if (after.intensityPercent === 100) {
+      reason = 'Pell does not change: you still count as full-time.';
     } else {
       reason = 'Pell does not change: the same number of credits counts.';
     }

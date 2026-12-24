@@ -24,6 +24,7 @@ Code: [`pell.ts`](../packages/engine/src/rules/pell.ts)
 | After all classes begin, recalculating is the school's choice. It may set a "Pell recalculation date", often called the census date | Verified. Policy and date are **school settings** | Same |
 | With several such dates, the one for the latest class attended applies, and earlier drops then count | Verified | Handbook Vol. 7, Ch. 7, Example 2 |
 | 2026-27 maximum Pell is $7,395 and minimum is $740 | Verified. Used only to check inputs | [Department letter, 30 Jan 2026, updated 18 Feb 2026](https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2026-01-30/2026-27-federal-pell-grant-maximum-and-minimum-award-amounts) |
+| Only courses that count toward the student's degree count for federal aid | Verified. We cannot check a degree plan, so a swap shows a warning | [Handbook Vol. 1, Ch. 1](https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol1/ch1-school-determined-requirements) |
 
 **Good to know:** the federal rules do not set a national census date. Many people think they do.
 

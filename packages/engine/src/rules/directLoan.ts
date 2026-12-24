@@ -87,13 +87,14 @@ export function directLoanForYear(input: LoanInput): LoanResult {
     percent === 100
       ? `You have at least ${fullTimeYear} credits over the academic year, so there is no part-time cut.`
       : `You have ${credits} of ${fullTimeYear} full-time credits over the academic year, so the yearly limit is cut to ${percent}%: ${usd(loanTotal(reducedLimit))}.`;
+  const overLimit = amountCents > loanTotal(reducedLimit) ? ' Loan money you already received is not taken back.' : '';
   const cutoff = belowHalf ? ` A term under ${halfTimeCredits} credits is below half-time and gets no new loan payment.` : '';
   return {
     amountCents,
     percent,
     reducedLimit,
     byTerm,
-    reason: `${reduction}${cutoff} Loans you can receive this year: ${usd(amountCents)}.`,
+    reason: `${reduction}${overLimit}${cutoff} Loans you can receive this year: ${usd(amountCents)}.`,
     source: belowHalf && percent === 100 ? SOURCES.loanHalfTime : SOURCES.loanLimits,
   };
 }
