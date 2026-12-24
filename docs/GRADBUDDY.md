@@ -11,7 +11,9 @@ We read the [API description](https://plan.gradbuddy.io/openapi.yaml) and tested
 3. **Change the yearly tuition** by the change in the bill.
 4. **Compare** the total borrowed and the total paid back.
 
-We do this twice: for the student's idea and for the best option.
+The results page does this twice: for the student's idea and for the best option.
+
+The Drop panel shows one line from the same method, for the student's idea: "If borrowed, the $1,285 lost now could add $1,600 to what you repay." The panel opens first and the line follows. If there is no good answer, there is no line.
 
 ### A one-time loss must be counted once
 
@@ -54,7 +56,7 @@ Nina's cash loss is $1,285, and that is exactly how much the borrowing grew. The
 | Loan access lost | **No** | The API has no input for a cut federal loan limit |
 | Student's name | **No** | It is not needed |
 
-If a visitor changes the student's details, nothing is sent until they press "Send and get the estimate".
+For the demo students, the question is sent when the panel or the results page opens. If a visitor changes the student's details, the panel sends nothing, and the results page waits until they press "Send and get the estimate".
 
 ## Limits
 

@@ -34,6 +34,8 @@ If she drops **after** the census date, she loses **$0** of Pell. The school alr
 
 There is no national census date. Each school chooses.
 
+A class that starts **after** the census date counts only if you go to it at least one day. If you never go, the school must take it out again.
+
 ### 2. Direct Loans: a new rule from 1 July 2026
 
 If you study part-time, you can borrow less. The rule looks at the **whole year**, not one term.
@@ -110,9 +112,11 @@ Why is the answer the best one? Because we check **all** the options. There is n
 
 ## What the student sees
 
-1. **The portal.** A demo college website, online at [before-you-drop.vercel.app](https://before-you-drop.vercel.app). Pick a student and click "Drop" next to a class.
-2. **The panel.** The click is paused. The panel shows the cost in big numbers, the best option, the reasons with links, and three buttons: "See all options", "Drop anyway" and "Cancel".
-3. **The results page.** Every option, the price on each date, the questions for the aid office, the debt estimate and an email.
+1. **The first page.** It is online at [before-you-drop.vercel.app](https://before-you-drop.vercel.app). "See Nina's story" leads through everything in five steps. Or pick a student and use the demo college portal, which is made up.
+2. **The panel.** The click is paused. The panel shows the cost in big numbers, what borrowing the loss could add, the best option, the reasons with links, and three buttons: "See all options", "Drop anyway" and "Cancel".
+3. **The results page.** Quick links at the top lead to the best option, the dates, all options, the debt and the email. It shows every option, the price on each date, the questions for the aid office, the debt estimate and an email.
+
+**Dates are always in words**, like Thu, Sep 10, 2026. 10/09 means September in the US and October in many other countries.
 
 **The extension and the "Try without installing" switch use the same code.** The extension asks for no permissions, runs only on the demo portal, and stores and sends nothing.
 
@@ -122,7 +126,7 @@ Why is the answer the best one? Because we check **all** the options. There is n
 
 GradBuddy is another service. It plans student loans. We ask it for a plan before the drop and after it.
 
-**Example:** dropping Chemistry costs Nina $1,285 now. If Nina borrows that money, GradBuddy says the debt grows by $1,285 and Nina pays back $1,600 more in total. With the best option it is only $297 more.
+**Example:** dropping Chemistry costs Nina $1,285 now. If Nina borrows that money, GradBuddy says the debt grows by $1,285 and Nina pays back $1,600 more in total. With the best option it is only $297 more. The panel shows the $1,600 in one line, a moment after it opens. It never waits for GradBuddy.
 
 We send only what GradBuddy can really show: lost grants, lost scholarships and tuition. We do not send risks or loan limits. The full method is in [GRADBUDDY.md](GRADBUDDY.md).
 
@@ -149,7 +153,7 @@ We send only what GradBuddy can really show: lost grants, lost scholarships and 
 | `src/format.ts` | Turns the result into text |
 | `src/students.ts` | Four made-up students |
 | `src/explain.ts` | One plain sentence for each result |
-| `src/openQuestions.ts` | The four things to ask the aid office |
+| `src/openQuestions.ts` | The five things to ask the aid office |
 | `src/email.ts` | The email template |
 
 These are all in `packages/engine`. The other parts:
@@ -161,34 +165,37 @@ These are all in `packages/engine`. The other parts:
 | `apps/extension` | The browser extension |
 | `e2e` | The browser tests |
 
-## Questions a judge may ask
+## The 10 hardest questions a judge could ask
 
-**Does AI calculate the money?**
-No. It is normal code. The same input always gives the same answer.
+**1. How do you know the numbers are right?**
+The government publishes worked examples, and our code gives the same answers. A second calculator agrees on 400 random students. But the same AI wrote both, and no aid professional has checked the rules yet.
 
-**Then where did you use AI?**
-To build the project. See [AI_USE.md](AI_USE.md).
+**2. Nina's best option uses a class that starts after the census date. Does Pell really count it?**
+Yes, if Nina goes to that class at least one day. If not, the school must take those credits out, and Nina loses $775 more. We say this beside the best option and ask about it in the email.
 
-**Is this real advice?**
-No. It is an estimate. The student should check with the financial aid office.
+**3. StudentAidGuard already exists. Why do we need this?**
+It is a good free tool, and it covers many cases. You have to find it and know what to ask. We start at the Drop button, and we compare every other option and date, not only the one you typed.
 
-**What are you not sure about?**
-Four things. They are listed under "Unverified" in [RULES.md](RULES.md). For example, the official guide gives no example for loans when a student leaves completely and then comes back next term.
+**4. Would this work on a real college website today?**
+No. It runs only on our demo portal, because the portal gives us the student's details. A real college would have to share its dates, prices and refund rules.
 
-**What if the class is required for the degree?**
-We count missing credits, not specific classes. The tool warns the student to check that a new class counts toward the degree.
+**5. You say $2,515. Will Nina really lose that?**
+Not for sure. $1,285 is lost now. $1,230 is only a risk: it depends on grades and on what happens next term. That is why its bar is striped and never called a certain cost.
 
-**Why does keeping a failing class cost money?**
-You would need to take those credits again. We count that the same way for every option, so the comparison is fair.
+**6. Why is the lost loan money not in the total?**
+Because a loan must be paid back. Borrowing $780 less does not make you $780 poorer. It can still hurt this term, so we show it on its own line.
 
-**What is next?**
-Real schools. Each school would have to give its dates, prices and refund rules. An aid office should check the rules first.
+**7. Why does keeping a failing class cost money?**
+An F gives no credits, so you may need to pay for them again. We count that the same way for every option. That keeps the comparison fair.
 
-**Would it work on a real college website today?**
-No. It only runs on our demo portal. The portal gives the panel the student's details. A real school would have to do the same.
+**8. Why not use AI to work out the answer?**
+AI can give a different answer each time, and it can be wrong with confidence. Money rules need the same answer every time, with a source. AI helped to build the project, and [AI_USE.md](AI_USE.md) says how.
 
-**Does it collect data?**
-No. Changes stay in the browser tab. The debt estimate sends the college, major, state and family income to GradBuddy, never the name. If you typed your own details, it asks you first.
+**9. What happens if something breaks, or GradBuddy is down?**
+The student's click still works. If we cannot work out a cost, we show no number instead of a wrong one. If GradBuddy is down, only its line is missing.
+
+**10. What do you do with a student's data?**
+It stays in the browser tab and is erased when the tab closes. For the debt estimate we send the college, major, degree, state, family income and the changed amounts to GradBuddy, never the name. If you typed your own details, we ask first.
 
 ## Say it in 20 seconds
 

@@ -1,5 +1,25 @@
 # Self-review
 
+## Phase 3: fixes, design and a strict code review
+
+The whole repository was read again as a strict senior engineer would. No scores this time: judges give those.
+
+| What was weak | What changed |
+|---|---|
+| The demo date looked like 10/09/2026 on some devices, which can mean October | Every date is in words, like Thu, Sep 10, 2026. A test opens the page as a visitor from four countries |
+| $775 of Nina's Pell rests on starting the new class. This was hidden in a closed list | It is beside the best option, in the questions and in the email. The Handbook's own example is now a test. The rule was already right, so no amount changed |
+| The first page was called "Demo College Portal" | The product name comes first. The college is a separate portal that says it is fictional |
+| The first test of the new quick links failed on a phone: "Best option" jumped to the wrong card | Fixed, and the test stays |
+| On a phone, showing the best option scrolled the whole panel and hid its title | Only the text scrolls now, and a test checks the title |
+| The same small helpers existed twice, for money, dates, lists and made-up sources. One function was very long | Each helper exists once, in the engine. The warnings are a function of their own |
+| Two style names did nothing | Removed |
+
+### Still weak, and known
+
+- No aid professional, student or screen reader user has tried it. [FEEDBACK.md](FEEDBACK.md) is ready for them.
+- It works only on our demo portal.
+- `evaluate.ts` still has one long function. It follows the three buckets from top to bottom, and splitting it more would hide that order.
+
 ## Phase 2: portal, extension, debt estimate and email
 
 The five judging points again, with the same target. The scores are the builder's own opinion, made with AI help. They are not a judge's scores.
