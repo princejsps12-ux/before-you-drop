@@ -69,7 +69,9 @@ const picture = seconds(silent);
 const total = Math.max(picture, voiceEnd);
 if (voiceEnd > LONGEST) stop(`The talking ends at ${voiceEnd.toFixed(0)} seconds. The video must stay under 3 minutes. Please record again, a little faster.`);
 
-const clean = `atrim=${cutAt}:${Math.min(length, heard.to + 0.5)},asetpts=PTS-STARTPTS,highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,afade=t=in:d=0.08,adelay=${Math.round(delay * 1000)}:all=1,apad`;
+// `adelay` can leave a gap in the time stamps instead of real silence, and some players skip a gap.
+// Counting the samples again (asetpts) turns it into silence, so the voice starts at the right moment everywhere.
+const clean = `atrim=${cutAt}:${Math.min(length, heard.to + 0.5)},asetpts=PTS-STARTPTS,highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,afade=t=in:d=0.08,adelay=${Math.round(delay * 1000)}:all=1,asetpts=N/SR/TB,apad`;
 const longer = total > picture + 0.05; // The last picture stays on the screen until the voice ends.
 run('ffmpeg', ['-v', 'error', '-y', '-i', silent, '-i', voice,
   '-filter_complex', `[1:a]${clean}[a]${longer ? `;[0:v]tpad=stop_mode=clone:stop_duration=${total - picture}[v]` : ''}`,
