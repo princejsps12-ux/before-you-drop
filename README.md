@@ -4,11 +4,13 @@
 
 **A US college student is about to drop a class. We pause the click, show what it could cost in financial aid, and find the cheapest alternative.**
 
+**[Try it live: before-you-drop.vercel.app](https://before-you-drop.vercel.app)**. Pick **Nina** and click **Drop** next to Chemistry. Nothing to install.
+
 ![The panel over the Drop button: dropping Chemistry today could cost $2,515, the best option costs $240](docs/images/panel.png)
 
 Built for Cosmo Hacks 2026 (solo, College division). The students and colleges are made up. The rules are real.
 
-## Try it
+## Run it on your computer
 
 Needs [Node.js](https://nodejs.org) 22.18 or newer.
 
@@ -18,7 +20,7 @@ npm run build
 npm start
 ```
 
-Open `http://localhost:3000`, pick **Nina**, and click **Drop** next to Chemistry. You do not need to install an extension.
+Open `http://localhost:3000`. The four students show different things:
 
 | Student | What it shows |
 |---|---|

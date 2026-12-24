@@ -9,6 +9,12 @@ Pauses the Drop button on the demo portal and shows the real cost first. Manifes
 3. Click **Load unpacked** and pick `apps/extension/dist`.
 4. Run `npm start`, open `http://localhost:3000`, pick a student and click **Drop**.
 
+The extension runs on one address only. To use it on the [live demo](https://before-you-drop.vercel.app) instead, build it like this and load `dist` again:
+
+```bash
+PORTAL_ORIGIN=https://before-you-drop.vercel.app npm run build -w @before-you-drop/extension
+```
+
 You do not need the extension to try the project. The portal has a "Try without installing" switch that runs the same code.
 
 ## What it can and cannot do

@@ -20,6 +20,7 @@ Both phases were built with **Claude Code** (Anthropic, model Claude Opus 5.6) o
 - designed the look of the portal and the panel, and drew the extension icons
 - worked out the GradBuddy method and tested it on the live service
 - opened the app, looked at screenshots, reviewed its own work and fixed what it found
+- put the portal online, after Prince asked for it, and tested the live site
 - wrote the documents, this page included
 - made the Git commits, which name the AI as co-author
 

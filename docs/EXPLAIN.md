@@ -110,7 +110,7 @@ Why is the answer the best one? Because we check **all** the options. There is n
 
 ## What the student sees
 
-1. **The portal.** A demo college website. Pick a student and click "Drop" next to a class.
+1. **The portal.** A demo college website, online at [before-you-drop.vercel.app](https://before-you-drop.vercel.app). Pick a student and click "Drop" next to a class.
 2. **The panel.** The click is paused. The panel shows the cost in big numbers, the best option, the reasons with links, and three buttons: "See all options", "Drop anyway" and "Cancel".
 3. **The results page.** Every option, the price on each date, the questions for the aid office, the debt estimate and an email.
 

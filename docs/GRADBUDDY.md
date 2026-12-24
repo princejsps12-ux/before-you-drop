@@ -74,7 +74,7 @@ The call goes through our server ([`gradbuddy.ts`](../apps/web/src/server/gradbu
 - Each call stops after 8 seconds.
 - The same question is remembered for 10 minutes, in memory only, under a hashed key. The page shows when GradBuddy really answered.
 - Failures are never remembered, and an old answer is never used in place of a new one.
-- At most 40 calls a minute go to GradBuddy.
+- Each running copy of our server makes at most 40 calls a minute. Online, the host may run more than one copy, and each copy has its own memory.
 - If GradBuddy is down, everything else on the page still works.
 
 The browser tests use a small stand-in server, so they never load the real one. Its answers are always labelled "Test server. These are not real GradBuddy numbers." The app accepts a stand-in only on the same computer.

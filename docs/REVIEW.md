@@ -10,13 +10,12 @@ The five judging points again, with the same target. The scores are the builder'
 | Functionality | Changing the idea on the results page waited for the server | The page answers at once. All main paths are tested in a real browser, GradBuddy being down included | 9.5 |
 | Technical quality | In a first trial with GradBuddy, a one-time loss was counted in every college year, which more than doubled the extra repayment | The loss is divided so that it counts once, and every answer is checked before it is shown. The portal and the extension share one panel and one guard | 9.5 |
 | Impact | Risks could be read as certain costs. Open rule questions were only in the documents | Each risk shows its assumption. Open questions are in the panel, on the page and in the email | 9 |
-| Presentation | Screenshots showed three mistakes that the tests had missed: the panel stuck in a corner, prices by date cut off on phones, and an unreadable table note | All three are fixed. The first two now have tests | 9 |
+| Presentation | Screenshots showed three mistakes that the tests had missed: the panel stuck in a corner, prices by date cut off on phones, and an unreadable table note | All three are fixed. The first two now have tests. The portal is online, so judges need only a link | 9.5 |
 
 ### Still weak, and known
 
-Two points stay below the target, because the builder cannot fix the cause alone. Impact needs an aid professional and real students. Presentation needs a public web address.
+Impact stays below the target, because the builder cannot fix the cause alone. It needs an aid professional and real students.
 
-- It has not been put online, so a judge must run it on a computer.
 - It works only on our demo portal. A real college site would need its own connection.
 - No aid professional, real student or screen reader user has tried it.
 - The debt estimate leaves out the cut in federal loan limits, because GradBuddy cannot represent it.
