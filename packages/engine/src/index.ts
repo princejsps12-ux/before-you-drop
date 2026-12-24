@@ -15,3 +15,4 @@ export * from './format.ts';
 export * from './students.ts';
 export * from './openQuestions.ts';
 export * from './explain.ts';
+export * from './email.ts';
