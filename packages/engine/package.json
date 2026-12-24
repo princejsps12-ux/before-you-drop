@@ -1,0 +1,9 @@
+{
+  "name": "@before-you-drop/engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pure financial-aid rules and option solver. No network, no clock, no AI.",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./src/index.ts"
+}
