@@ -53,7 +53,7 @@ function buckets(o: Outcome): string[] {
     row('TOTAL COST (1 + 2)', o.totalCostCents),
     row('3. Loan access lost (not in the total)', o.loanAccessLostCents),
     row('Cash you must find this term', o.cashNeededCents),
-    wrap(`Why: ${plainReason(o)}`, '  '),
+    wrap(plainReason(o), '  '),
     ...riskFindings(o).map((f) => wrap(`${usd(f.amountCents)} risk. ${f.assumption}`, '      ', '    - ')),
     ...o.askAidOffice.map((q) => wrap(`Ask your aid office: ${q.question} ${q.assumed}`, '      ', '    ? ')),
   ];

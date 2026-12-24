@@ -134,16 +134,16 @@ const maya: Scenario = {
 };
 
 /**
- * Same school and same rules as Maya. Only her own facts differ: her scholarship checks credits at
- * the END of the term, and she is already on a financial aid warning because of her GPA. So waiting does not help and
- * failing is expensive, which leaves one option far ahead of the rest.
+ * Same school and same rules as Maya. Only the student's own facts differ: the scholarship checks
+ * credits at the END of the term, and the GPA has already led to a financial aid warning. So waiting
+ * does not help and failing is expensive, which leaves one option far ahead of the rest.
  */
 const nina: Scenario = {
   school: lakeside,
   student: {
     ...maya.student,
     name: 'Nina Brooks',
-    story: 'Is failing Chemistry while on a financial aid warning. Her scholarship checks credits at the end of the term.',
+    story: 'Is failing Chemistry while on a financial aid warning. The scholarship checks credits at the end of the term.',
     pell: { scheduledAwardCents: dollars(6200), paid: true },
     scholarships: [
       {
