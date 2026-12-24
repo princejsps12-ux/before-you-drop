@@ -8,10 +8,12 @@ import { useMemo, useState, type ReactNode } from 'react';
 import type { StudentId } from '../lib/demo.ts';
 import { scenarioWithIdea, usePortal, type PortalState } from '../lib/session.ts';
 import { stepFor } from '../lib/steps.ts';
+import type { StoryStep } from '../lib/story.ts';
 import { AidEmail } from './AidEmail.tsx';
 import { DebtEstimate } from './DebtEstimate.tsx';
 import { OptionsTable } from './OptionsTable.tsx';
 import { PriceByDate } from './PriceByDate.tsx';
+import { StoryGuide } from './StoryGuide.tsx';
 import { CostSplit, SourceLink } from './parts.tsx';
 
 function trySolve(scenario: Scenario): Solution | string[] {
@@ -76,8 +78,8 @@ function QuickLinks({ hasDates }: { hasDates: boolean }) {
   );
 }
 
-export function Results({ id, drop }: { id: StudentId; drop: string[] | null }) {
-  const portal = usePortal(id);
+export function Results({ id, drop, story }: { id: StudentId; drop: string[] | null; story?: StoryStep[] }) {
+  const portal = usePortal(id, story !== undefined);
   const router = useRouter();
   const { scenario, done, profile, edited } = portal;
   const { classes, thinkingOfDropping, today } = scenario.student;
@@ -187,6 +189,7 @@ export function Results({ id, drop }: { id: StudentId; drop: string[] | null }) 
       <DebtEstimate key={JSON.stringify([profile, first.option, best?.outcome.option])} profile={profile} idea={first} best={same ? null : (best?.outcome ?? null)} ask={edited} />
 
       {email && <AidEmail key={email.body} email={email} />}
+      {story && <StoryGuide steps={story} at={story.length - 1} />}
     </>
   );
 }

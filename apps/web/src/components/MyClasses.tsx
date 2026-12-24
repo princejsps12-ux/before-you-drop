@@ -1,8 +1,9 @@
 'use client';
 
-import { joinNames, niceDate, type Option } from '@before-you-drop/engine';
+import { dateInWords, joinNames, niceDate, type Option } from '@before-you-drop/engine';
 import { BORROWING_EVENT, CHOOSE_EVENT, DROP_ATTRIBUTE, guardDropButtons, RESULTS_ATTRIBUTE, SCENARIO_ATTRIBUTE } from '@before-you-drop/panel';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { borrowingFor } from '../lib/askDebt.ts';
 import type { StudentId } from '../lib/demo.ts';
@@ -10,11 +11,16 @@ import { gradeName } from '../lib/grades.ts';
 import { useOpenPanel } from '../lib/panelHost.ts';
 import { scenarioWithIdea, usePortal } from '../lib/session.ts';
 import { readOption, stepFor } from '../lib/steps.ts';
+import { STORY, STORY_EMAIL, type StoryStep } from '../lib/story.ts';
 import { useExtension } from '../lib/useExtension.ts';
 import { DetailsForm, TodayField } from './DetailsForm.tsx';
+import { StoryPath } from './StoryPath.tsx';
 
-export function MyClasses({ id }: { id: StudentId }) {
-  const portal = usePortal(id);
+/** `story` turns the page into the guided path. The page, the panel and the numbers stay the same. */
+export function MyClasses({ id, story }: { id: StudentId; story?: StoryStep[] }) {
+  const inStory = story !== undefined;
+  const portal = usePortal(id, inStory);
+  const router = useRouter();
   const panel = useOpenPanel();
   const extension = useExtension();
   const [notice, setNotice] = useState('');
@@ -34,13 +40,17 @@ export function MyClasses({ id }: { id: StudentId }) {
     const onChoose = (event: Event): void => {
       const option: Option | null = event instanceof CustomEvent ? readOption(event.detail, scenario) : null;
       if (!option) return;
+      if (inStory) {
+        router.push(STORY_EMAIL); // Nina writes to the aid office first, so nothing is changed yet.
+        return;
+      }
       setNotice(option.kind === 'keep' ? 'You kept every class. Nothing was changed.' : '');
       update(stepFor(option, student.today));
       message.current?.focus();
     };
     document.addEventListener(CHOOSE_EVENT, onChoose);
     return () => { document.removeEventListener(CHOOSE_EVENT, onChoose); };
-  }, [scenario, student.today, update]);
+  }, [scenario, student.today, update, inStory, router]);
 
   // One more line for the open panel: what borrowing the loss could add. The panel never waits for it.
   const openClass = panel?.classId;
@@ -62,30 +72,32 @@ export function MyClasses({ id }: { id: StudentId }) {
   const changed = done.dropIds.length > 0 || planned !== null;
   return (
     <div {...{ [SCENARIO_ATTRIBUTE]: JSON.stringify(scenarioWithIdea(portal, [])), [RESULTS_ATTRIBUTE]: `/students/${id}/results` }}>
-      <p className="crumb"><Link href="/">All students</Link></p>
+      {!inStory && <p className="crumb"><Link href="/">All students</Link></p>}
       <div className="headline">
         <div>
           <h1>{student.name}</h1>
           <p>{school.name}</p>
           {!edited && <p>{student.story}</p>}
         </div>
-        <TodayField portal={portal} />
+        {inStory ? <p className="day"><span className="small">Today in the demo</span>{dateInWords(student.today)}</p> : <TodayField portal={portal} />}
       </div>
 
-      <div className="mode">
-        <p className="grow">
-          {extension
-            ? <><strong>The browser extension is on.</strong> It pauses the Drop buttons on this page.</>
-            : builtIn
-              ? <><strong>Try without installing is on.</strong> Click Drop to see the real cost first.</>
-              : <><strong>Before You Drop is off.</strong> Drop works at once, as on most college sites.</>}
-        </p>
-        {!extension && (
-          <button type="button" role="switch" aria-checked={builtIn} className="switch" onClick={() => { update({ builtIn: !builtIn }); }}>
-            <span aria-hidden="true" />Try without installing
-          </button>
-        )}
-      </div>
+      {!inStory && (
+        <div className="mode">
+          <p className="grow">
+            {extension
+              ? <><strong>The browser extension is on.</strong> It pauses the Drop buttons on this page.</>
+              : builtIn
+                ? <><strong>Try without installing is on.</strong> Click Drop to see the real cost first.</>
+                : <><strong>Before You Drop is off.</strong> Drop works at once, as on most college sites.</>}
+          </p>
+          {!extension && (
+            <button type="button" role="switch" aria-checked={builtIn} className="switch" onClick={() => { update({ builtIn: !builtIn }); }}>
+              <span aria-hidden="true" />Try without installing
+            </button>
+          )}
+        </div>
+      )}
 
       <div className="message" role="status" tabIndex={-1} ref={message} data-empty={!changed && notice === ''}>
         {done.dropIds.length > 0 && (
@@ -118,16 +130,18 @@ export function MyClasses({ id }: { id: StudentId }) {
                     <h3>{c.name}</h3>
                     <p>{c.credits} credits. {late ? `Starts ${niceDate(c.startDate)}` : `Expected grade: ${gradeName(c.expectedGradePoints)}`}{planned?.dropIds.includes(c.id) === true && `. Planned drop: ${niceDate(planned.date)}`}</p>
                   </div>
-                  {!late && <button type="button" className="button drop" {...{ [DROP_ATTRIBUTE]: c.id }} onClick={() => { drop(c.id); }}>Drop<span className="hidden"> {c.name}</span></button>}
+                  {!late && <button type="button" className={inStory && c.id === STORY.classId ? 'button drop spot' : 'button drop'} {...{ [DROP_ATTRIBUTE]: c.id }} onClick={() => { drop(c.id); }}>Drop<span className="hidden"> {c.name}</span></button>}
                 </li>
               );
             })}
           </ul>
         )}
-        <p><Link href={`/students/${id}/results`}>See every option and its cost</Link></p>
+        {!inStory && <p><Link href={`/students/${id}/results`}>See every option and its cost</Link></p>}
       </section>
 
-      <DetailsForm key={JSON.stringify([scenario, profile])} portal={portal} onSaved={(text) => { setNotice(text); message.current?.focus(); }} />
+      {story
+        ? <StoryPath steps={story} portal={portal} panel={panel} />
+        : <DetailsForm key={JSON.stringify([scenario, profile])} portal={portal} onSaved={(text) => { setNotice(text); message.current?.focus(); }} />}
     </div>
   );
 }

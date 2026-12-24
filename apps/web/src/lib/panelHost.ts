@@ -1,7 +1,8 @@
 'use client';
 
-import { CLOSE_EVENT, OPEN_EVENT } from '@before-you-drop/panel';
+import { CLOSE_EVENT, DROP_ATTRIBUTE, OPEN_EVENT } from '@before-you-drop/panel';
 import { useEffect, useState } from 'react';
+import { STORY } from './story.ts';
 
 const PANEL = '[data-byd-panel]';
 const openDialog = (): HTMLDialogElement | null | undefined => document.querySelector(PANEL)?.shadowRoot?.querySelector('dialog');
@@ -12,7 +13,7 @@ export interface OpenPanel {
   host: Element;
 }
 
-/** Follows the panel on this page, whoever opened it: the page or the extension. */
+/** Follows the panel on this page, whoever opened it: the page, the extension or the story. */
 export function useOpenPanel(): OpenPanel | null {
   const [open, setOpen] = useState<OpenPanel | null>(null);
   useEffect(() => {
@@ -32,3 +33,12 @@ export function useOpenPanel(): OpenPanel | null {
   }, []);
   return open;
 }
+
+export const closePanel = (): void => { openDialog()?.close(); };
+export const clickDrop = (): void => { document.querySelector<HTMLElement>(`[${DROP_ATTRIBUTE}="${STORY.classId}"]`)?.click(); };
+/** Scrolls only the text of the panel. Its title and buttons stay in place. */
+export const scrollToBest = (): void => {
+  const body = openDialog()?.querySelector('.body');
+  const best = body?.querySelector('.best');
+  if (body && best) body.scrollTop += best.getBoundingClientRect().top - body.getBoundingClientRect().top - 16;
+};

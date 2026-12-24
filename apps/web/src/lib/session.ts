@@ -20,9 +20,11 @@ export interface PortalState {
 }
 
 const EVENT = 'byd-state';
-const cache = new Map<StudentId, { raw: string | null; state: PortalState }>();
+/** The guided story has its own place, so it never touches what the visitor did as Nina. */
+type Slot = StudentId | `story-${StudentId}`;
+const cache = new Map<Slot, { raw: string | null; state: PortalState }>();
 
-const NOTHING_DONE: PortalState['done'] = { dropIds: [], addIds: [] };
+export const NOTHING_DONE: PortalState['done'] = { dropIds: [], addIds: [] };
 
 const initial = new Map<StudentId, PortalState>();
 function initialState(id: StudentId): PortalState {
@@ -35,16 +37,16 @@ function initialState(id: StudentId): PortalState {
   return state;
 }
 
-const keyFor = (id: StudentId): string => `before-you-drop:${id}`;
+const keyFor = (slot: Slot): string => `before-you-drop:${slot}`;
 
-function read(id: StudentId): PortalState {
+function read(id: StudentId, slot: Slot): PortalState {
   let raw: string | null;
   try {
-    raw = sessionStorage.getItem(keyFor(id));
+    raw = sessionStorage.getItem(keyFor(slot));
   } catch {
-    return cache.get(id)?.state ?? initialState(id); // Storage is blocked. Memory still works.
+    return cache.get(slot)?.state ?? initialState(id); // Storage is blocked. Memory still works.
   }
-  const known = cache.get(id);
+  const known = cache.get(slot);
   if (known?.raw === raw) return known.state;
   let state = initialState(id);
   if (raw !== null) {
@@ -55,19 +57,19 @@ function read(id: StudentId): PortalState {
       // Saved by an older version, or damaged. Start again from the demo student.
     }
   }
-  cache.set(id, { raw, state });
+  cache.set(slot, { raw, state });
   return state;
 }
 
-function write(id: StudentId, state: PortalState): void {
+function write(slot: Slot, state: PortalState): void {
   const raw = JSON.stringify(state);
   let stored: string | null = raw;
   try {
-    sessionStorage.setItem(keyFor(id), raw);
+    sessionStorage.setItem(keyFor(slot), raw);
   } catch {
     stored = null;
   }
-  cache.set(id, { raw: stored, state });
+  cache.set(slot, { raw: stored, state });
   window.dispatchEvent(new Event(EVENT));
 }
 
@@ -85,9 +87,10 @@ export interface Portal extends PortalState {
   reset: () => void;
 }
 
-export function usePortal(id: StudentId): Portal {
-  const state = useSyncExternalStore(subscribe, () => read(id), () => initialState(id));
-  const update = useCallback((change: Partial<PortalState>) => { write(id, { ...read(id), ...change }); }, [id]);
+export function usePortal(id: StudentId, inStory = false): Portal {
+  const slot: Slot = inStory ? `story-${id}` : id;
+  const state = useSyncExternalStore(subscribe, () => read(id, slot), () => initialState(id));
+  const update = useCallback((change: Partial<PortalState>) => { write(slot, { ...read(id, slot), ...change }); }, [id, slot]);
   return {
     ...state,
     id,

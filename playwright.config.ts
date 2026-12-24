@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 // Lets several test runs share servers that are already up.
 const reuseExistingServer = process.env['E2E_REUSE'] === '1';
-const portal = /portal\.spec|results\.spec/;
+const portal = /(portal|results|story)\.spec/;
 
 export default defineConfig({
   testDir: 'e2e',
