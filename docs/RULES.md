@@ -80,12 +80,14 @@ These are contracts between the student and the school or donor. **Everything he
 
 ## Unverified: what we assume and why
 
+When one of these four points changes a result, the panel, the results page and the email all show it under "Ask your aid office".
+
 1. **Loans after a full withdrawal, if the student comes back next term.** The Handbook says to recompute the limit and take off money already paid, but gives no worked example. We count 0 credits for the term left and take off only the loan money the student kept.
 2. **A drop on the census date itself.** We count it as before the deadline, so it reduces Pell. The Handbook says "up to" the date. Schools may decide this differently.
 3. **Swapping a class after the refund period.** We assume the school keeps the non-refunded part and also charges for the new class. Some schools waive this for even swaps.
 4. **Next year's Pell.** When next term is in a new award year, we assume the same Pell award. The real award is not known yet.
 
-## Not covered in Phase 1
+## Not covered
 
 Quarter and clock-hour programs, graduate students, state grants, TEACH and Parent PLUS, loan origination fees (enter the amount after fees), students whose loan limit is already prorated in a final short term, the Pell lifetime limit, classes that end before the drop date, and housing refunds.
 

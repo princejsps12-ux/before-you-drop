@@ -1,4 +1,27 @@
-# Self-review of Phase 1
+# Self-review
+
+## Phase 2: portal, extension, debt estimate and email
+
+The five judging points again, with the same target. The scores are the builder's own opinion, made with AI help. They are not a judge's scores.
+
+| Point | What was weak at first | What changed | Own score |
+|---|---|---|---|
+| Creativity | Maya's two best options tied, so the big moment was weak | Nina's best option is $1,500 ahead of the next one. The panel shows cash as solid and risk as striped, so the difference is visible at once | 9.5 |
+| Functionality | Changing the idea on the results page waited for the server | The page answers at once. All main paths are tested in a real browser, GradBuddy being down included | 9.5 |
+| Technical quality | In a first trial with GradBuddy, a one-time loss was counted in every college year, which more than doubled the extra repayment | The loss is divided so that it counts once, and every answer is checked before it is shown. The portal and the extension share one panel and one guard | 9.5 |
+| Impact | Risks could be read as certain costs. Open rule questions were only in the documents | Each risk shows its assumption. Open questions are in the panel, on the page and in the email | 9 |
+| Presentation | Screenshots showed three mistakes that the tests had missed: the panel stuck in a corner, prices by date cut off on phones, and an unreadable table note | All three are fixed. The first two now have tests | 9 |
+
+### Still weak, and known
+
+Two points stay below the target, because the builder cannot fix the cause alone. Impact needs an aid professional and real students. Presentation needs a public web address.
+
+- It has not been put online, so a judge must run it on a computer.
+- It works only on our demo portal. A real college site would need its own connection.
+- No aid professional, real student or screen reader user has tried it.
+- The debt estimate leaves out the cut in federal loan limits, because GradBuddy cannot represent it.
+
+## Phase 1: rules engine and solver
 
 The work was reviewed against the five judging points. The target was 9.5 out of 10 for each. The scores are the builder's own opinion, made with AI help. They are not a judge's scores.
 
@@ -10,8 +33,8 @@ The work was reviewed against the five judging points. The target was 9.5 out of
 | Impact | Jordan was told Pell was safe because of "full-time", which was the wrong reason. Swaps did not say the new class must count toward the degree | The reason is correct, the warning is there, and a cut in loan access is stated clearly | 9.5 |
 | Presentation | Sources filled the middle of the report. "Waiting saves money" could mislead a student who is ill | Sources moved to the end. The report says waiting only works if the student really keeps attending | 9.5 for a command-line phase |
 
-## Still weak, on purpose
+### Still weak after Phase 1
 
-- There is no visual interface yet. That is Phase 2, and it matters most for presentation.
+- There was no visual interface. Phase 2 added it.
 - Real schools' settings must be typed in. Nothing reads them automatically.
 - No aid professional and no real student has tried it yet.

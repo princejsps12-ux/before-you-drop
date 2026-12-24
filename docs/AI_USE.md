@@ -4,20 +4,22 @@ This page is meant to be complete and honest.
 
 ## In the product: none
 
-The tool does not call any AI. Every dollar, date, ranking and sentence comes from fixed code and fixed text templates. The engine has no network access.
+The tool does not call any AI. Every dollar, date, ranking and sentence comes from fixed code and fixed text templates. That includes the email to the aid office. The engine has no network access. The debt estimate comes from the GradBuddy service, not from us.
 
 ## In building it: a lot
 
-Phase 1 was built with **Claude Code** (Anthropic, model Claude Opus 5.6) on 25 December 2026.
+Both phases were built with **Claude Code** (Anthropic, model Claude Opus 5.6) on 25 December 2026. Phase 1 is the engine. Phase 2 is the portal, the extension, the debt estimate and the email.
 
-**Prince Pandey (the entrant)** chose the idea, the rules to cover, the project structure, the kinds of options, the three-bucket idea, the tests to require and the quality bar, and gave these to the AI as written instructions.
+**Prince Pandey (the entrant)** chose the idea, the rules to cover, the project structure, the kinds of options, the three-bucket idea, the tests to require and the quality bar. For Phase 2 the entrant also chose the pages, the panel and its buttons, the privacy rules and the GradBuddy comparison. Prince gave all of this to the AI as written instructions.
 
 **The AI** did the following from those instructions:
 
 - searched for and read the official sources, and wrote `docs/RULES.md`
 - designed and wrote the code, the tests and the command
-- made up the three fictional students and schools
-- reviewed its own work and fixed what it found
+- made up the four fictional students and three schools
+- designed the look of the portal and the panel, and drew the extension icons
+- worked out the GradBuddy method and tested it on the live service
+- opened the app, looked at screenshots, reviewed its own work and fixed what it found
 - wrote the documents, this page included
 - made the Git commits, which name the AI as co-author
 
@@ -32,3 +34,4 @@ Phase 1 was built with **Claude Code** (Anthropic, model Claude Opus 5.6) on 25 
 
 - No financial aid professional has checked the rules.
 - No real student data was used, and no real school's settings were tested.
+- No student, and no person who uses a screen reader, has tried it. Accessibility was checked with an automatic tool and with keyboard tests.

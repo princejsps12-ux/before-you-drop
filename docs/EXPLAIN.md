@@ -8,7 +8,7 @@ A student is failing a class and wants to drop it. The website has a "Drop" butt
 
 Dropping one class can cut a grant, end a scholarship, and reduce next term's loan. Doing the same thing a few days later can cost almost nothing. Most students find out too late.
 
-**Our tool shows the real cost first, and then finds the cheapest alternative.**
+**Our tool pauses the click, shows what it could cost, and then finds the cheapest alternative.** The student always decides. "Drop anyway" always works.
 
 ## Words to know
 
@@ -77,6 +77,27 @@ We never mix these:
 
 **Total cost = bucket 1 + bucket 2.** Loans are not in the total. Borrowing $780 less does not make you $780 poorer, because you would have to pay it back.
 
+**A risk is not a certain cost.** We always call it "at risk" and show what we assumed. In pictures, cash lost now is solid red and risk is striped.
+
+### Maya's numbers, line by line
+
+| | Drop today (Sep 10) | Drop on Sep 15 | Keep every class |
+|---|---|---|---|
+| Pell | $924.37 lost | $0: credits were locked on Sep 14 | $0 |
+| Scholarship now | $600 lost | $0: credits were checked on Sep 14 | $0 |
+| Tuition | $240 back | $240 back | $0 |
+| **Cash now** | **$1,284.37 lost** | **$240 back** | **$0** |
+| Take 3 credits again | $480 at risk | $480 at risk | $480 at risk |
+| Next term's scholarship | $600 at risk | $0 | $0 |
+| **Future risk** | **$1,080** | **$480** | **$480** |
+
+- **Why does keeping every class cost $480?** Maya expects an F in Chemistry. An F gives no credits, so the 3 credits must be taken again at $160 each. If Maya passes, this is $0.
+- **Why is Sep 15 minus $240?** The school still refunds half of the $480 until Sep 18, and no aid is lost any more. So $240 comes back.
+
+### Why there is a Nina
+
+Maya's two best options tie at $240. So we made Nina, with the same school and the same rules. Only the student's facts are different: lower grades, a financial aid warning, and a scholarship that checks credits at the end of the term. Now waiting does not help. The best option costs $240 and the next one costs $1,740.
+
 ## The solver: how it finds the best answer
 
 1. **List** every option: keep all, drop any group of classes, swap to a late-start class, or leave everything. It does this for every allowed day.
@@ -87,12 +108,31 @@ We never mix these:
 
 Why is the answer the best one? Because we check **all** the options. There is no shortcut that could miss one. The computer does it in less than a second.
 
+## What the student sees
+
+1. **The portal.** A demo college website. Pick a student and click "Drop" next to a class.
+2. **The panel.** The click is paused. The panel shows the cost in big numbers, the best option, the reasons with links, and three buttons: "See all options", "Drop anyway" and "Cancel".
+3. **The results page.** Every option, the price on each date, the questions for the aid office, the debt estimate and an email.
+
+**The extension and the "Try without installing" switch use the same code.** The extension asks for no permissions, runs only on the demo portal, and stores and sends nothing.
+
+**If our code fails, the drop still goes through.** We would rather show nothing than block a student.
+
+## The debt estimate
+
+GradBuddy is another service. It plans student loans. We ask it for a plan before the drop and after it.
+
+**Example:** dropping Chemistry costs Nina $1,285 now. If Nina borrows that money, GradBuddy says the debt grows by $1,285 and Nina pays back $1,600 more in total. With the best option it is only $297 more.
+
+We send only what GradBuddy can really show: lost grants, lost scholarships and tuition. We do not send risks or loan limits. The full method is in [GRADBUDDY.md](GRADBUDDY.md).
+
 ## How we know the numbers are right
 
 - **Official examples.** The government publishes worked examples. Our code gives the same answers.
 - **Edges.** We test 12 and 11 credits, 6 and 5 credits, the day before, on and after the census date, and the 60% point.
 - **A second calculator.** We wrote a separate one just for testing. Both agree on every option for 400 random students.
 - **Planted mistakes.** We put 14 bugs into copies of the code on purpose. The tests caught all 14.
+- **A real browser.** Tests click through the site on a desktop and a phone size, and with the real extension.
 
 ## Where things are
 
@@ -107,7 +147,19 @@ Why is the answer the best one? Because we check **all** the options. There is n
 | `src/evaluate.ts` | Prices one option |
 | `src/solver.ts` | Finds the best option |
 | `src/format.ts` | Turns the result into text |
-| `src/students.ts` | Three made-up students |
+| `src/students.ts` | Four made-up students |
+| `src/explain.ts` | One plain sentence for each result |
+| `src/openQuestions.ts` | The four things to ask the aid office |
+| `src/email.ts` | The email template |
+
+These are all in `packages/engine`. The other parts:
+
+| Folder | Job |
+|---|---|
+| `packages/panel` | Pauses the click and draws the panel |
+| `apps/web` | The demo portal, and the call to GradBuddy |
+| `apps/extension` | The browser extension |
+| `e2e` | The browser tests |
 
 ## Questions a judge may ask
 
@@ -130,8 +182,14 @@ We count missing credits, not specific classes. The tool warns the student to ch
 You would need to take those credits again. We count that the same way for every option, so the comparison is fair.
 
 **What is next?**
-Phase 2 is the web page and a browser extension that appears before the "Drop" button is pressed. Both will use this same engine.
+Real schools. Each school would have to give its dates, prices and refund rules. An aid office should check the rules first.
+
+**Would it work on a real college website today?**
+No. It only runs on our demo portal. The portal gives the panel the student's details. A real school would have to do the same.
+
+**Does it collect data?**
+No. Changes stay in the browser tab. The debt estimate sends the college, major, state and family income to GradBuddy, never the name. If you typed your own details, it asks you first.
 
 ## Say it in 20 seconds
 
-> "Before you drop a class, you should know the price. Maya was about to lose $2,364. Waiting five days, or swapping to a late-start class, makes it $240. We check every option on every day, using the official rules, and we show the source for each number."
+> "Before you drop a class, you should know the price. Nina is about to drop Chemistry. It could cost $2,515. Swapping to a late-start class makes it $240. We pause the click, check every option on every day with the official rules, and show the source for each number."
