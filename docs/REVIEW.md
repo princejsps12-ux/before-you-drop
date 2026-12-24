@@ -6,7 +6,7 @@ The README, the video script and the Devpost text were compared with the app and
 
 | What it said | What is true, and what it says now |
 |---|---|
-| "The Drop button never shows the price" | We did not check every college. The README and the video now say "does not". The headline on the site keeps "never", as a slogan |
+| "The Drop button never shows the price" | We did not check every college. The site, the share image, the README and the video now all say "does not" |
 | The study was about "Texas community colleges" | It was about one community college district in Texas |
 | Going from 12 to 9 credits "before the census date cuts Pell to 75%" | 9 credits do pay 75%. Whether a drop still counts is the school's choice. These are now two separate facts |
 | "Every amount" links to an official rule | Only the federal rules do. School and scholarship rules are made up, and marked so |

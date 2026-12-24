@@ -16,7 +16,7 @@ export default function Home() {
     <Shell place="product">
       <section className="hero">
         <div>
-          <h1>The Drop button never shows the price.</h1>
+          <h1>The Drop button does not show the price.</h1>
           <p className="lead">Dropping one class can cut a grant, end a scholarship and shrink the next loan. We pause the click, show what it could cost, and find the cheapest alternative.</p>
           <p className="row"><Link className="button go start" href="/story">See Nina’s story</Link><span className="small">5 steps, under a minute</span></p>
         </div>

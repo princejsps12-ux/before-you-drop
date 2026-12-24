@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://before-you-drop.vercel.app'),
   title: { default: `${title}: the price of the Drop button`, template: `%s | ${title}` },
   description,
-  openGraph: { type: 'website', siteName: title, title: 'The Drop button never shows the price.', description },
+  openGraph: { type: 'website', siteName: title, title: 'The Drop button does not show the price.', description },
   twitter: { card: 'summary_large_image' },
 };
 export const viewport: Viewport = {
