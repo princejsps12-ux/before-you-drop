@@ -190,12 +190,12 @@ export function createEvaluator(scenario: Scenario): (option: Option) => Outcome
         askAidOffice.push(openQuestion.loansAfterWithdrawal());
       }
     } else if (changed) {
-      const pellOn = (day: IsoDate): PellCredits =>
+      const pellOn = (day: IsoDate, joined: readonly ClassInfo[] = added): PellCredits =>
         pellCredits(
           [
             // A class not begun on the real date stays "never attended", whatever day is tried.
             ...student.classes.map((c) => ({ ...c, ...(dropped.includes(c) ? { droppedOn: c.startDate <= date ? day : date } : {}) })),
-            ...added.map((c) => ({ ...c, addedOn: day })),
+            ...joined.map((c) => ({ ...c, addedOn: day })),
           ],
           school.pell,
         );
@@ -203,7 +203,16 @@ export function createEvaluator(scenario: Scenario): (option: Option) => Outcome
       if (pell.lockedOn === date && pellFor(pellOn(addDays(date, 1)).credits).amountCents !== pellFor(pell.credits).amountCents) {
         askAidOffice.push(openQuestion.censusDay(date));
       }
-      const change = pellChange(baseline.pell, pellFor(pell.credits), pell.lockedOn, date);
+      const pellAfter = pellFor(pell.credits);
+      const later = added.filter((c) => c.startDate > school.pell.censusDate);
+      const [firstDay] = later.map((c) => c.startDate).sort();
+      if (firstDay !== undefined) {
+        // A class counts for Pell only once the student attends it (34 CFR 690.80(b)(2)(ii)).
+        const ifNeverBegun = pellFor(pellOn(date, added.filter((c) => !later.includes(c))).credits);
+        const atStake = pellAfter.amountCents - ifNeverBegun.amountCents;
+        if (atStake > 0) askAidOffice.push(openQuestion.lateStartPell(joinNames(later.map((c) => c.name)), creditsOf(later), firstDay, school.pell.censusDate, atStake));
+      }
+      const change = pellChange(baseline.pell, pellAfter, pell.lockedOn, date);
       federalGrantsCents = change.amountCents;
       loanResult = loansFor(newCredits, student.loans.paidThisTerm);
       findings.push({ ...change, rule: 'pell' });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, eachDay, isIsoDate, lengthInDays, niceDate } from '../src/dates.ts';
+import { addDays, dateInWords, eachDay, isIsoDate, lengthInDays, niceDate } from '../src/dates.ts';
 import { mulDiv, roundToDollar, usd, wholePercent } from '../src/money.ts';
 
 describe('money', () => {
@@ -40,5 +40,6 @@ describe('dates', () => {
   });
   it('prints dates', () => {
     expect(niceDate('2026-09-04')).toBe('Sep 4, 2026');
+    expect(dateInWords('2026-09-10')).toBe('Thu, Sep 10, 2026');
   });
 });

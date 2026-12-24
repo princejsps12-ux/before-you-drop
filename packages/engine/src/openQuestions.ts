@@ -2,9 +2,9 @@ import type { IsoDate } from './dates.ts';
 import { niceDate } from './dates.ts';
 import { usd, type Cents } from './money.ts';
 
-export type OpenQuestionId = 'loansAfterWithdrawal' | 'censusDay' | 'swapRefund' | 'nextYearPell';
+export type OpenQuestionId = 'loansAfterWithdrawal' | 'censusDay' | 'swapRefund' | 'nextYearPell' | 'lateStartPell';
 
-/** A point that official sources do not settle. docs/RULES.md lists the same four. */
+/** A point the school decides, or that official sources do not settle. docs/RULES.md lists the same five. */
 export interface OpenQuestion {
   id: OpenQuestionId;
   /** What the student should ask. */
@@ -28,6 +28,12 @@ export const openQuestion = {
     id: 'swapRefund',
     question: `If I swap one class for another now, do you still charge the ${usd(extra)} that is not refunded?`,
     assumed: `We assume yes. Some schools waive it for an even swap, which would make this ${usd(extra)} cheaper.`,
+  }),
+  /** `atStake` is the Pell that rests on classes joined now that begin only after the census date. */
+  lateStartPell: (names: string, credits: number, firstDay: IsoDate, censusDate: IsoDate, atStake: Cents): OpenQuestion => ({
+    id: 'lateStartPell',
+    question: `If I join ${names} and attend from ${niceDate(firstDay)}, do those ${credits} credits count for my Pell Grant? Your census date, ${niceDate(censusDate)}, is before that.`,
+    assumed: `We assume yes, if you attend at least one day. If you never start, or your school does not count these credits, you lose ${usd(atStake)} more of Pell this term.`,
   }),
   nextYearPell: (): OpenQuestion => ({
     id: 'nextYearPell',

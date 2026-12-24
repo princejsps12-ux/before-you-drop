@@ -33,8 +33,13 @@ export function eachDay({ start, end }: DateRange): IsoDate[] {
 
 export const within = (date: IsoDate, { start, end }: DateRange): boolean => date >= start && date <= end;
 
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
 /** "2026-09-14" → "Sep 14, 2026" */
 export function niceDate(date: IsoDate): string {
   const [year, month, day] = date.split('-').map(Number);
   return `${MONTHS[(month ?? 1) - 1] ?? ''} ${day ?? ''}, ${year ?? ''}`;
 }
+
+/** "2026-09-14" → "Mon, Sep 14, 2026". Words, because 10/09 is a different day in different countries. */
+export const dateInWords = (date: IsoDate): string => `${WEEKDAYS[new Date(toDay(date) * MS_PER_DAY).getUTCDay()] ?? ''}, ${niceDate(date)}`;

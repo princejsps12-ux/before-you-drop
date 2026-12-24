@@ -22,9 +22,9 @@ describe('panel text', () => {
     expect(v.unchanged.every((r) => r.amount === '')).toBe(true);
   });
   it('shows an unverified rule once, even when it affects both options', () => {
-    expect(viewForDrop(maya, 'chem').questions.map((q) => q.id)).toEqual(['swapRefund']);
+    expect(viewForDrop(maya, 'chem').questions.map((q) => q.id)).toEqual(['lateStartPell', 'swapRefund']);
     const census: Scenario = { ...maya, student: { ...maya.student, today: '2026-09-14' } };
-    expect(viewForDrop(census, 'chem').questions.map((q) => q.id)).toEqual(['censusDay', 'swapRefund']);
+    expect(viewForDrop(census, 'chem').questions.map((q) => q.id)).toEqual(['censusDay', 'lateStartPell', 'swapRefund']);
   });
   it('says when the first idea is already the best', () => {
     expect(viewForDrop(jordan, 'calculus').bestIs).toBe('same');

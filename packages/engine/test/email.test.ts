@@ -17,6 +17,7 @@ describe('email to the aid office', () => {
   });
   it('includes the unverified rules that affect either option', () => {
     expect(write(nina)?.body).toContain('do you still charge the $240 that is not refunded?');
+    expect(write(nina)?.body).toContain('do those 3 credits count for my Pell Grant?');
   });
   it('fits every student, numbers its questions and never invents a student id', () => {
     for (const s of [nina, maya, jordan, sam]) {

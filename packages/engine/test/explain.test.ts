@@ -82,7 +82,7 @@ describe('Nina: one option is clearly better', () => {
   });
 });
 
-describe('the four unverified rules', () => {
+describe('the five points to ask the aid office', () => {
   const asks = (s: Scenario, option: Option) => createEvaluator(s)(option).askAidOffice.map((q) => q.id);
   const everything = (s: Scenario, date: string): Option => ({ kind: 'withdraw', date, dropIds: s.student.classes.map((c) => c.id), addIds: [] });
 
@@ -99,11 +99,29 @@ describe('the four unverified rules', () => {
   });
   it('swap refund: only when part of the old class is not refunded', () => {
     const swap = (date: string): Option => ({ kind: 'swap', date, dropIds: ['chem'], addIds: ['psych'] });
-    expect(asks(maya, swap('2026-09-04'))).toEqual([]);
-    expect(asks(maya, swap('2026-09-10'))).toEqual(['swapRefund']);
-    expect(createEvaluator(maya)(swap('2026-09-10')).askAidOffice[0]?.question).toContain('$240');
+    expect(asks(maya, swap('2026-09-04'))).not.toContain('swapRefund');
+    expect(asks(maya, swap('2026-09-10'))).toContain('swapRefund');
+    expect(createEvaluator(maya)(swap('2026-09-10')).askAidOffice.find((q) => q.id === 'swapRefund')?.question).toContain('$240');
     const flat: Scenario = { ...maya, school: { ...maya.school, tuition: { kind: 'flat', flatCents: dollars(5200), minCredits: 9, maxCredits: 18, perCreditCents: dollars(430) } } };
-    expect(asks(flat, swap('2026-09-10'))).toEqual([]);
+    expect(asks(flat, swap('2026-09-10'))).not.toContain('swapRefund');
+  });
+  it('late-start Pell: Nina keeps $775 only if she starts Psychology, which begins after the census date', () => {
+    const swap = (s: Scenario, date: string) => createEvaluator(s)({ kind: 'swap', date, dropIds: ['chem'], addIds: ['psych'] });
+    const today = swap(nina, '2026-09-10');
+    expect(today.cashLost.federalGrantsCents).toBe(0);
+    const question = today.askAidOffice.find((q) => q.id === 'lateStartPell');
+    expect(question?.question).toContain('attend from Oct 19, 2026, do those 3 credits count');
+    expect(question?.assumed).toContain('you lose $775 more of Pell');
+    // After the census date Chemistry is locked in, so Pell no longer rests on Psychology.
+    expect(asks(nina, { kind: 'swap', date: '2026-09-15', dropIds: ['chem'], addIds: ['psych'] })).not.toContain('lateStartPell');
+    const neverRecalculates = { ...nina, school: { ...nina.school, pell: { ...nina.school.pell, recalculates: false } } };
+    expect(asks(neverRecalculates, { kind: 'swap', date: '2026-09-10', dropIds: ['chem'], addIds: ['psych'] })).not.toContain('lateStartPell');
+  });
+  it('late-start Pell: a school with one census date is asked only about a class joined by then', () => {
+    const oneDate: Scenario = { ...nina, school: { ...nina.school, lateClasses: nina.school.lateClasses.map(({ censusDate: _own, ...c }) => c) } };
+    const swap = (date: string): Option => ({ kind: 'swap', date, dropIds: ['chem'], addIds: ['psych'] });
+    expect(asks(oneDate, swap('2026-09-13'))).toContain('lateStartPell');
+    expect(asks(oneDate, swap('2026-09-15'))).not.toContain('lateStartPell');
   });
   it("next year's Pell: only when next term is in a new year and aid is at risk", () => {
     const keep: Option = { kind: 'keep', date: '2026-10-05', dropIds: [], addIds: [] };

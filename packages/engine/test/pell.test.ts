@@ -71,6 +71,14 @@ describe('Pell and the census date', () => {
       lockedOn: null,
     });
   });
+  it('Handbook Vol. 7, Ch. 7, "Tuition and Fee Charges and Recalculation": 12 credits, but a 3-credit class after the add/drop date is never started, pays 75%', () => {
+    const late = threeCredit({ startDate: '2026-10-19', addedOn: '2026-09-10' });
+    const begun = [threeCredit(), threeCredit(), threeCredit()];
+    expect(pellCredits([...begun, late], policy).credits).toBe(12);
+    const neverStarted = pellCredits([...begun, { ...late, droppedOn: '2026-10-18' }], policy);
+    expect(neverStarted.credits).toBe(9);
+    expect(pellForTerm(input(neverStarted.credits)).intensityPercent).toBe(75);
+  });
   it('ignores a class added after the only census date', () => {
     const late = threeCredit({ startDate: '2026-10-19', addedOn: '2026-10-01' });
     expect(pellCredits([threeCredit(), late], policy).credits).toBe(3);
