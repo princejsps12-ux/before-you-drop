@@ -80,6 +80,7 @@ You do not need to press record and play at the same moment. The command finds y
 
 - **You made a mistake while reading.** Record again from the start. It takes three minutes.
 - **The voice starts too early or too late.** Listen for the second when you say "Hi", and run `npm run voice -- --start 3.2` with your number.
+- **Your file has another name or ending.** Type `npm run voice -- --file`, a space, and then drag the file into the Terminal window.
 - **You talk more slowly than the captions.** That is fine. The last picture waits for you. The command stops if you talk past 2:58.
 
 ## Put it on YouTube

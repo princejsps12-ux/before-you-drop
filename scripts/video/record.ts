@@ -2,7 +2,7 @@
  * Films the live site for the demo video, then puts in the zooms, the mouse and the captions.
  *
  *   npm run video                             builds the extension for the live site, then films everything
- *   node scripts/video/record.ts nina close   films only these takes again
+ *   node scripts/video/record.ts nina close   films only these takes again, after a full run
  *
  * The site is real and live. Each frame is a picture of the real page, so the time a page needs to
  * load looks shorter than it is. Needs ffmpeg. Everything lands in ../before-you-drop-submission,
