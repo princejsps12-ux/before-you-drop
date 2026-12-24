@@ -1,45 +1,32 @@
 'use client';
 
-import { dollars, findProblems, isIsoDate, type Scenario, type Scholarship } from '@before-you-drop/engine';
+import { dollars, findProblems, type Scenario, type Scholarship } from '@before-you-drop/engine';
 import { useEffect, useRef, useState, type ReactNode, type SyntheticEvent } from 'react';
 import type { DebtProfile } from '../lib/debt.ts';
 import { gradeName, GRADES } from '../lib/grades.ts';
 import type { Portal } from '../lib/session.ts';
+import { DateSelect } from './DateSelect.tsx';
 
 const money = (cents: number): string => String(cents / 100);
 
 export function TodayField({ portal }: { portal: Portal }) {
-  const { scenario, profile, edited, update } = portal;
-  const { term } = scenario.school;
-  const [text, setText] = useState(scenario.student.today);
-  const [problem, setProblem] = useState('');
-  // The date can also change from the outside, for example after "Start again".
-  const [shown, setShown] = useState(scenario.student.today);
-  if (shown !== scenario.student.today) {
-    setShown(scenario.student.today);
-    setText(scenario.student.today);
-    setProblem('');
-  }
-
-  const change = (today: string): void => {
-    setText(today);
-    if (!isIsoDate(today)) {
-      setProblem('Enter a full date.');
-      return;
-    }
-    const next: Scenario = { ...scenario, student: { ...scenario.student, today } };
-    const [first] = findProblems(next);
-    setProblem(first ?? '');
-    if (first === undefined) {
-      portal.edit(next, profile);
-      update({ edited });
-    }
-  };
+  const { scenario, edited } = portal;
+  const { student, school } = scenario;
   return (
     <div className="field today">
       <label htmlFor="today">Today’s date in the demo</label>
-      <input id="today" type="date" value={text} min={term.start} max={term.end} aria-invalid={problem !== ''} aria-describedby="today-note" onChange={(e) => { change(e.target.value); }} />
-      <p id="today-note" role={problem === '' ? undefined : 'alert'} className={problem === '' ? 'small' : 'fault'}>{problem === '' ? 'Change it to see how the price moves.' : problem}</p>
+      <DateSelect
+        id="today"
+        term={school.term}
+        value={student.today}
+        aria-describedby="today-note"
+        onChange={(e) => {
+          portal.edit({ ...scenario, student: { ...student, today: e.target.value } }, portal.profile);
+          // Another date is still the demo student, not someone's own details.
+          portal.update({ edited });
+        }}
+      />
+      <p id="today-note" className="small">Change it to see how the price moves.</p>
     </div>
   );
 }
@@ -180,8 +167,8 @@ export function DetailsForm({ portal, onSaved }: { portal: Portal; onSaved: (not
               {amountField('awardNow', `${award.name}: this term ($)`, money(award.thisTermCents))}
               {amountField('awardNext', `${award.name}: next term ($)`, money(award.nextTermCents))}
               {amountField('awardCredits', `${award.name}: credits needed`, String(award.minCredits))}
-              <Field id="awardChecked" label={`${award.name}: day credits are checked`} note="Leave empty if they are checked at the end of the term.">
-                <input id="awardChecked" name="awardChecked" type="date" defaultValue={award.checkedOn ?? ''} aria-describedby="awardChecked-note" />
+              <Field id="awardChecked" label={`${award.name}: day credits are checked`}>
+                <DateSelect id="awardChecked" name="awardChecked" term={scenario.school.term} none="At the end of the term" defaultValue={award.checkedOn ?? ''} />
               </Field>
             </>
           )}
