@@ -6,7 +6,7 @@ Read this to explain every part to a judge.
 
 A student is failing a class and wants to drop it. The website has a "Drop" button. It does not say what happens to the student's money.
 
-Dropping one class can cut a grant, end a scholarship, and reduce next term's loan. Doing the same thing a few days later can cost almost nothing. Most students find out too late.
+Dropping one class can cut a grant, end a scholarship, and reduce next term's loan. The same step a few days later can cost much less. A student may find out only when the bill comes.
 
 **Our tool pauses the click, shows what it could cost, and then finds the cheapest alternative.** The student always decides. "Drop anyway" always works.
 
@@ -108,7 +108,7 @@ Maya's two best options tie at $240. So we made Nina, with the same school and t
 4. **Rank** the rest, cheapest first. If two cost the same, the one that protects more loan access wins.
 5. **Explain** why each one won or lost, in dollars.
 
-Why is the answer the best one? Because we check **all** the options. There is no shortcut that could miss one. The computer does it in less than a second.
+Why is the answer the best one? Because we check **all** the options on that list. There is no shortcut that could miss one. The computer does it in less than a second.
 
 ## What the student sees
 
@@ -116,9 +116,9 @@ Why is the answer the best one? Because we check **all** the options. There is n
 2. **The panel.** The click is paused. The panel shows the cost in big numbers, what borrowing the loss could add, the best option, the reasons with links, and three buttons: "See all options", "Drop anyway" and "Cancel".
 3. **The results page.** Quick links at the top lead to the best option, the dates, all options, the debt and the email. It shows every option, the price on each date, the questions for the aid office, the debt estimate and an email.
 
-**Dates are always in words**, like Thu, Sep 10, 2026. 10/09 means September in the US and October in many other countries.
+**Dates are always in words**, like Thu, Sep 10, 2026. 10/09 means 9 October in the US and 10 September in many other countries.
 
-**The extension and the "Try without installing" switch use the same code.** The extension asks for no permissions, runs only on the demo portal, and stores and sends nothing.
+**The extension and the "Try without installing" switch use the same code.** The extension can read and change only the demo portal. It stores and sends nothing.
 
 **If our code fails, the drop still goes through.** We would rather show nothing than block a student.
 
@@ -199,4 +199,4 @@ It stays in the browser tab and is erased when the tab closes. For the debt esti
 
 ## Say it in 20 seconds
 
-> "Before you drop a class, you should know the price. Nina is about to drop Chemistry. It could cost $2,515. Swapping to a late-start class makes it $240. We pause the click, check every option on every day with the official rules, and show the source for each number."
+> "Before you drop a class, you should know the price. Nina is about to drop Chemistry. It could cost $2,515. Swapping to a late-start class makes it $240. We pause the click, check every option on every allowed day, and link each federal rule to its official source."

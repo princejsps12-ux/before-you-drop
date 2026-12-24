@@ -1,5 +1,21 @@
 # Self-review
 
+## Phase 4: every claim checked again
+
+The README, the video script and the Devpost text were compared with the app and with the sources. These statements were wrong or too strong.
+
+| What it said | What is true, and what it says now |
+|---|---|
+| "The Drop button never shows the price" | We did not check every college. The README and the video now say "does not". The headline on the site keeps "never", as a slogan |
+| The study was about "Texas community colleges" | It was about one community college district in Texas |
+| Going from 12 to 9 credits "before the census date cuts Pell to 75%" | 9 credits do pay 75%. Whether a drop still counts is the school's choice. These are now two separate facts |
+| "Every amount" links to an official rule | Only the federal rules do. School and scholarship rules are made up, and marked so |
+| The extension has "no permissions" | It asks for nothing extra, but it can read and change the demo portal. The documents now say that |
+| The extension is "for Chrome and Edge" | It had only been tested in Chromium. It was now tested in Chrome 159 and Edge 158, and it works in both |
+| UNCW has calculators for withdrawing "and for academic progress" | It has a withdrawal calculator. Its page on academic progress has rules, but no calculator |
+| 10/09 "means September in the US" | It was the wrong way round. In the US it means 9 October |
+| "Most students find out too late" | We have no source for that, so it is gone |
+
 ## Phase 3: fixes, design and a strict code review
 
 The whole repository was read again as a strict senior engineer would. No scores this time: judges give those.

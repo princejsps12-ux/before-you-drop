@@ -1,6 +1,6 @@
 # Browser extension
 
-Pauses the Drop button on the demo portal and shows the real cost first. Manifest V3, for Chrome and Edge.
+Pauses the Drop button on the demo portal and first shows what the drop could cost. Manifest V3, for Chrome and Edge. Tested in Chrome 159 and Edge 158 on a Mac.
 
 ## Install it for the live demo
 
@@ -18,8 +18,7 @@ You do not need the extension to try the project. The portal has a "Try without 
 
 ## What it can and cannot do
 
-- **No permissions.** The manifest asks for none.
-- **One site.** It only runs on the demo portal.
+- **One site.** It can read and change only the demo portal. The manifest asks for nothing else.
 - **No data leaves the page.** It makes no network calls and stores nothing.
 - **It never blocks the student.** "Drop anyway" repeats the original click. If the panel fails, the click goes through.
 
