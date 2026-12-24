@@ -1,12 +1,13 @@
 {
   "name": "@before-you-drop/extension",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Browser extension (Manifest V3) that pauses the Drop button on the demo portal.",
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build": "node build.ts"
+    "build": "node build.ts",
+    "release": "node build.ts --live"
   },
   "devDependencies": {
     "@before-you-drop/panel": "^0.2.0",

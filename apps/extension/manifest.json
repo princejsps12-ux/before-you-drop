@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Before You Drop (demo)",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Pauses the Drop button on the demo college portal and shows what dropping a class could really cost in aid.",
   "minimum_chrome_version": "120",
   "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
