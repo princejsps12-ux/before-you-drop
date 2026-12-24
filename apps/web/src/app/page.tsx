@@ -1,6 +1,7 @@
 import { solve, usd } from '@before-you-drop/engine';
 import { headingFor } from '@before-you-drop/panel';
 import Link from 'next/link';
+import { Shell } from '../components/Shell.tsx';
 import { demoStudent, STUDENT_IDS } from '../lib/demo.ts';
 
 export default function Home() {
@@ -12,11 +13,12 @@ export default function Home() {
   const [first] = students;
 
   return (
-    <>
+    <Shell place="product">
       <section className="hero">
         <div>
           <h1>The Drop button never shows the price.</h1>
-          <p className="lead">Dropping one class can cut a grant, end a scholarship and shrink the next loan. This demo pauses the click, shows what it could cost, and finds the cheapest alternative.</p>
+          <p className="lead">Dropping one class can cut a grant, end a scholarship and shrink the next loan. We pause the click, show what it could cost, and find the cheapest alternative.</p>
+          <p className="row"><Link className="button go start" href="/students/nina">Try it with Nina</Link></p>
         </div>
         {first?.idea && first.best && (
           <div className="ticket">
@@ -28,8 +30,8 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="pick">
-        <h2 id="pick">Pick a student</h2>
-        <p>Then click Drop on one of their classes. You do not need to install anything.</p>
+        <h2 id="pick">Or try it yourself</h2>
+        <p>Pick a student and click Drop on one of their classes. They use a separate, made-up college portal. There is nothing to install.</p>
         <ul className="students">
           {students.map(({ id, scenario: { student, school } }) => (
             <li key={id}>
@@ -42,6 +44,6 @@ export default function Home() {
           ))}
         </ul>
       </section>
-    </>
+    </Shell>
   );
 }
