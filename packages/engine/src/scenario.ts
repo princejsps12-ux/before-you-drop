@@ -75,6 +75,8 @@ export interface Student {
   classes: ClassInfo[];
   /** What the student was about to drop, by id. */
   thinkingOfDropping: string[];
+  /** Late-start classes the student would join at the same time, by id. */
+  thinkingOfAdding?: string[];
   /** Terms of the same academic year before and after this one. */
   earlierTerms: LoanTerm[];
   laterTermCredits: number[];

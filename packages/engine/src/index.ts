@@ -13,3 +13,5 @@ export * from './rules/tuition.ts';
 export * from './rules/scholarship.ts';
 export * from './format.ts';
 export * from './students.ts';
+export * from './openQuestions.ts';
+export * from './explain.ts';

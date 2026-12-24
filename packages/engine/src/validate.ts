@@ -82,6 +82,8 @@ export function findProblems({ student, school }: Scenario): string[] {
   const ids = new Set(student.classes.map((c) => c.id));
   const named = [...student.thinkingOfDropping, ...(student.limits.mustKeep ?? []), ...(student.limits.cannotContinue ?? [])];
   need(named.every((id) => ids.has(id)), 'A class id in the plan or limits is not on the schedule.');
+  const lateIds = new Set(school.lateClasses.map((c) => c.id));
+  need((student.thinkingOfAdding ?? []).every((id) => lateIds.has(id)), 'A class the student wants to add is not offered as a late-start class.');
 
   const { limit, requested, paidThisTerm } = student.loans;
   const paid = paidThisTerm ?? { subsidizedCents: 0, unsubsidizedCents: 0 };

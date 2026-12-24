@@ -124,7 +124,7 @@ const PARTS: { label: string; value: (o: Outcome) => Cents }[] = [
   { label: 'federal grants lost', value: (o) => o.cashLost.federalGrantsCents },
   { label: 'scholarship money lost this term', value: (o) => o.cashLost.scholarshipsCents },
   { label: 'the tuition bill', value: (o) => o.cashLost.tuitionBillCents },
-  { label: 'credits to take again', value: (o) => o.futureRisk.repeatCreditsCents },
+  { label: 'the risk of paying for credits again', value: (o) => o.futureRisk.repeatCreditsCents },
   { label: "next term's aid at risk", value: (o) => o.futureRisk.nextTermAidCents },
 ];
 
@@ -139,14 +139,14 @@ function whyLost(loser: Outcome, best: Outcome): string {
   const extra = loser.totalCostCents - best.totalCostCents;
   if (extra === 0) {
     const reason = TIE_BREAKS.find(({ value }) => value(loser) !== value(best))?.why ?? 'it comes later in the list';
-    return `Lost the tie: it costs the same as the best option, but ${reason}.`;
+    return `Lost the tie: its estimate is the same as the best option, but ${reason}.`;
   }
   const gaps = differences(loser, best);
   const show = (d: { label: string; gap: Cents }): string => `${d.label} (${d.gap > 0 ? '+' : '-'}${usd(Math.abs(d.gap))})`;
   const worse = gaps.filter((d) => d.gap > 0).map(show);
   const better = gaps.filter((d) => d.gap < 0).map(show);
   const saved = better.length > 0 ? ` It does better on ${better.join(', ')}, but not by enough.` : '';
-  return `Lost: costs ${usd(extra)} more than the best option because of ${worse.join(', ')}.${saved}`;
+  return `Lost: its estimate is ${usd(extra)} higher than the best option because of ${worse.join(', ')}.${saved}`;
 }
 
 function whyWon(best: Outcome, next: Outcome | undefined): string {
@@ -154,10 +154,10 @@ function whyWon(best: Outcome, next: Outcome | undefined): string {
   const saving = next.totalCostCents - best.totalCostCents;
   if (saving === 0) {
     const reason = TIE_BREAKS.find(({ value }) => value(next) !== value(best))?.why ?? 'it comes later in the list';
-    return `Won the tie: "${next.title}" costs the same, but ${reason}.`;
+    return `Won the tie: "${next.title}" has the same estimate, but ${reason}.`;
   }
   const main = differences(next, best).find((d) => d.gap > 0);
-  return `Won: it has the lowest total cost, ${usd(saving)} less than the next option ("${next.title}")${main ? `, mostly on ${main.label}` : ''}.`;
+  return `Won: it has the lowest estimated cost, ${usd(saving)} less than the next option ("${next.title}")${main ? `, mostly on ${main.label}` : ''}.`;
 }
 
 function costWindows(outcomes: Outcome[]): CostWindow[] {
@@ -209,12 +209,15 @@ export function solve(scenario: Scenario): Solution {
     why: winner && i > 0 ? whyLost(outcome, winner) : whyWon(outcome, allowed[1]?.outcome),
   }));
 
-  const { student } = scenario;
+  const { student, school } = scenario;
   let idea: Solution['idea'] = null;
   if (student.thinkingOfDropping.length > 0) {
     const dropIds = student.classes.map((c) => c.id).filter((id) => student.thinkingOfDropping.includes(id));
-    const kind = dropIds.length === student.classes.length ? 'withdraw' : 'drop';
-    const outcome = evaluate({ kind, date: student.today, dropIds, addIds: [] });
+    const leavesAll = dropIds.length === student.classes.length;
+    // Leaving every class is always priced as a full withdrawal, the safer reading of the rule.
+    const addIds = leavesAll ? [] : school.lateClasses.map((c) => c.id).filter((id) => student.thinkingOfAdding?.includes(id));
+    const kind = leavesAll ? 'withdraw' : addIds.length > 0 ? 'swap' : 'drop';
+    const outcome = evaluate({ kind, date: student.today, dropIds, addIds });
     const key = actionKey(outcome.option);
     const tooLate = !actions.has(key);
     idea = {

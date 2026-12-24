@@ -1,5 +1,6 @@
 import { niceDate } from './dates.ts';
 import type { Outcome } from './evaluate.ts';
+import { plainReason, riskFindings, whyLaterIsCheaper } from './explain.ts';
 import { usd, type Cents } from './money.ts';
 import type { Scenario } from './scenario.ts';
 import type { CostWindow, RankedOption, Solution } from './solver.ts';
@@ -46,12 +47,15 @@ function buckets(o: Outcome): string[] {
     row('     Federal grants', cashLost.federalGrantsCents),
     row('     Scholarships', cashLost.scholarshipsCents),
     row('     Tuition bill', cashLost.tuitionBillCents),
-    row('2. Future risk', futureRisk.totalCents),
+    row('2. Future risk (could happen, not certain)', futureRisk.totalCents),
     row('     Credits to take again', futureRisk.repeatCreditsCents),
     row("     Next term's aid at risk", futureRisk.nextTermAidCents),
     row('TOTAL COST (1 + 2)', o.totalCostCents),
     row('3. Loan access lost (not in the total)', o.loanAccessLostCents),
     row('Cash you must find this term', o.cashNeededCents),
+    wrap(`Why: ${plainReason(o)}`, '  '),
+    ...riskFindings(o).map((f) => wrap(`${usd(f.amountCents)} risk. ${f.assumption}`, '      ', '    - ')),
+    ...o.askAidOffice.map((q) => wrap(`Ask your aid office: ${q.question} ${q.assumed}`, '      ', '    ? ')),
   ];
 }
 
@@ -101,6 +105,7 @@ export function formatSolution({ student, school }: Scenario, solution: Solution
       const only = later.option.kind === 'withdraw' ? ' This is only true if you really keep attending until then.' : '';
       const text = `The date matters: the same step on ${niceDate(later.option.date)} costs ${usd(later.totalCostCents)}. Waiting saves ${usd(waiting)}.`;
       out.push(strong(wrap(text + only, '  ')));
+      for (const reason of whyLaterIsCheaper(idea.outcome, later)) out.push(wrap(reason, '      ', '    - '));
     }
     if (idea.brokenLimits.length > 0) out.push(wrap(`Not possible within your limits: ${idea.brokenLimits.join('; ')}.`, '  '));
   }
@@ -124,7 +129,7 @@ export function formatSolution({ student, school }: Scenario, solution: Solution
     if (shown.length < ranked.length) out.push(`  ${ranked.length - shown.length} more with --all.`);
 
     section('WHY EACH ONE WON OR LOST');
-    for (const r of shown) out.push(wrap(`${r.outcome.title}. ${r.why}`, '      ', `  ${String(r.rank).padStart(2)}  `));
+    for (const r of shown) out.push(wrap(`${r.outcome.title}. ${r.why} ${plainReason(r.outcome)}`, '      ', `  ${String(r.rank).padStart(2)}  `));
 
     if (idea?.ranked && idea.ranked.windows.length > 1) {
       section(`HOW THE DATE CHANGES THE PRICE: ${idea.outcome.title}`);
@@ -132,7 +137,7 @@ export function formatSolution({ student, school }: Scenario, solution: Solution
     }
 
     section('RULES BEHIND THE BEST OPTION');
-    for (const f of best.outcome.findings) out.push(wrap(f.reason, '    ', '  - '), cite(f.source));
+    for (const f of best.outcome.findings) out.push(wrap(f.assumption === undefined ? f.reason : `${f.reason} ${f.assumption}`, '    ', '  - '), cite(f.source));
     for (const w of best.outcome.warnings) out.push(wrap(`Watch out: ${w.text}`, '    ', '  ! '), cite(w.source));
   }
 

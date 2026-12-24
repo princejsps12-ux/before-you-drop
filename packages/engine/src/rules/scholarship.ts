@@ -42,6 +42,6 @@ export function scholarshipLoss(
     amountCents: scholarship.thisTermCents,
     nextTermCents: scholarship.nextTermCents,
     source,
-    reason: `${name} needs ${minCredits} credits and you would have ${credits}. You lose ${usd(scholarship.thisTermCents)} this term and ${usd(scholarship.nextTermCents)} next term.`,
+    reason: `${name} needs ${minCredits} credits and you would have ${credits}. You lose ${usd(scholarship.thisTermCents)} this term, and ${usd(scholarship.nextTermCents)} next term is at risk.`,
   };
 }

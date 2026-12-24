@@ -1,15 +1,16 @@
 import type { IsoDate } from './dates.ts';
-import { niceDate } from './dates.ts';
+import { addDays, niceDate } from './dates.ts';
 import type { Cents } from './money.ts';
 import { sum, usd } from './money.ts';
 import { directLoanForYear, loanTotal, NO_LOAN, type LoanPair, type LoanResult } from './rules/directLoan.ts';
-import { pellChange, pellCredits, pellForTerm, type PellResult } from './rules/pell.ts';
+import { pellChange, pellCredits, pellForTerm, type PellCredits, type PellResult } from './rules/pell.ts';
 import { returnOfFunds, type ReturnResult } from './rules/returnOfFunds.ts';
 import { projectSap, type SapClass, type SapResult } from './rules/sap.ts';
 import { scholarshipLoss } from './rules/scholarship.ts';
-import { tuitionChange, tuitionFor } from './rules/tuition.ts';
+import { refundPercent, tuitionChange, tuitionFor } from './rules/tuition.ts';
 import type { ClassInfo, Scenario } from './scenario.ts';
 import { SOURCES, type RuleResult, type Source } from './sources.ts';
+import { openQuestion, type OpenQuestion } from './openQuestions.ts';
 
 export type OptionKind = 'keep' | 'drop' | 'swap' | 'withdraw';
 
@@ -33,6 +34,8 @@ export type RuleId =
 
 export interface Finding extends RuleResult {
   rule: RuleId;
+  /** Set only on future risks: what has to happen for this amount to become real. */
+  assumption?: string;
 }
 
 export interface Warning {
@@ -55,7 +58,7 @@ export interface Outcome {
   };
   /** Bucket 2: borrowing the student can no longer use. Never added to the cost. */
   loanAccessLostCents: Cents;
-  /** Bucket 3: money likely to be lost later. */
+  /** Bucket 3: money that could be lost later. Never certain: each part rests on an assumption, given in `findings`. */
   futureRisk: {
     repeatCreditsCents: Cents;
     nextTermAidCents: Cents;
@@ -68,6 +71,8 @@ export interface Outcome {
   cashNeededCents: Cents;
   findings: Finding[];
   warnings: Warning[];
+  /** Rules that official sources do not settle and that change this result. */
+  askAidOffice: OpenQuestion[];
 }
 
 /** ["A", "B", "C"] → "A, B and C" */
@@ -86,6 +91,12 @@ function titleOf(option: Option, nameOf: (id: string) => string): string {
     case 'swap':
       return `Swap ${dropped} for ${joinNames(option.addIds.map(nameOf))}`;
   }
+}
+
+/** What has to happen before the student really pays for credits again. */
+function repeatAssumption(failing: readonly string[], credits: number): string {
+  const fail = failing.length > 0 ? `you fail ${joinNames(failing)}, the grade you guessed, and that ` : '';
+  return `Assumes ${fail}you still need these ${credits} credits for your degree and take them later at today's price.`;
 }
 
 /** Fixed facts about "doing nothing", worked out once and compared with every option. */
@@ -165,6 +176,7 @@ export function createEvaluator(scenario: Scenario): (option: Option) => Outcome
     const newCredits = creditsOf(kept) + creditsOf(added);
     const findings: Finding[] = [];
     const warnings: Warning[] = [];
+    const askAidOffice: OpenQuestion[] = [];
 
     // Bucket 1: cash lost now.
     let federalGrantsCents = 0;
@@ -174,14 +186,23 @@ export function createEvaluator(scenario: Scenario): (option: Option) => Outcome
       federalGrantsCents = baseline.pell.amountCents + student.otherFederalGrants.amountCents - result.grantsKeptCents;
       loanResult = loansFor(0, loanKept);
       findings.push({ ...result, rule: 'returnOfFunds', amountCents: federalGrantsCents });
+      if (loanTotal(student.loans.requested) > 0 && student.laterTermCredits.some((c) => c > 0)) {
+        askAidOffice.push(openQuestion.loansAfterWithdrawal());
+      }
     } else if (changed) {
-      const pell = pellCredits(
-        [
-          ...student.classes.map((c) => ({ ...c, ...(dropped.includes(c) ? { droppedOn: date } : {}) })),
-          ...added.map((c) => ({ ...c, addedOn: date })),
-        ],
-        school.pell,
-      );
+      const pellOn = (day: IsoDate): PellCredits =>
+        pellCredits(
+          [
+            // A class not begun on the real date stays "never attended", whatever day is tried.
+            ...student.classes.map((c) => ({ ...c, ...(dropped.includes(c) ? { droppedOn: c.startDate <= date ? day : date } : {}) })),
+            ...added.map((c) => ({ ...c, addedOn: day })),
+          ],
+          school.pell,
+        );
+      const pell = pellOn(date);
+      if (pell.lockedOn === date && pellFor(pellOn(addDays(date, 1)).credits).amountCents !== pellFor(pell.credits).amountCents) {
+        askAidOffice.push(openQuestion.censusDay(date));
+      }
       const change = pellChange(baseline.pell, pellFor(pell.credits), pell.lockedOn, date);
       federalGrantsCents = change.amountCents;
       loanResult = loansFor(newCredits, student.loans.paidThisTerm);
@@ -206,6 +227,10 @@ export function createEvaluator(scenario: Scenario): (option: Option) => Outcome
       });
       tuitionBillCents = bill.amountCents;
       findings.push({ ...bill, rule: 'tuition' });
+      const newBill = tuitionFor(school.tuition, newCredits);
+      if (kind === 'swap' && refundPercent(school.refundSchedule, date) < 100 && tuitionFor(school.tuition, baseline.credits + creditsOf(added)) !== newBill) {
+        askAidOffice.push(openQuestion.swapRefund(tuitionBillCents - (newBill - tuitionFor(school.tuition, baseline.credits))));
+      }
     }
     const cashTotal = federalGrantsCents + scholarshipsCents + tuitionBillCents;
 
@@ -223,7 +248,8 @@ export function createEvaluator(scenario: Scenario): (option: Option) => Outcome
       findings.push({
         rule: 'repeatCredits',
         amountCents: repeatCreditsCents,
-        reason: `You would finish this term ${creditsShort} credits short of your plan. Taking them later costs about ${usd(repeatCreditsCents)} at today's price.`,
+        reason: `You could finish this term ${creditsShort} credits short of your plan. Taking them later would cost about ${usd(repeatCreditsCents)} at today's price.`,
+        assumption: repeatAssumption([...kept, ...added].filter((c) => c.expectedGradePoints === 0).map((c) => c.name), creditsShort),
         source: school.source,
       });
     }
@@ -249,8 +275,10 @@ export function createEvaluator(scenario: Scenario): (option: Option) => Outcome
           rule: 'sapAid',
           amountCents: sapAidCents,
           reason: `Without satisfactory progress, next term's federal aid stops. That puts ${usd(sapAidCents)} of Pell at risk, plus any federal loans. An appeal may be possible.`,
+          assumption: 'Assumes your grades come out the way you guessed, and that no appeal is accepted.',
           source: SOURCES.sap,
         });
+        if (sapAidCents > 0 && student.laterTermCredits.length === 0) askAidOffice.push(openQuestion.nextYearPell());
       }
       warnings.push({
         serious: true,
@@ -267,7 +295,8 @@ export function createEvaluator(scenario: Scenario): (option: Option) => Outcome
       findings.push({
         rule: 'scholarshipNextTerm',
         amountCents: scholarshipNextCents,
-        reason: `Scholarship money of ${usd(scholarshipNextCents)} would stop next term.`,
+        reason: `Scholarship money of ${usd(scholarshipNextCents)} could stop next term.`,
+        assumption: `Assumes ${joinNames(scholarships.flatMap((s, i) => (s.nextTermCents > 0 ? [student.scholarships[i]?.name ?? 'the scholarship'] : [])))} would have been renewed, and that the credit rule is applied with no exception.`,
         source,
       });
     }
@@ -328,6 +357,7 @@ export function createEvaluator(scenario: Scenario): (option: Option) => Outcome
       cashNeededCents: Math.max(0, cashTotal + loanTotal(baseline.loanThisTerm) - loanThisTerm),
       findings,
       warnings,
+      askAidOffice,
     };
   };
 }

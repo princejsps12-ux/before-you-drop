@@ -133,6 +133,33 @@ const maya: Scenario = {
   },
 };
 
+/**
+ * Same school and same rules as Maya. Only her own facts differ: her scholarship checks credits at
+ * the END of the term, and she is already on a financial aid warning because of her GPA. So waiting does not help and
+ * failing is expensive, which leaves one option far ahead of the rest.
+ */
+const nina: Scenario = {
+  school: lakeside,
+  student: {
+    ...maya.student,
+    name: 'Nina Brooks',
+    story: 'Is failing Chemistry while on a financial aid warning. Her scholarship checks credits at the end of the term.',
+    pell: { scheduledAwardCents: dollars(6200), paid: true },
+    scholarships: [
+      {
+        name: 'Riverbend Future award',
+        minCredits: 12,
+        checkedOn: null,
+        thisTermCents: dollars(750),
+        nextTermCents: dollars(750),
+        source: fictionalSource('scholarship terms'),
+      },
+    ],
+    record: { attemptedCredits: 27, completedCredits: 21, gpa: 1.85, gpaCredits: 24 },
+    onAidWarning: true,
+  },
+};
+
 const jordan: Scenario = {
   school: northfield,
   student: {
@@ -200,5 +227,5 @@ const sam: Scenario = {
   },
 };
 
-/** Three made-up students for demos and tests. */
-export const FICTIONAL_STUDENTS = { maya, jordan, sam } as const satisfies Record<string, Scenario>;
+/** Four made-up students for demos and tests. */
+export const FICTIONAL_STUDENTS = { nina, maya, jordan, sam } as const satisfies Record<string, Scenario>;
