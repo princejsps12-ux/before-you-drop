@@ -133,7 +133,18 @@ class Take {
 
   private async snap(): Promise<void> {
     this.shot = path.join(work, this.name, `${String(this.count++).padStart(4, '0')}.png`);
-    await this.page.screenshot({ path: this.shot }); // Two dots for each page pixel, so a close view stays sharp.
+    // Two dots for each page pixel, so a close view stays sharp. Chromium sometimes fails to take a picture.
+    // Trying again is safe: the film counts frames, not real time.
+    for (let tries = 1; ; tries++) {
+      try {
+        await this.page.screenshot({ path: this.shot });
+        break;
+      } catch (error) {
+        if (tries === 3) throw error;
+        console.log(`Taking picture ${this.count} of ${this.name} again`);
+        await this.page.waitForTimeout(300);
+      }
+    }
     this.stale = false;
   }
 }
