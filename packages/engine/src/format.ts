@@ -1,7 +1,7 @@
-import { niceDate } from './dates.ts';
+import { niceDate, shortDate } from './dates.ts';
 import type { Outcome } from './evaluate.ts';
 import { plainReason, riskFindings, whyLaterIsCheaper } from './explain.ts';
-import { usd, type Cents } from './money.ts';
+import { cost, usd, type Cents } from './money.ts';
 import type { Scenario } from './scenario.ts';
 import type { CostWindow, RankedOption, Solution } from './solver.ts';
 import type { Source } from './sources.ts';
@@ -34,14 +34,11 @@ function wrap(text: string, indent: string, first = indent): string {
 const cell = (text: string, width: number): string => text.padStart(width);
 const clip = (text: string, width: number): string => (text.length > width ? `${text.slice(0, width - 1)}…` : text.padEnd(width));
 
-/** "$5" when it costs the student, "$5 back" when the student comes out ahead. */
-const change = (cents: Cents): string => (cents < 0 ? `${usd(-cents)} back` : usd(cents));
-
-const when = (o: Outcome): string => (o.option.kind === 'keep' ? 'no change' : niceDate(o.option.date).replace(/, \d+$/, ''));
+const when = (o: Outcome): string => (o.option.kind === 'keep' ? 'no change' : shortDate(o.option.date));
 
 function buckets(o: Outcome): string[] {
   const { cashLost, futureRisk } = o;
-  const row = (label: string, cents: Cents): string => `  ${label.padEnd(44)}${cell(change(cents), 14)}`;
+  const row = (label: string, cents: Cents): string => `  ${label.padEnd(44)}${cell(cost(cents), 14)}`;
   return [
     row('1. Cash lost now', cashLost.totalCents),
     row('     Federal grants', cashLost.federalGrantsCents),

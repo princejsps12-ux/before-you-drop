@@ -79,6 +79,9 @@ export interface Outcome {
 export const joinNames = (names: readonly string[]): string =>
   names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1) ?? ''}`;
 
+/** "Drop Chemistry" → "drop Chemistry", for the middle of a sentence. */
+export const midSentence = (title: string): string => `${title.charAt(0).toLowerCase()}${title.slice(1)}`;
+
 function titleOf(option: Option, nameOf: (id: string) => string): string {
   const dropped = joinNames(option.dropIds.map(nameOf));
   switch (option.kind) {
@@ -97,6 +100,62 @@ function titleOf(option: Option, nameOf: (id: string) => string): string {
 function repeatAssumption(failing: readonly string[], credits: number): string {
   const fail = failing.length > 0 ? `you fail ${joinNames(failing)}, the grade you guessed, and that ` : '';
   return `Assumes ${fail}you still need these ${credits} credits for your degree and take them later at today's price.`;
+}
+
+interface Schedule {
+  kept: readonly ClassInfo[];
+  added: readonly ClassInfo[];
+  creditsBefore: number;
+  creditsAfter: number;
+  /** A class is dropped after the add/drop period, so it stays on the record. */
+  leavesW: boolean;
+}
+
+/** What the student should know about the new schedule. None of it changes the cost. */
+function scheduleWarnings({ student, school }: Scenario, { kind, date }: Option, { kept, added, creditsBefore, creditsAfter, leavesW }: Schedule): Warning[] {
+  const warnings: Warning[] = [];
+  const hasLoans = student.loans.hasOlderLoans || loanTotal(student.loans.requested) > 0;
+  if (kind !== 'keep' && hasLoans && creditsAfter < school.halfTimeCredits && creditsBefore >= school.halfTimeCredits) {
+    warnings.push({
+      serious: true,
+      source: SOURCES.gracePeriod,
+      text: 'You fall below half-time, so the six-month grace period on your federal loans starts. After that, payments are due unless you return at least half-time.',
+    });
+  }
+  if (kind !== 'keep' && kind !== 'withdraw' && !kept.some((c) => c.startDate <= date)) {
+    warnings.push({
+      serious: true,
+      source: SOURCES.returnOfFunds,
+      text: 'You would have no class running right now. Give the school written confirmation of your later class, or it must treat you as fully withdrawn.',
+    });
+  }
+  if (kind === 'withdraw' && date > student.today) {
+    warnings.push({
+      serious: false,
+      source: SOURCES.returnOfFunds,
+      text: `This price is only real if you stay enrolled and keep taking part in class until ${niceDate(date)}.`,
+    });
+  }
+  for (const c of added) {
+    warnings.push({
+      serious: false,
+      source: SOURCES.degreeCourses,
+      text: `Check that ${c.name} counts toward your degree. If it does not, it does not count for federal aid.`,
+    });
+    warnings.push({
+      serious: false,
+      source: SOURCES.pellRecalculation,
+      text: `You must actually attend ${c.name}, which starts ${niceDate(c.startDate)}. A class you never attend does not count for Pell.`,
+    });
+  }
+  if (leavesW) {
+    warnings.push({
+      serious: false,
+      source: school.source,
+      text: `The add/drop period ended ${niceDate(school.addDropDeadline)}, so this leaves a "W" on your transcript.`,
+    });
+  }
+  return warnings;
 }
 
 /** Fixed facts about "doing nothing", worked out once and compared with every option. */
@@ -264,7 +323,7 @@ export function createEvaluator(scenario: Scenario): (option: Option) => Outcome
     }
 
     const graded = (c: ClassInfo): SapClass => ({ credits: c.credits, gradePoints: c.expectedGradePoints, withdrawn: false });
-    const leavesW = date > school.addDropDeadline;
+    const leavesW = dropped.length > 0 && date > school.addDropDeadline;
     const sap = projectSap(
       student.record,
       [
@@ -312,47 +371,7 @@ export function createEvaluator(scenario: Scenario): (option: Option) => Outcome
     const nextTermAidCents = sapAidCents + scholarshipNextCents;
     const futureTotal = repeatCreditsCents + nextTermAidCents;
 
-    const hasLoans = student.loans.hasOlderLoans || loanTotal(student.loans.requested) > 0;
-    if (changed && hasLoans && newCredits < school.halfTimeCredits && baseline.credits >= school.halfTimeCredits) {
-      warnings.push({
-        serious: true,
-        source: SOURCES.gracePeriod,
-        text: 'You fall below half-time, so the six-month grace period on your federal loans starts. After that, payments are due unless you return at least half-time.',
-      });
-    }
-    if (changed && kind !== 'withdraw' && !kept.some((c) => c.startDate <= date)) {
-      warnings.push({
-        serious: true,
-        source: SOURCES.returnOfFunds,
-        text: 'You would have no class running right now. Give the school written confirmation of your later class, or it must treat you as fully withdrawn.',
-      });
-    }
-    if (kind === 'withdraw' && date > student.today) {
-      warnings.push({
-        serious: false,
-        source: SOURCES.returnOfFunds,
-        text: `This price is only real if you stay enrolled and keep taking part in class until ${niceDate(date)}.`,
-      });
-    }
-    for (const c of added) {
-      warnings.push({
-        serious: false,
-        source: SOURCES.degreeCourses,
-        text: `Check that ${c.name} counts toward your degree. If it does not, it does not count for federal aid.`,
-      });
-      warnings.push({
-        serious: false,
-        source: SOURCES.pellRecalculation,
-        text: `You must actually attend ${c.name}, which starts ${niceDate(c.startDate)}. A class you never attend does not count for Pell.`,
-      });
-    }
-    if (dropped.length > 0 && leavesW) {
-      warnings.push({
-        serious: false,
-        source: school.source,
-        text: `The add/drop period ended ${niceDate(school.addDropDeadline)}, so this leaves a "W" on your transcript.`,
-      });
-    }
+    warnings.push(...scheduleWarnings(scenario, option, { kept, added, creditsBefore: baseline.credits, creditsAfter: newCredits, leavesW }));
 
     const loanThisTerm = loanTotal(loanResult.byTerm[thisTerm] ?? NO_LOAN);
     return {

@@ -55,6 +55,9 @@ export const SOURCES = {
   },
 } as const satisfies Record<string, Source>;
 
+/** Settings of the made-up schools. They have no real page to open. */
+export const isMadeUp = ({ url }: Source): boolean => url.startsWith('https://example.edu/');
+
 /** What every rule gives back: an amount, a plain-English reason and where the rule comes from. */
 export interface RuleResult {
   amountCents: number;

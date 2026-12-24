@@ -1,4 +1,4 @@
-import { usd, type Outcome, type Source } from '@before-you-drop/engine';
+import { isMadeUp, usd, type Outcome, type Source } from '@before-you-drop/engine';
 
 /** Solid = lost now, by the rules. Striped = only a risk. The same marks are used everywhere. */
 export function CostBar({ outcome, scale }: { outcome: Outcome; scale?: number }) {
@@ -27,7 +27,6 @@ export function CostSplit({ outcome }: { outcome: Outcome }) {
 }
 
 export function SourceLink({ source }: { source: Source }) {
-  // Settings of the made-up schools have no real page to open.
-  if (source.url.startsWith('https://example.edu/')) return <span className="source">{source.title}</span>;
+  if (isMadeUp(source)) return <span className="source">{source.title}</span>;
   return <a className="source" href={source.url} target="_blank" rel="noopener noreferrer">{source.title}<span className="hidden"> (opens in a new tab)</span></a>;
 }

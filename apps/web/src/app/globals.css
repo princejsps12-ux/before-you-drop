@@ -176,7 +176,6 @@ td { font-variant-numeric: tabular-nums; }
 td:not(.barcell), thead th:not(:first-child) { white-space: nowrap; }
 .debt td { white-space: normal; }
 .gap { display: block; font-size: .875rem; color: var(--soft); }
-.scroll { overflow-x: auto; }
 .dates th, .dates td { padding-block: .5rem; }
 .dates tbody th { white-space: nowrap; }
 .barcell { width: 40%; min-width: 9rem; }

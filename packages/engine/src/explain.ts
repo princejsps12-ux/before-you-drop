@@ -1,7 +1,5 @@
-import type { Finding, Outcome } from './evaluate.ts';
+import { joinNames, type Finding, type Outcome } from './evaluate.ts';
 import { sum, usd, type Cents } from './money.ts';
-
-const list = (parts: readonly string[]): string => (parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts.at(-1) ?? ''}`);
 
 /** The findings that make up the future risk. Each one has an amount and an assumption. */
 export const riskFindings = (o: Outcome): (Finding & { assumption: string })[] =>
@@ -19,7 +17,7 @@ export function plainReason(o: Outcome): string {
   const back: Cents = tuitionBillCents < 0 ? -tuitionBillCents : 0;
 
   const bill = back > 0 ? `get ${usd(back)} of tuition back` : tuitionBillCents > 0 ? `pay ${usd(tuitionBillCents)} more tuition` : '';
-  const aid = lost.length > 0 ? `lose ${list(lost)}` : bill === '' ? 'lose nothing' : 'lose no aid';
+  const aid = lost.length > 0 ? `lose ${joinNames(lost)}` : bill === '' ? 'lose nothing' : 'lose no aid';
   const now = `Now: you ${aid}${bill === '' ? '' : ` and ${bill}`}.`;
 
   const { repeatCreditsCents, nextTermAidCents } = o.futureRisk;
@@ -27,7 +25,7 @@ export function plainReason(o: Outcome): string {
     ...(repeatCreditsCents > 0 ? [`${usd(repeatCreditsCents)} to take credits again`] : []),
     ...(nextTermAidCents > 0 ? [`${usd(nextTermAidCents)} of next term's aid`] : []),
   ];
-  return `${now} ${risks.length > 0 ? `At risk later, not certain: ${list(risks)}.` : 'No future risk found.'}`;
+  return `${now} ${risks.length > 0 ? `At risk later, not certain: ${joinNames(risks)}.` : 'No future risk found.'}`;
 }
 
 /** Why the same step costs less on a later date: the rule that stops applying, in the engine's own words. */

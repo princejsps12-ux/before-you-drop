@@ -1,9 +1,12 @@
 import {
+  cost,
   joinNames,
+  midSentence,
   niceDate,
   plainReason,
   riskFindings,
   solve,
+  uniqueQuestions,
   usd,
   type Cents,
   type OpenQuestion,
@@ -24,7 +27,7 @@ export interface Reason {
 export interface BestView {
   heading: string;
   total: string;
-  /** "About $2,275 less than dropping today", or empty. */
+  /** "About $2,275 less than your first idea", or empty. */
   saving: string;
   reason: string;
   /** What the school or the student still has to do for this price to hold, or empty. */
@@ -55,14 +58,11 @@ export interface DropView {
   best: BestView | null;
 }
 
-/** "$5" when it costs the student, "$5 back" when the student comes out ahead. */
-export const cost = (cents: Cents): string => (cents < 0 ? `${usd(-cents)} back` : usd(cents));
-
 /** "Drop Chemistry on Sep 15, 2026". Waiting is said as waiting, because that is what the student has to do. */
 export function headingFor(o: Outcome, today: string): string {
   if (o.option.kind === 'keep') return 'Keep every class';
   if (o.option.date === today) return `${o.title} today`;
-  return `Wait until ${niceDate(o.option.date)}, then ${o.title.charAt(0).toLowerCase()}${o.title.slice(1)}`;
+  return `Wait until ${niceDate(o.option.date)}, then ${midSentence(o.title)}`;
 }
 
 const reasonsOf = (o: Outcome): Reason[] =>
@@ -95,11 +95,6 @@ export function borrowingLine(detail: unknown, classId: string): string {
   if (answer?.classId !== classId || !Number.isSafeInteger(lostCents) || !Number.isSafeInteger(extraCents)) return '';
   if (!lostCents || !extraCents || lostCents < 0 || extraCents < 0) return '';
   return `If borrowed, the ${usd(lostCents)} lost now could add ${usd(extraCents)} to what you repay.${answer.testServer === true ? ' (Test server, not a real estimate.)' : ''}`;
-}
-
-export function uniqueQuestions(outcomes: readonly Outcome[]): OpenQuestion[] {
-  const all = outcomes.flatMap((o) => o.askAidOffice);
-  return all.filter((q, i) => all.findIndex((other) => other.question === q.question) === i);
 }
 
 const sameOption = (a: Option, b: Option): boolean => JSON.stringify(a) === JSON.stringify(b);

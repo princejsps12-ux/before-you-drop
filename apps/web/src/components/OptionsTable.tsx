@@ -1,7 +1,6 @@
 'use client';
 
-import { niceDate, usd, type Solution } from '@before-you-drop/engine';
-import { cost } from '@before-you-drop/panel';
+import { cost, niceDate, usd, type Solution } from '@before-you-drop/engine';
 import { useState } from 'react';
 
 const FIRST = 6;
@@ -19,7 +18,7 @@ export function OptionsTable({ solution, today }: { solution: Solution; today: s
           {shown.map((r) => {
             const { outcome: o } = r;
             return (
-              <tr key={o.title} className={r.rank === 1 ? 'win' : undefined}>
+              <tr key={o.title}>
                 <th scope="row">
                   <span className="name">{r.rank}. {o.title}</span>
                   {r.rank === 1 && <span className="pill gainpill">Best</span>}

@@ -41,3 +41,9 @@ export const openQuestion = {
     assumed: "We assume next year's award is the same as this year's. The real award is not known yet.",
   }),
 };
+
+/** The questions of several results, each one once. */
+export function uniqueQuestions(results: readonly { askAidOffice: readonly OpenQuestion[] }[]): OpenQuestion[] {
+  const byText = new Map(results.flatMap((r) => r.askAidOffice).map((q) => [q.question, q]));
+  return [...byText.values()];
+}

@@ -32,3 +32,6 @@ export function usd(cents: Cents): string {
   const rest = abs % 100;
   return `${cents < 0 ? '-' : ''}$${whole}${rest === 0 ? '' : `.${String(rest).padStart(2, '0')}`}`;
 }
+
+/** "$5" when it costs the student, "$5 back" when the student comes out ahead. */
+export const cost = (cents: Cents): string => (cents < 0 ? `${usd(-cents)} back` : usd(cents));

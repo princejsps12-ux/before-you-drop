@@ -1,8 +1,5 @@
-import { createEvaluator, niceDate, usd, type CostWindow, type Option, type Scenario } from '@before-you-drop/engine';
-import { cost } from '@before-you-drop/panel';
+import { cost, createEvaluator, shortDate, usd, type CostWindow, type Option, type Scenario } from '@before-you-drop/engine';
 import { CostBar } from './parts.tsx';
-
-const short = (date: string): string => niceDate(date).replace(/, \d+$/, '');
 
 /** The price of one step on every date it is allowed. A real table, with a bar in each row. */
 export function PriceByDate({ scenario, windows, option, title }: { scenario: Scenario; windows: CostWindow[]; option: Option; title: string }) {
@@ -16,7 +13,7 @@ export function PriceByDate({ scenario, windows, option, title }: { scenario: Sc
       <tbody>
         {rows.map(({ from, through, outcome: o }) => (
           <tr key={from}>
-            <th scope="row">{from === through ? short(from) : `${short(from)} to ${short(through)}`}</th>
+            <th scope="row">{from === through ? shortDate(from) : `${shortDate(from)} to ${shortDate(through)}`}</th>
             <td className="barcell"><CostBar outcome={o} scale={scale} /></td>
             <td data-label="Cash now">{cost(o.cashLost.totalCents)}</td>
             <td data-label="At risk">{usd(o.futureRisk.totalCents)}</td>

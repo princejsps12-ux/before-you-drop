@@ -1,7 +1,6 @@
-import type { Option } from '@before-you-drop/engine';
-import { usd } from '@before-you-drop/engine';
+import { isMadeUp, usd, type Option } from '@before-you-drop/engine';
 import { PANEL_CSS } from './styles.ts';
-import { type DropView, type Reason } from './view.ts';
+import type { DropView, Reason } from './view.ts';
 
 export interface PanelSettings {
   /** Gets the focus back when the panel closes. */
@@ -37,7 +36,7 @@ function button(label: string, className: string, onClick: () => void): HTMLButt
 }
 
 const sourceLink = ({ source }: Reason): HTMLElement =>
-  source.url.startsWith('https://example.edu/')
+  isMadeUp(source)
     ? h('span', { class: 'source' }, source.title)
     : h('a', { class: 'source', href: source.url, target: '_blank', rel: 'noopener noreferrer' }, source.title, h('span', { class: 'hidden' }, ' (opens in a new tab)'));
 

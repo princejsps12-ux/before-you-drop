@@ -8,14 +8,16 @@ import { NOTHING_DONE, type Portal } from '../lib/session.ts';
 import { STORY, STORY_EMAIL, type StoryStep } from '../lib/story.ts';
 import { StoryGuide } from './StoryGuide.tsx';
 
+/** Every class in place, whatever happened on an earlier visit. */
+const FRESH = { done: NOTHING_DONE, planned: null };
+
 /** The first four steps, on the class page. Visitors can click for themselves or let the guide click. */
 export function StoryPath({ steps, portal, panel }: { steps: StoryStep[]; portal: Portal; panel: OpenPanel | null }) {
   const router = useRouter();
   const { update, done } = portal;
   const [begun, setBegun] = useState(false);
   const [bestShownIn, setBestShownIn] = useState<Element | null>(null);
-  // Every visit starts with all classes in place.
-  useEffect(() => { update({ done: NOTHING_DONE, planned: null }); }, [update]);
+  useEffect(() => { update(FRESH); }, [update]);
 
   const host = panel?.classId === STORY.classId ? panel.host : null;
   const at = host ? (bestShownIn === host ? 3 : 2) : begun ? 1 : 0;
@@ -28,7 +30,7 @@ export function StoryPath({ steps, portal, panel }: { steps: StoryStep[]; portal
   const restart = (): void => {
     closePanel();
     setBegun(false);
-    update({ done: NOTHING_DONE, planned: null });
+    update(FRESH);
   };
   const guide = <StoryGuide steps={steps} at={at} onAction={actions[at]} onRestart={restart} ended={done.dropIds.length > 0} />;
   // While the panel is open, only what is inside it can be clicked. So the guide moves in.

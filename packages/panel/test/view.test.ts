@@ -1,6 +1,6 @@
-import { FICTIONAL_STUDENTS, solve, type Scenario } from '@before-you-drop/engine';
+import { cost, FICTIONAL_STUDENTS, solve, type Scenario } from '@before-you-drop/engine';
 import { describe, expect, it } from 'vitest';
-import { borrowingLine, cost, headingFor, viewForDrop, viewOf } from '../src/view.ts';
+import { borrowingLine, headingFor, viewForDrop, viewOf } from '../src/view.ts';
 
 const { nina, maya, jordan, sam } = FICTIONAL_STUDENTS;
 

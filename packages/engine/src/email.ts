@@ -1,6 +1,7 @@
 import { niceDate } from './dates.ts';
-import { joinNames, type Outcome } from './evaluate.ts';
+import { joinNames, midSentence, type Outcome } from './evaluate.ts';
 import { usd, type Cents } from './money.ts';
+import { uniqueQuestions } from './openQuestions.ts';
 import type { Scenario } from './scenario.ts';
 import type { Solution } from './solver.ts';
 
@@ -27,7 +28,7 @@ function estimate(o: Outcome): string[] {
   return lines.length > 0 ? lines : ['No change to my aid or my bill'];
 }
 
-const dated = (o: Outcome): string => (o.option.kind === 'keep' ? 'keep every class' : `${o.title.charAt(0).toLowerCase()}${o.title.slice(1)} on ${niceDate(o.option.date)}`);
+const dated = (o: Outcome): string => (o.option.kind === 'keep' ? 'keep every class' : `${midSentence(o.title)} on ${niceDate(o.option.date)}`);
 
 /**
  * A ready-to-send email to the financial aid office. Fixed template, no AI.
@@ -58,11 +59,7 @@ export function aidOfficeEmail({ student, school }: Scenario, solution: Solution
   }
   questions.push('Would I still meet your satisfactory academic progress rules?');
   if (o.option.date > school.addDropDeadline) questions.push('Would this leave a "W" on my transcript, and does it count as attempted credits?');
-  const asked = new Set<string>();
-  for (const q of outcomes.flatMap((x) => x.askAidOffice)) {
-    if (!asked.has(q.question)) questions.push(q.question);
-    asked.add(q.question);
-  }
+  questions.push(...uniqueQuestions(outcomes).map((q) => q.question));
 
   const body = [
     'Hello,',
