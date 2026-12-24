@@ -88,7 +88,7 @@ export function MyClasses({ id, story }: { id: StudentId; story?: StoryStep[] })
             {extension
               ? <><strong>The browser extension is on.</strong> It pauses the Drop buttons on this page.</>
               : builtIn
-                ? <><strong>Try without installing is on.</strong> Click Drop to see the real cost first.</>
+                ? <><strong>Before You Drop is on.</strong> Click Drop to see the real cost first.</>
                 : <><strong>Before You Drop is off.</strong> Drop works at once, as on most college sites.</>}
           </p>
           {!extension && (
