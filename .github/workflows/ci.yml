@@ -48,3 +48,18 @@ jobs:
           cache: npm
       - run: npm ci --workspace=apps/web
       - run: npm run build -w @before-you-drop/web
+
+  # The steps in the README, on the oldest Node.js version that it promises.
+  readme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22.18'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check
+      - run: npm run options -- nina
