@@ -97,6 +97,18 @@ test('the results page is accessible and fits the screen', async ({ page }) => {
   await expect(debt(page).getByRole('table')).toBeVisible();
   await expectAccessible(page);
   await expectNoSideScroll(page);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expectAccessible(page);
+});
+
+test('quick links jump to each part of the page', async ({ page }) => {
+  await page.goto('/students/nina/results');
+  const links = page.getByRole('navigation', { name: 'On this page' }).getByRole('link');
+  await expect(links).toHaveText(['Best option', 'Dates', 'All options', 'Debt', 'Email']);
+  for (const [link, part] of [['Email', 'Email your aid office'], ['Dates', 'The date changes the price'], ['All options', 'All options, cheapest first'], ['Debt', 'What it could do to student debt'], ['Best option', 'Swap Chemistry for Psychology (late start) today']] as const) {
+    await links.filter({ hasText: link }).click();
+    await expect(page.getByRole('heading', { name: part, exact: true })).toBeInViewport({ ratio: 1 });
+  }
 });
 
 test('every date shows its full price without scrolling sideways', async ({ page }) => {

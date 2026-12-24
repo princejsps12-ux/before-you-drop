@@ -1,7 +1,7 @@
 'use client';
 
-import { aidOfficeEmail, niceDate, plainReason, riskFindings, ScenarioError, solve, usd, whyLaterIsCheaper, type Outcome, type Scenario, type Solution } from '@before-you-drop/engine';
-import { cost, headingFor, uniqueQuestions } from '@before-you-drop/panel';
+import { aidOfficeEmail, dateInWords, niceDate, plainReason, riskFindings, ScenarioError, solve, usd, whyLaterIsCheaper, type Outcome, type Scenario, type Solution } from '@before-you-drop/engine';
+import { conditionOf, cost, headingFor, uniqueQuestions } from '@before-you-drop/panel';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, type ReactNode } from 'react';
@@ -31,15 +31,16 @@ function useSolution(scenario: Scenario, done: PortalState['done'], ideaKey: str
   }, [scenario, done, ideaKey]);
 }
 
-function OptionCard({ label, heading, outcome, children, best = false }: { label: string; heading: string; outcome: Outcome; children?: ReactNode; best?: boolean }) {
+function OptionCard({ label, heading, outcome, children, best = false, id }: { label: string; heading: string; outcome: Outcome; children?: ReactNode; best?: boolean; id?: string | undefined }) {
   return (
-    <article className={best ? 'card best' : 'card'}>
+    <article id={id} className={best ? 'card best' : 'card'}>
       <p className="tag">{label}</p>
       <h2>{heading}</h2>
       <p className="big">{cost(outcome.totalCostCents)}</p>
       <p className="small">Estimated: cash now plus risk later</p>
       <CostSplit outcome={outcome} />
       <p>{plainReason(outcome)}</p>
+      {conditionOf(outcome) !== '' && <p className="condition"><strong>Depends on your school.</strong> {conditionOf(outcome)}</p>}
       {outcome.loanAccessLostCents > 0 && <p className="small">You could also borrow {usd(outcome.loanAccessLostCents)} less in federal loans this year. That is not in the estimate, because it is not money lost.</p>}
       {children}
     </article>
@@ -59,6 +60,19 @@ function Reasons({ outcome }: { outcome: Outcome }) {
       ))}
       {outcome.warnings.map((w) => <li key={w.text}><strong>Watch out</strong><span>{w.text}</span><SourceLink source={w.source} /></li>)}
     </ul>
+  );
+}
+
+/** Jumps to each part of a long page. A part that is not shown gets no link. */
+function QuickLinks({ hasDates }: { hasDates: boolean }) {
+  return (
+    <nav className="quick" aria-label="On this page">
+      <a href="#best">Best option</a>
+      {hasDates && <a href="#dates">Dates</a>}
+      <a href="#options">All options</a>
+      <a href="#debt">Debt</a>
+      <a href="#email">Email</a>
+    </nav>
   );
 }
 
@@ -93,7 +107,7 @@ export function Results({ id, drop }: { id: StudentId; drop: string[] | null }) 
     <>
       <p className="crumb"><Link href={`/students/${id}`}>Back to {scenario.student.name}’s classes</Link></p>
       <h1>Every option and what it could cost</h1>
-      <p>{scenario.student.name}, {scenario.school.name}. Today is {niceDate(today)}.</p>
+      <p>{scenario.student.name}, {scenario.school.name}. Today is {dateInWords(today)}.</p>
     </>
   );
 
@@ -110,6 +124,7 @@ export function Results({ id, drop }: { id: StudentId; drop: string[] | null }) 
   const outcomes = best && !same ? [first, best.outcome] : [first];
   const questions = uniqueQuestions(outcomes);
   const email = aidOfficeEmail(idea, solution);
+  const windows = solution.idea?.ranked?.windows ?? [];
   const saving = best ? first.totalCostCents - best.outcome.totalCostCents : 0;
   const choose = (o: Outcome): void => {
     portal.update(stepFor(o.option, today));
@@ -119,43 +134,44 @@ export function Results({ id, drop }: { id: StudentId; drop: string[] | null }) 
   return (
     <>
       {top}
+      <QuickLinks hasDates={windows.length > 1} />
       {picker}
       <div className="pair">
-        <OptionCard label={same ? 'Your idea, and the best option we found' : 'Your idea'} heading={`${first.title} today`} outcome={first}>
+        <OptionCard id={same ? 'best' : undefined} label={same ? 'Your idea, and the best option we found' : 'Your idea'} heading={`${first.title} today`} outcome={first}>
           {solution.idea && solution.idea.brokenLimits.length > 0 && <p className="fault">This does not fit your limits: {solution.idea.brokenLimits.join('; ')}.</p>}
         </OptionCard>
         {best && !same && (
-          <OptionCard label="Best option we found" heading={headingFor(best.outcome, today)} outcome={best.outcome} best>
+          <OptionCard id="best" label="Best option we found" heading={headingFor(best.outcome, today)} outcome={best.outcome} best>
             {saving > 0 && <p className="gain">About {usd(saving)} less than your idea.</p>}
             <p className="row"><button type="button" className="button go" onClick={() => { choose(best.outcome); }}>Choose this option</button></p>
           </OptionCard>
         )}
-        {!best && <article className="card"><h2>No option fits all your limits</h2><p>Relax a limit in the student’s details, or talk to your financial aid office.</p></article>}
+        {!best && <article id="best" className="card"><h2>No option fits all your limits</h2><p>Relax a limit in the student’s details, or talk to your financial aid office.</p></article>}
       </div>
 
       {questions.length > 0 && (
         <section className="ask" aria-labelledby="ask">
           <h2 id="ask">Ask your aid office</h2>
-          <p>The official rules do not settle these points, and they change the result above. The email below includes them.</p>
+          <p>Your school decides these points, or the official rules leave them open. They change the result above. The email below includes them.</p>
           <ul>{questions.map((q) => <li key={q.question}><strong>{q.question}</strong><span>{q.assumed}</span></li>)}</ul>
         </section>
       )}
 
-      {solution.idea?.ranked && solution.idea.ranked.windows.length > 1 && (
-        <section aria-labelledby="dates">
-          <h2 id="dates">The date changes the price</h2>
+      {windows.length > 1 && (
+        <section id="dates" aria-labelledby="dates-title">
+          <h2 id="dates-title">The date changes the price</h2>
           {later && waiting > 0 ? (
             <>
               <p><strong>The same step on {niceDate(later.option.date)} is estimated at {cost(later.totalCostCents)}, which is {usd(waiting)} less than today.</strong>{later.option.kind === 'withdraw' && ' This is only true if you really keep going to class until then.'}</p>
               <ul className="plain">{whyLaterIsCheaper(first, later).map((r) => <li key={r}>{r}</li>)}</ul>
             </>
           ) : <p>Today is the cheapest day for this step. Waiting does not help.</p>}
-          <PriceByDate scenario={idea} windows={solution.idea.ranked.windows} option={first.option} title={first.title} />
+          <PriceByDate scenario={idea} windows={windows} option={first.option} title={first.title} />
         </section>
       )}
 
-      <section aria-labelledby="options">
-        <h2 id="options">All options, cheapest first</h2>
+      <section id="options" aria-labelledby="options-title">
+        <h2 id="options-title">All options, cheapest first</h2>
         <p>{solution.optionsChecked.toLocaleString('en-US')} combinations of classes and dates were checked. Each step below is shown on its cheapest day.</p>
         <OptionsTable solution={solution} today={today} />
       </section>
