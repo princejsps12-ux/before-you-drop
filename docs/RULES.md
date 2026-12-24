@@ -89,6 +89,8 @@ These are contracts between the student and the school or donor. **Everything he
 
 Quarter and clock-hour programs, graduate students, state grants, TEACH and Parent PLUS, loan origination fees (enter the amount after fees), students whose loan limit is already prorated in a final short term, the Pell lifetime limit, classes that end before the drop date, and housing refunds.
 
+The tool refuses two kinds of input with a clear message: more than 8 classes or 3 late-start classes, and a flat full-time tuition that is lower than the price just below full-time.
+
 ## Official examples used as tests
 
 | Example | Test file |

@@ -1,0 +1,137 @@
+# The project in simple English
+
+Read this to explain every part to a judge.
+
+## The problem in one minute
+
+A student is failing a class and wants to drop it. The website has a "Drop" button. It does not say what happens to the student's money.
+
+Dropping one class can cut a grant, end a scholarship, and reduce next term's loan. Doing the same thing a few days later can cost almost nothing. Most students find out too late.
+
+**Our tool shows the real cost first, and then finds the cheapest alternative.**
+
+## Words to know
+
+| Word | Meaning |
+|---|---|
+| Credits | The size of a class. Most classes are 3 credits. Full-time is usually 12 |
+| Pell Grant | Free money from the government. No need to pay it back |
+| Direct Loan | Money from the government that must be paid back |
+| Census date | The day a school counts your credits for Pell |
+| "W" | A mark on your record. You left the class. It is not a grade |
+| SAP | Satisfactory Academic Progress. You must pass enough classes to keep aid |
+| Title IV | The legal name for federal student aid |
+
+## The five rules
+
+### 1. Pell Grant: more credits, more money
+
+Pell pays by percentage. 12 credits pay 100%. 9 credits pay 75%.
+
+**Example:** Maya's full award is $7,395 a year, so $3,697.50 a term. She goes from 12 to 9 credits. 75% of $3,697.50 is $2,773.13. She loses **$924.37**.
+
+If she drops **after** the census date, she loses **$0** of Pell. The school already counted her credits.
+
+There is no national census date. Each school chooses.
+
+### 2. Direct Loans: a new rule from 1 July 2026
+
+If you study part-time, you can borrow less. The rule looks at the **whole year**, not one term.
+
+**Example:** Maya has 9 credits now and 12 next term. That is 21 out of 24, or 88%. Her $6,500 limit becomes $5,720. She can borrow **$780 less**.
+
+**The surprise:** the census date protects Pell, but it does not protect the next loan payment.
+
+Under 6 credits is "below half-time". Then there is no new loan payment for that term.
+
+### 3. SAP: pass enough classes
+
+Schools check three things:
+
+- **Pace:** did you finish enough of the classes you started?
+- **GPA:** are your grades high enough?
+- **Maximum time:** can you still finish within 150% of the normal length?
+
+A "W" hurts pace but not GPA. An F hurts both.
+
+### 4. Leaving every class: Return of Title IV Funds
+
+This rule is used **only** when you leave **all** classes. You earn your aid day by day.
+
+- Day 30 of 100: you earned 30%. Some of the rest goes back.
+- More than 60% of the term: you earned all of it.
+
+**Example:** Sam wants to leave three classes. Keeping just one means this rule is not used at all. That saves $787.32. Sam also has fewer credits to take again, so the full saving is $1,327.32.
+
+### 5. Refunds and scholarships
+
+The school's refund gets smaller with time, for example 100%, then 50%, then 0%. A scholarship may need 12 credits. Both are school rules, so the student enters them. We never guess them.
+
+## The three buckets
+
+We never mix these:
+
+1. **Cash lost now:** grants and scholarships lost this term, and any change in the tuition bill.
+2. **Future risk:** the price of taking missing credits again, and aid that may stop next term.
+3. **Loan access lost:** money you can no longer borrow.
+
+**Total cost = bucket 1 + bucket 2.** Loans are not in the total. Borrowing $780 less does not make you $780 poorer, because you would have to pay it back.
+
+## The solver: how it finds the best answer
+
+1. **List** every option: keep all, drop any group of classes, swap to a late-start class, or leave everything. It does this for every allowed day.
+2. **Price** each one with the rules.
+3. **Remove** options that break the student's limits, such as "I need 12 credits".
+4. **Rank** the rest, cheapest first. If two cost the same, the one that protects more loan access wins.
+5. **Explain** why each one won or lost, in dollars.
+
+Why is the answer the best one? Because we check **all** the options. There is no shortcut that could miss one. The computer does it in less than a second.
+
+## How we know the numbers are right
+
+- **Official examples.** The government publishes worked examples. Our code gives the same answers.
+- **Edges.** We test 12 and 11 credits, 6 and 5 credits, the day before, on and after the census date, and the 60% point.
+- **A second calculator.** We wrote a separate one just for testing. Both agree on every option for 400 random students.
+- **Planted mistakes.** We put 14 bugs into copies of the code on purpose. The tests caught all 14.
+
+## Where things are
+
+| File | Job |
+|---|---|
+| `src/money.ts` | Counts in whole cents, so there are no rounding surprises |
+| `src/dates.ts` | Counts calendar days |
+| `src/sources.ts` | Links to the official pages |
+| `src/rules/` | The five rules |
+| `src/scenario.ts` | What we need to know about a student and a school |
+| `src/validate.ts` | Stops bad input and says what is wrong |
+| `src/evaluate.ts` | Prices one option |
+| `src/solver.ts` | Finds the best option |
+| `src/format.ts` | Turns the result into text |
+| `src/students.ts` | Three made-up students |
+
+## Questions a judge may ask
+
+**Does AI calculate the money?**
+No. It is normal code. The same input always gives the same answer.
+
+**Then where did you use AI?**
+To build the project. See [AI_USE.md](AI_USE.md).
+
+**Is this real advice?**
+No. It is an estimate. The student should check with the financial aid office.
+
+**What are you not sure about?**
+Four things. They are listed under "Unverified" in [RULES.md](RULES.md). For example, the official guide gives no example for loans when a student leaves completely and then comes back next term.
+
+**What if the class is required for the degree?**
+We count missing credits, not specific classes. The tool warns the student to check that a new class counts toward the degree.
+
+**Why does keeping a failing class cost money?**
+You would need to take those credits again. We count that the same way for every option, so the comparison is fair.
+
+**What is next?**
+Phase 2 is the web page and a browser extension that appears before the "Drop" button is pressed. Both will use this same engine.
+
+## Say it in 20 seconds
+
+> "Before you drop a class, you should know the price. Maya was about to lose $2,364. Waiting five days, or swapping to a late-start class, makes it $240. We check every option on every day, using the official rules, and we show the source for each number."
