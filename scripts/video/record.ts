@@ -198,7 +198,7 @@ const TAKES: { name: string; from: number; film: (t: Take) => Promise<void> }[] 
     await t.until(cue('total').from - 0.2);
     t.look({ x: 960, y: 330, zoom: 2 }, 1.1);
     await t.until(cue('total').from + 1);
-    await t.point(panel(page).getByText('$2,515', { exact: true }), 1, 0.95);
+    await t.point(panel(page).getByText('Estimated', { exact: true }), 1, 1.15); // Beside the number, not on it.
     await t.until(cue('now').from + 0.3);
     await t.point(panel(page).getByText('$1,285', { exact: true }), 1, 0.8);
     await t.until(cue('risk').from + 0.3);

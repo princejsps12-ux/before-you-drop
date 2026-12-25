@@ -1,6 +1,6 @@
 # Video script
 
-The video is **2 minutes 44 seconds** long. The rule is 2 to 3 minutes. The words are written to be said slowly, about 150 words a minute.
+The video is **2 minutes 45 seconds** long. The rule is 2 to 3 minutes. The words are written to be said slowly, about 150 words a minute.
 
 ## The script
 
@@ -15,9 +15,9 @@ The video is **2 minutes 44 seconds** long. The rule is 2 to 3 minutes. The word
 | 1:20 to 1:29 | **The date changes the price.** Results page. Zoom on the price by date | The date matters too.<br>Five days later, the same drop is $1,740, because Pell is already locked. |
 | 1:29 to 1:44 | **Debt, from GradBuddy.** The debt table. Zoom on +$1,600 and +$297 | What if Nina borrows the lost money? GradBuddy estimates $1,600 more to pay back.<br>With the swap, it is only $297 more. This helps students decide how to pay. |
 | 1:45 to 1:51 | **The email.** The email to the aid office, slow scroll | Then the tool writes an email to the aid office, with the questions to ask. |
-| 1:52 to 2:13 | **How it works.** Architecture card, then the test numbers | How does it work? A rules engine prices every choice.<br>A solver checks them all. For Nina, that is 1,403 options.<br>The website and the extension share the same code.<br>163 unit tests and 100 browser tests pass. Some use official government examples. |
-| 2:14 to 2:22 | **How AI was used.** AI card | Claude Code wrote the code, from my written instructions.<br>But the tool itself uses no AI. Fixed rules do the maths. |
-| 2:23 to 2:33 | **Limits.** Limits card | It is an estimate, not financial advice. It works only on my demo site.<br>No aid expert and no real student has checked it yet. |
+| 1:52 to 2:13 | **How it works.** Architecture card, then the test numbers | How does it work? A rules engine prices every choice.<br>A solver checks them all. For Nina, that is 1,403 options.<br>The website and the extension share the same code.<br>166 unit tests and 113 browser tests pass. Some use official government examples. |
+| 2:14 to 2:23 | **How AI was used.** AI card | Claude Code wrote the code, from my written instructions.<br>But the tool itself uses no AI. Fixed rules do the maths. |
+| 2:23 to 2:34 | **Limits.** Limits card | It is an estimate, not financial advice. It works only on my demo site.<br>No aid expert and no real student has checked it yet. |
 | 2:34 to 2:42 | **The last line.** The panel again, zoom on “Drop anyway”, then the closing card with the link | Nina can still drop anyway. The student decides.<br>But before you drop a class, know the price. Thank you. |
 <!-- end -->
 
