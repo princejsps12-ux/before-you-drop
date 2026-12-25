@@ -93,11 +93,11 @@ I made the decisions and wrote the instructions. Claude Code wrote the code.
 
 Six people tried the live site: my friends, family and college contacts. It is a small group, and they are not aid experts. None told me that they get a Pell Grant.
 
-- A student in the US: "One thing I didn't understand was whether dropping a subject would affect my scholarship directly or only if I go below the required credits." **Now** the panel says that this scholarship needs 12 credits and that dropping leaves 9. Staying at 12 or more does not cost it.
-- A family member in the US, translated from Hindi: "It was not clear whether the amount shown is the exact loss or an estimate." **Now** "Estimated" is right beside the big number.
-- A friend studying in the US: "this would've actually been helpful during my first semester lol. I think you should also mention that refund policies can differ depending on the university and when you're dropping the class." **Now** the refund line says that refund rules and dates differ by college.
+- Raghav, MUJ senior studying in the US: "One thing I didn't understand was whether dropping a subject would affect my scholarship directly or only if I go below the required credits." **Now** the panel says that this scholarship needs 12 credits and that dropping leaves 9. Staying at 12 or more does not cost it.
+- Rohit, family member living in the US, translated from Hindi: "It was not clear whether the amount shown is the exact loss or an estimate." **Now** "Estimated" is right beside the big number.
+- Aditya, friend studying in the US: "this would've actually been helpful during my first semester lol. I think you should also mention that refund policies can differ depending on the university and when you're dropping the class." **Now** the refund line says that refund rules and dates differ by college.
 
-[All six comments and the changes](https://github.com/princejsps12-ux/before-you-drop/blob/main/docs/FEEDBACK.md)
+All six people agreed to be quoted by first name. Ananya, Harsh and Sneha sent comments too: [all six comments and the changes](https://github.com/princejsps12-ux/before-you-drop/blob/main/docs/FEEDBACK.md)
 
 ## Challenges I ran into
 

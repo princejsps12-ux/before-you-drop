@@ -82,11 +82,11 @@ The unit and browser tests run on every push to `main`. The counts and scores ar
 
 Six people tried the live site: friends, family and college contacts. It is a small group, and they are not aid experts. None told us that they get a Pell Grant.
 
-- A student in the US: "One thing I didn't understand was whether dropping a subject would affect my scholarship directly or only if I go below the required credits." **Now** the panel says that this scholarship needs 12 credits and that dropping leaves 9. It also says that staying at 12 or more does not cost it.
-- A family member in the US, translated from Hindi: "It was not clear whether the amount shown is the exact loss or an estimate." **Now** "Estimated" is right beside the big number.
-- A friend studying in the US: "this would've actually been helpful during my first semester lol. I think you should also mention that refund policies can differ depending on the university and when you're dropping the class." **Now** the refund line says that refund rules and dates differ by college.
+- Raghav, MUJ senior studying in the US: "One thing I didn't understand was whether dropping a subject would affect my scholarship directly or only if I go below the required credits." **Now** the panel says that this scholarship needs 12 credits and that dropping leaves 9. It also says that staying at 12 or more does not cost it.
+- Rohit, family member living in the US, translated from Hindi: "It was not clear whether the amount shown is the exact loss or an estimate." **Now** "Estimated" is right beside the big number.
+- Aditya, friend studying in the US: "this would've actually been helpful during my first semester lol. I think you should also mention that refund policies can differ depending on the university and when you're dropping the class." **Now** the refund line says that refund rules and dates differ by college.
 
-All six comments, with the commit that answers them, are in [docs/FEEDBACK.md](docs/FEEDBACK.md).
+All six people agreed to be quoted by first name. The comments from Ananya, Harsh and Sneha, and the commit that answers all six, are in [docs/FEEDBACK.md](docs/FEEDBACK.md).
 
 ## Limits
 
