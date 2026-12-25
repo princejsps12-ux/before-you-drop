@@ -80,7 +80,7 @@ I made the decisions and wrote the instructions. Claude Code wrote the code.
 - **Solver.** It checks every group of classes, on every allowed day, with every late-start class. For Nina, that is 1,403 options.
 - **One shared panel.** The website and the extension run the same code.
 - **Website.** Next.js and React on Vercel. There is no database and no account.
-- **Tests.** 163 unit tests and 100 browser tests. Some use the government's own worked examples. A second calculator, written separately, confirms the solver's answer for 400 random students.
+- **Tests.** 166 unit tests and 113 browser tests. Some use the government's own worked examples. A second calculator, written separately, confirms the solver's answer for 400 random students.
 
 ## How AI was used
 

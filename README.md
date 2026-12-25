@@ -71,9 +71,9 @@ The portal and the browser extension run the same panel and the same engine. The
 
 ## Tests
 
-- **163 unit tests.** They include the government's own worked examples for Pell, loans, SAP and withdrawals.
+- **166 unit tests.** They include the government's own worked examples for Pell, loans, SAP and withdrawals.
 - **A second calculator**, written separately, confirms that no option beats the solver on 400 random students.
-- **100 browser tests** on desktop, on a phone size and with the real extension: the story, drop anyway, GradBuddy down, keyboard only, dates in other countries, and automatic accessibility checks in light and dark mode.
+- **113 browser tests** on desktop, on a phone size and with the real extension: the story, drop anyway, GradBuddy down, keyboard only, dates in other countries, and automatic accessibility checks in light and dark mode.
 - **Lighthouse on the live site**, four pages, on mobile and desktop: Performance 99 to 100, Accessibility 100, Best Practices 100, SEO 100.
 
 The unit and browser tests run on every push to `main`. The counts and scores are from 25 December 2026.

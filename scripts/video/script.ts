@@ -46,7 +46,7 @@ export const SCENES: Scene[] = [
     { id: 'engine', text: 'How does it work? A rules engine prices every choice.' },
     { id: 'solver', text: 'A solver checks them all. For Nina, that is 1,403 options.' },
     { id: 'shared', text: 'The website and the extension share the same code.' },
-    { id: 'tests', text: '163 unit tests and 100 browser tests pass. Some use official government examples.' },
+    { id: 'tests', text: '166 unit tests and 113 browser tests pass. Some use official government examples.' },
   ] },
   { id: 'ai', title: 'How AI was used', screen: 'AI card', lines: [
     { id: 'claude', text: 'Claude Code wrote the code, from my written instructions.' },

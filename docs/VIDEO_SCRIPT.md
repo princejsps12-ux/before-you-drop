@@ -49,7 +49,8 @@ Nina, the college and the scholarship are made up. The Pell rule is real.
 | $1,740 | one thousand, seven hundred and forty dollars |
 | $1,600 | one thousand, six hundred dollars |
 | 1,403 | one thousand, four hundred and three |
-| 163 | one hundred and sixty-three |
+| 166 | one hundred and sixty-six |
+| 113 | one hundred and thirteen |
 | Pell | like "bell", with a P |
 
 ## Record your voice
