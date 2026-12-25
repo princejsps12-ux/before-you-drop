@@ -16,7 +16,7 @@ The video is **2 minutes 49 seconds** long. The rule is 2 to 3 minutes. The word
 | 1:29 to 1:44 | **Debt, from GradBuddy.** The debt table. Zoom on +$1,600 and +$297 | What if Nina borrows the lost money? GradBuddy estimates $1,600 more to pay back.<br>With the swap, it is only $297 more. This helps students decide how to pay. |
 | 1:44 to 1:50 | **The email.** The email to the aid office, slow scroll | Then the tool writes an email to the aid office, with the questions to ask. |
 | 1:51 to 2:13 | **How it works.** Architecture card, then the test numbers | How does it work? A rules engine prices every choice.<br>A solver checks them all. For Nina, that is 1,403 options.<br>The website and the extension share the same code.<br>166 unit tests and 113 browser tests pass. Some use official government examples. |
-| 2:13 to 2:23 | **How AI was used.** AI card | Claude Code wrote the code, from instructions Prince planned with Claude.<br>But the tool itself uses no AI. Fixed rules do the maths. |
+| 2:13 to 2:23 | **How AI was used.** AI card | Claude Code wrote the code, from instructions that Prince planned with Claude.<br>But the tool itself uses no AI. Fixed rules do the maths. |
 | 2:23 to 2:39 | **Limits.** Limits card | It is an estimate, not financial advice. It works only on the demo site.<br>Six people tried it, three of them studying in the US, and Prince fixed what confused them.<br>No aid expert has checked it yet. |
 | 2:40 to 2:47 | **The last line.** The panel again, zoom on “Drop anyway”, then the closing card with the link | Nina can still drop anyway. The student decides.<br>But before you drop a class, know the price. Thank you. |
 <!-- end -->
@@ -69,7 +69,7 @@ Live demo: https://before-you-drop.vercel.app
 Code: https://github.com/princejsps12-ux/before-you-drop
 
 The students and colleges are made up. The results are estimates, not financial advice.
-The voiceover is AI-generated with Kokoro. Claude Code wrote the code, from instructions Prince planned with Claude. The tool itself uses no AI.
+The voiceover is AI-generated with Kokoro. Claude Code wrote the code, from instructions that Prince planned with Claude. The tool itself uses no AI.
 Made by Prince Pandey for Cosmo Hacks 2026.
 ```
 

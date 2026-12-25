@@ -49,7 +49,7 @@ export const SCENES: Scene[] = [
     { id: 'tests', text: '166 unit tests and 113 browser tests pass. Some use official government examples.' },
   ] },
   { id: 'ai', title: 'How AI was used', screen: 'AI card', lines: [
-    { id: 'claude', text: 'Claude Code wrote the code, from instructions Prince planned with Claude.' },
+    { id: 'claude', text: 'Claude Code wrote the code, from instructions that Prince planned with Claude.', seconds: 4.4 },
     { id: 'noai', text: 'But the tool itself uses no AI. Fixed rules do the maths.' },
   ] },
   { id: 'limits', title: 'Limits', screen: 'Limits card', lines: [
