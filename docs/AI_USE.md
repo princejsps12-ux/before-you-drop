@@ -29,7 +29,9 @@ Prince also used Claude to explore and compare ideas, plan the work and write th
 - wrote the video script and the Devpost text, filmed the live site with a program, and made the captions, cards and pictures
 - made the Git commits, which name the AI as co-author
 
-**Two things come from Prince and not from AI:** the voice in the video, and the personal answers on Devpost. The answers are in [DEVPOST.md](DEVPOST.md).
+**The voice in the video** is Prince's own.
+
+**The personal answers** are in [DEVPOST.md](DEVPOST.md). In Prince's words: "The personal answers are my own. Claude edited them for clarity."
 
 ## How AI mistakes were limited
 

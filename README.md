@@ -118,7 +118,7 @@ Open `http://localhost:3000`.
 
 ## AI use
 
-The product uses no AI. It was built with Claude Code, from the entrant's written instructions. [docs/AI_USE.md](docs/AI_USE.md) says who did what.
+The product uses no AI. It was built with Claude Code, from instructions that the entrant planned with Claude. [docs/AI_USE.md](docs/AI_USE.md) says who did what.
 
 ## Credits
 

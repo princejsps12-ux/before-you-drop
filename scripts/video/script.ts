@@ -49,7 +49,7 @@ export const SCENES: Scene[] = [
     { id: 'tests', text: '166 unit tests and 113 browser tests pass. Some use official government examples.' },
   ] },
   { id: 'ai', title: 'How AI was used', screen: 'AI card', lines: [
-    { id: 'claude', text: 'Claude Code wrote the code, from my written instructions.' },
+    { id: 'claude', text: 'Claude Code wrote the code, from instructions I planned with Claude.' },
     { id: 'noai', text: 'But the tool itself uses no AI. Fixed rules do the maths.' },
   ] },
   { id: 'limits', title: 'Limits', screen: 'Limits card', lines: [
@@ -66,7 +66,7 @@ export const SCENES: Scene[] = [
 /** Words a second. Slow on purpose: about 150 spoken words a minute. */
 const PACE = 2.5;
 const GAP = 0.3;
-const SCENE_GAP = 0.35;
+const SCENE_GAP = 0.25;
 const START = 0.8;
 const END_HOLD = 1.4;
 

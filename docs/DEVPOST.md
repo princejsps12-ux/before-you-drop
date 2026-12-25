@@ -85,9 +85,9 @@ I made the decisions and gave the instructions. Claude Code wrote the code.
 ## How AI was used
 
 - **Inside the tool: no AI.** Fixed rules do the maths, so the same question always gets the same answer.
-- **To build it: a lot.** I used Claude Code (Claude Opus 5.6). From my written instructions it wrote the code, the tests and the documents. It also wrote the video script and most of this text, and filmed the website.
+- **To build it: a lot.** I used Claude Code (Claude Opus 5.6). From instructions I planned with Claude, it wrote the code, the tests and the documents. It also wrote the video script and most of this text, and filmed the website.
 - **Before the code.** I also used Claude to explore and compare ideas, plan the work and write the prompts.
-- **What I did.** I chose the idea, the rules to cover, the kinds of options, the three kinds of cost, the privacy rules and the tests to ask for. The voice in the video and my personal answers here are my own.
+- **What I did.** I chose the idea, the rules to cover, the kinds of options, the three kinds of cost, the privacy rules and the tests to ask for. The voice in the video is my own. The personal answers are my own. Claude edited them for clarity.
 - **How mistakes were limited.** Each federal rule was compared with the official text. But the same AI wrote the code and the second calculator, so a shared mistake is still possible.
 
 ## What people told us and what we changed
