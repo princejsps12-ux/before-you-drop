@@ -22,7 +22,8 @@ All four phases were built with **Claude Code** (Anthropic, model Claude Opus 5.
 - opened the app, looked at screenshots, reviewed its own work and fixed what it found
 - put the portal online, after Prince asked for it, and tested the live site
 - read the sites of other tools, and wrote the fair comparison in the README
-- wrote the documents, this page included. The questions in `docs/FEEDBACK.md` have no answers, because nobody has been asked yet
+- wrote the documents, this page included. The comments in `docs/FEEDBACK.md` are not from AI. Six real people sent them to Prince
+- made the six changes that answer those comments, from Prince's instructions
 - wrote the video script and the Devpost text, filmed the live site with a program, and made the captions, cards and pictures
 - made the Git commits, which name the AI as co-author
 
@@ -39,4 +40,4 @@ All four phases were built with **Claude Code** (Anthropic, model Claude Opus 5.
 
 - No financial aid professional has checked the rules.
 - No real student data was used, and no real school's settings were tested.
-- No student, and no person who uses a screen reader, has tried it. Accessibility was checked with an automatic tool and with keyboard tests.
+- Six people have tried it, but none told us that they get a Pell Grant. No person who uses a screen reader has told us that they tried it. Accessibility was checked with an automatic tool and with keyboard tests.

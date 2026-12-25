@@ -89,6 +89,16 @@ I made the decisions and wrote the instructions. Claude Code wrote the code.
 - **What I did.** I chose the idea, the rules to cover, the kinds of options, the three kinds of cost, the privacy rules and the tests to ask for. The voice in the video and my personal answers here are my own.
 - **How mistakes were limited.** Each federal rule was compared with the official text. But the same AI wrote the code and the second calculator, so a shared mistake is still possible.
 
+## What people told us and what we changed
+
+Six people tried the live site: my friends, family and college contacts. It is a small group, and they are not aid experts. None told me that they get a Pell Grant.
+
+- A student in the US: "One thing I didn't understand was whether dropping a subject would affect my scholarship directly or only if I go below the required credits." **Now** the panel says that this scholarship needs 12 credits and that dropping leaves 9. Staying at 12 or more does not cost it.
+- A family member in the US, translated from Hindi: "It was not clear whether the amount shown is the exact loss or an estimate." **Now** "Estimated" is right beside the big number.
+- A friend studying in the US: "this would've actually been helpful during my first semester lol. I think you should also mention that refund policies can differ depending on the university and when you're dropping the class." **Now** the refund line says that refund rules and dates differ by college.
+
+[All six comments and the changes](https://github.com/princejsps12-ux/before-you-drop/blob/main/docs/FEEDBACK.md)
+
 ## Challenges I ran into
 
 [PRINCE: What was the hardest moment for you in this project, and what did you do?]
@@ -119,7 +129,7 @@ Three rules that shaped the project:
 
 ## Limits
 
-It is an estimate, not financial advice. No aid expert and no real student has checked it yet. It does not cover everything, for example state grants and graduate students.
+It is an estimate, not financial advice. No aid expert has checked it yet. Six people I know tried it, and none told me that they get a Pell Grant. It does not cover everything, for example state grants and graduate students.
 
 ## When it was made
 
@@ -129,7 +139,7 @@ The first commit is from 25 December 2026. The event started on 19 December 2026
 
 ## What's next
 
-- Ask an aid expert and real students to check it. The questions are ready in the repository.
+- Ask an aid expert, and students who get a Pell Grant, to check it. The questions are ready in the repository.
 - Connect it to one real college. The college would have to share its dates, prices and refund rules.
 - Add state grants and graduate students.
 

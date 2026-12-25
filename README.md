@@ -78,10 +78,20 @@ The portal and the browser extension run the same panel and the same engine. The
 
 The unit and browser tests run on every push to `main`. The counts and scores are from 25 December 2026.
 
+## What people told us and what we changed
+
+Six people tried the live site: friends, family and college contacts. It is a small group, and they are not aid experts. None told us that they get a Pell Grant.
+
+- A student in the US: "One thing I didn't understand was whether dropping a subject would affect my scholarship directly or only if I go below the required credits." **Now** the panel says that this scholarship needs 12 credits and that dropping leaves 9. It also says that staying at 12 or more does not cost it.
+- A family member in the US, translated from Hindi: "It was not clear whether the amount shown is the exact loss or an estimate." **Now** "Estimated" is right beside the big number.
+- A friend studying in the US: "this would've actually been helpful during my first semester lol. I think you should also mention that refund policies can differ depending on the university and when you're dropping the class." **Now** the refund line says that refund rules and dates differ by college.
+
+All six comments, with the commit that answers them, are in [docs/FEEDBACK.md](docs/FEEDBACK.md).
+
 ## Limits
 
 - **It is an estimate, not financial advice.** Check with the financial aid office before you drop.
-- **No aid professional and no real student has checked it yet.** [docs/FEEDBACK.md](docs/FEEDBACK.md) has the questions we want to ask them.
+- **No aid professional has checked it yet.** The six people who tried it are people we know, and none told us that they get a Pell Grant. [docs/FEEDBACK.md](docs/FEEDBACK.md) has the questions we want to ask an aid office.
 - **It works only on our demo portal.** A real college would have to share its dates, prices and refund rules.
 - **Future risk uses the student's own grade guesses.**
 - [What it does not cover](docs/RULES.md#not-covered), for example state grants and graduate students.

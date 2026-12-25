@@ -168,7 +168,7 @@ These are all in `packages/engine`. The other parts:
 ## The 10 hardest questions a judge could ask
 
 **1. How do you know the numbers are right?**
-The government publishes worked examples, and our code gives the same answers. A second calculator agrees on 400 random students. But the same AI wrote both, and no aid professional has checked the rules yet.
+The government publishes worked examples, and our code gives the same answers. A second calculator agrees on 400 random students. But the same AI wrote both, and no aid professional has checked the rules yet. Six people tried the site, and we made clear what confused them. They are friends, family and college contacts, not experts. See [FEEDBACK.md](FEEDBACK.md).
 
 **2. Nina's best option uses a class that starts after the census date. Does Pell really count it?**
 Yes, if Nina goes to that class at least one day. If not, the school must take those credits out, and Nina loses $775 more. We say this beside the best option and ask about it in the email.
@@ -180,7 +180,7 @@ It is a good free tool, and it covers many cases. You have to find it and know w
 No. It runs only on our demo portal, because the portal gives us the student's details. A real college would have to share its dates, prices and refund rules.
 
 **5. You say $2,515. Will Nina really lose that?**
-Not for sure. $1,285 is lost now. $1,230 is only a risk: it depends on grades and on what happens next term. That is why its bar is striped and never called a certain cost.
+Not for sure. $1,285 is lost now. $1,230 is only a risk: it depends on grades and on what happens next term. That is why its bar is striped and never called a certain cost. The panel says "Estimated" right beside the number.
 
 **6. Why is the lost loan money not in the total?**
 Because a loan must be paid back. Borrowing $780 less does not make you $780 poorer. It can still hurt this term, so we show it on its own line.

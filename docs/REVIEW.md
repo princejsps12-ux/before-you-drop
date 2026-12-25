@@ -1,5 +1,22 @@
 # Self-review
 
+## After Phase 4: six people tried it
+
+Friends, family and college contacts tried the live site. Our own reviews had missed all of these points.
+
+| What was unclear | What changed |
+|---|---|
+| Is the scholarship lost because of the drop, or because of too few credits? | The panel gives the minimum, the credits left, and says that staying at the minimum is safe |
+| Aid words such as "census date" had no explanation | "What these words mean" explains five of them |
+| Is $2,515 exact or an estimate? | "Estimated" is right beside it |
+| Refund rules are not the same everywhere | The refund line says so |
+| How the US credit system works | One line on the student pages, and an easier way to Nina's story |
+| What to do next | "Next: ask your aid office before you decide", with a link to the email |
+
+No rule and no amount changed. The comments, in their own words, are in [FEEDBACK.md](FEEDBACK.md).
+
+Still open: no aid professional and no screen reader user has told us what they think. None of the six told us that they get a Pell Grant.
+
 ## Phase 4: every claim checked again
 
 The README, the video script and the Devpost text were compared with the app and with the sources. These statements were wrong or too strong.
@@ -32,7 +49,7 @@ The whole repository was read again as a strict senior engineer would. No scores
 
 ### Still weak, and known
 
-- No aid professional, student or screen reader user has tried it. [FEEDBACK.md](FEEDBACK.md) is ready for them.
+- At the end of Phase 3, no aid professional, student or screen reader user had tried it. Six people have tried it since then.
 - It works only on our demo portal.
 - `evaluate.ts` still has one long function. It follows the three buckets from top to bottom, and splitting it more would hide that order.
 
@@ -50,10 +67,10 @@ The five judging points again, with the same target. The scores are the builder'
 
 ### Still weak, and known
 
-Impact stays below the target, because the builder cannot fix the cause alone. It needs an aid professional and real students.
+Impact stays below the target, because the builder cannot fix the cause alone. It needs an aid professional and students who get aid.
 
 - It works only on our demo portal. A real college site would need its own connection.
-- No aid professional, real student or screen reader user has tried it.
+- At the end of Phase 2, no aid professional, real student or screen reader user had tried it.
 - The debt estimate leaves out the cut in federal loan limits, because GradBuddy cannot represent it.
 
 ## Phase 1: rules engine and solver
@@ -72,4 +89,4 @@ The work was reviewed against the five judging points. The target was 9.5 out of
 
 - There was no visual interface. Phase 2 added it.
 - Real schools' settings must be typed in. Nothing reads them automatically.
-- No aid professional and no real student has tried it yet.
+- At the end of Phase 1, no aid professional and no real student had tried it.
