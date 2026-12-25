@@ -9,7 +9,7 @@ This list follows the official [rules](https://cosmohacks.com/rules.html), [judg
 - [ ] **Division.** You are an undergraduate, master's or PhD student now. That is the "College+" division.
 - [ ] **Devpost.** Join the event, and set your division and your country. This is needed for prizes.
 - [ ] **Discord.** Join it too. The final submission details will be posted there.
-- [ ] **Questions.** Answer the five `[PRINCE: ...]` questions in [DEVPOST.md](DEVPOST.md). Change them in this repository too, because judges can read it.
+- [x] **Questions.** Your five personal answers are in [DEVPOST.md](DEVPOST.md). If you change one on Devpost, change it here too, because judges can read it.
 - [ ] **Voice.** Record it with the steps in [VIDEO_SCRIPT.md](VIDEO_SCRIPT.md#record-your-voice). Run `npm run voice`.
 - [ ] **Final video.** Watch it once from start to end, with sound.
 - [ ] **YouTube.** Upload it as Public. Open the link in a private browser window. Judges must be able to open it.
@@ -24,7 +24,7 @@ This list follows the official [rules](https://cosmohacks.com/rules.html), [judg
 | Official rule | How this project follows it |
 |---|---|
 | Theme: Tech for Student & Community Life | It helps students before they drop a class |
-| Built between 19 December 2026 and 18 January 2027 | The first commit is from 25 December 2026. One question in DEVPOST.md asks about earlier work, because the rules want it disclosed |
+| Built between 19 December 2026 and 18 January 2027 | The first commit is from 25 December 2026. DEVPOST.md says that there is no earlier work, because the rules want it disclosed |
 | Your own work, and permission for outside material | The code has an MIT license. The fonts have an open license. Sources, libraries and GradBuddy are credited in the README. There is no music |
 | One public GitHub repository with the code | [github.com/princejsps12-ux/before-you-drop](https://github.com/princejsps12-ux/before-you-drop) |
 | README: what it does, how to run it, what works, credits, live link | [README](../README.md), with its steps tested from a fresh copy |

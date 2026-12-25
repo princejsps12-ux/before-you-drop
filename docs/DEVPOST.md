@@ -2,9 +2,9 @@
 
 How to use this page:
 
-1. Answer each `[PRINCE: ...]` in your own words. One to three short sentences are enough. There are five questions and one link.
+1. Paste your YouTube link beside **Video** below. It is the only thing still missing.
 2. Copy the short fields one by one. Copy the long text in one piece.
-3. Search for `[PRINCE` before you submit. Nothing should be left.
+3. Check that no square brackets with your name are left before you submit.
 
 ## Short fields
 
@@ -36,7 +36,7 @@ Copy everything between the two lines.
 
 ## Inspiration
 
-[PRINCE: Why did you choose this problem? Did you, or someone you know, ever think about dropping a class or worry about college money? If not, how did you find the idea?]
+While exploring ideas for this hackathon, I learned that dropping a single class can affect a US student's financial aid. It surprised me that such a normal decision could cost so much. I wanted to build something that helps students avoid that.
 
 In a study of 5,900 students in one Texas community college district, two out of three dropped at least one class ([source](https://eric.ed.gov/?id=EJ1206551)). In the US, one dropped class can cut a grant, end a scholarship and lower the next loan. The Drop button does not say that.
 
@@ -74,7 +74,7 @@ GradBuddy does not know my made-up colleges, so a real college's costs stand in 
 
 ## How I built it
 
-I made the decisions and wrote the instructions. Claude Code wrote the code.
+I made the decisions and gave the instructions. Claude Code wrote the code.
 
 - **Rules engine.** It prices every choice with the US rules for Pell Grants, federal loans, academic progress and withdrawals. The school's own rules are settings.
 - **Solver.** It checks every group of classes, on every allowed day, with every late-start class. For Nina, that is 1,403 options.
@@ -86,6 +86,7 @@ I made the decisions and wrote the instructions. Claude Code wrote the code.
 
 - **Inside the tool: no AI.** Fixed rules do the maths, so the same question always gets the same answer.
 - **To build it: a lot.** I used Claude Code (Claude Opus 5.6). From my written instructions it wrote the code, the tests and the documents. It also wrote the video script and most of this text, and filmed the website.
+- **Before the code.** I also used Claude to explore and compare ideas, plan the work and write the prompts.
 - **What I did.** I chose the idea, the rules to cover, the kinds of options, the three kinds of cost, the privacy rules and the tests to ask for. The voice in the video and my personal answers here are my own.
 - **How mistakes were limited.** Each federal rule was compared with the official text. But the same AI wrote the code and the second calculator, so a shared mistake is still possible.
 
@@ -101,7 +102,7 @@ All six people agreed to be quoted by first name. Ananya, Harsh and Sneha sent c
 
 ## Challenges I ran into
 
-[PRINCE: What was the hardest moment for you in this project, and what did you do?]
+The hardest part was understanding the US financial aid system, because I study in India. I had to learn the rules, the credit requirements, and how the drop date changes the cost. Making the calculations reliable took a lot of testing.
 
 Four problems that had to be solved:
 
@@ -112,14 +113,14 @@ Four problems that had to be solved:
 
 ## What I'm proud of
 
-[PRINCE: What are you most proud of in this project? Why?]
+I turned an idea into a working product that doesn't just warn students about losing aid, but also helps them find a better option. Seeing it improve from real feedback was very satisfying.
 
 - The student is never blocked. "Drop anyway" works even when my code fails, and a test checks that.
 - The tool says what it does not know, right next to the number.
 
 ## What I learned
 
-[PRINCE: What is one thing you learned about college money, and one thing you learned about building with AI?]
+I learned how financial aid works in the US. I also learned that building with AI is not just about getting code generated. You still have to understand the logic, question the results, test properly, and check that the product solves the real problem.
 
 Three rules that shaped the project:
 
@@ -133,7 +134,7 @@ It is an estimate, not financial advice. No aid expert has checked it yet. Six p
 
 ## When it was made
 
-[PRINCE: Did you make any notes, designs or code for this idea before 19 December 2026? If yes, say what. If no, write: "I made everything during the event."]
+Earlier work: none. I started this project during the hackathon.
 
 The first commit is from 25 December 2026. The event started on 19 December 2026.
 
