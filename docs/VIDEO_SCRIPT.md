@@ -7,17 +7,17 @@ The video is **2 minutes 49 seconds** long. The rule is 2 to 3 minutes. The word
 <!-- table -->
 | Time | On the screen | Say this |
 |---|---|---|
-| 0:01 to 0:07 | **Hello.** Title card: name, division, project | Hi, I’m Prince Pandey, competing in the College/University division.<br>This is Before You Drop. |
+| 0:01 to 0:07 | **Hello.** Title card: name, division, project | This is Before You Drop, by Prince Pandey, in the College/University division. |
 | 0:08 to 0:18 | **The problem.** Fact card with its source, then the first page of the live site | In a study of one Texas college district, two out of three students dropped a class.<br>But the Drop button does not show the price. |
-| 0:19 to 0:32 | **Nina clicks Drop.** Live site with the real extension on. The mouse clicks Drop on Chemistry | This is Nina. Nina is made up, but the federal aid rules are real.<br>Nina is failing Chemistry, and clicks Drop.<br>My browser extension pauses the click. Nothing is dropped yet. |
+| 0:19 to 0:32 | **Nina clicks Drop.** Live site with the real extension on. The mouse clicks Drop on Chemistry | This is Nina. Nina is made up, but the federal aid rules are real.<br>Nina is failing Chemistry, and clicks Drop.<br>The browser extension pauses the click. Nothing is dropped yet. |
 | 0:32 to 1:08 | **$2,515 or $240.** The panel. Zoom on $2,515, the two bars, then the best option | Dropping today could cost $2,515.<br>The solid bar is $1,285. By the rules, that is lost now.<br>The striped bar is $1,230. That is only a risk. It may never happen.<br>The best option is a swap to a class that starts later, for about $240.<br>But Nina must go to it, and the school must count it. If not, Nina loses $775 more. |
 | 1:09 to 1:19 | **Why.** The panel scrolls to the reasons. Zoom on the official source links | Why? With fewer credits, the Pell Grant gets smaller.<br>Each federal rule links to its official source. The school’s own rules are made up. |
 | 1:19 to 1:28 | **The date changes the price.** Results page. Zoom on the price by date | The date matters too.<br>Five days later, the same drop is $1,740, because Pell is already locked. |
 | 1:29 to 1:44 | **Debt, from GradBuddy.** The debt table. Zoom on +$1,600 and +$297 | What if Nina borrows the lost money? GradBuddy estimates $1,600 more to pay back.<br>With the swap, it is only $297 more. This helps students decide how to pay. |
 | 1:44 to 1:50 | **The email.** The email to the aid office, slow scroll | Then the tool writes an email to the aid office, with the questions to ask. |
 | 1:51 to 2:13 | **How it works.** Architecture card, then the test numbers | How does it work? A rules engine prices every choice.<br>A solver checks them all. For Nina, that is 1,403 options.<br>The website and the extension share the same code.<br>166 unit tests and 113 browser tests pass. Some use official government examples. |
-| 2:13 to 2:23 | **How AI was used.** AI card | Claude Code wrote the code, from instructions I planned with Claude.<br>But the tool itself uses no AI. Fixed rules do the maths. |
-| 2:23 to 2:39 | **Limits.** Limits card | It is an estimate, not financial advice. It works only on my demo site.<br>Six people tried it, three of them studying in the US, and I fixed what confused them.<br>No aid expert has checked it yet. |
+| 2:13 to 2:23 | **How AI was used.** AI card | Claude Code wrote the code, from instructions Prince planned with Claude.<br>But the tool itself uses no AI. Fixed rules do the maths. |
+| 2:23 to 2:39 | **Limits.** Limits card | It is an estimate, not financial advice. It works only on the demo site.<br>Six people tried it, three of them studying in the US, and Prince fixed what confused them.<br>No aid expert has checked it yet. |
 | 2:40 to 2:47 | **The last line.** The panel again, zoom on “Drop anyway”, then the closing card with the link | Nina can still drop anyway. The student decides.<br>But before you drop a class, know the price. Thank you. |
 <!-- end -->
 
@@ -41,7 +41,7 @@ Nina, the college and the scholarship are made up. The Pell rule is real.
 
 ## The voice
 
-The voice is AI-made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), with its American English voice "Heart". It runs on your computer. It needs no account and costs nothing. The licences are in [AI_USE.md](AI_USE.md).
+The voice is AI-made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), with its American English voice "Heart". It is not Prince's voice, so it never says "I" or "my". It runs on your computer. It needs no account and costs nothing. The licences are in [AI_USE.md](AI_USE.md).
 
 To make it again, you need [uv](https://docs.astral.sh/uv/) and [ffmpeg](https://ffmpeg.org). Run these two commands:
 
@@ -53,7 +53,7 @@ npm run voiceover -- af_heart
 npm run voice -- --file ../before-you-drop-submission/voice/voiceover-af_heart.wav
 ```
 
-- **The first command** speaks each line at normal speed and starts it with its caption. Numbers are written as words first. Then Whisper, a speech-to-text tool, listens to every line, and the command shows each line that it heard differently.
+- **The first command** makes the lines that changed. It speaks each line at normal speed and starts it with its caption. Numbers are written as words first. Then Whisper, a speech-to-text tool, listens to every line, and the command shows each line that it heard differently.
 - **The second command** joins the voice to the silent video. The result is `before-you-drop-final.mp4`, the video for Devpost.
 
 You can use your own voice too. Save a recording as `voice.m4a` in the `video` folder and run `npm run voice`. Then change the sentences about the voice in this file, in AI_USE.md, in DEVPOST.md and on YouTube.
@@ -69,7 +69,7 @@ Live demo: https://before-you-drop.vercel.app
 Code: https://github.com/princejsps12-ux/before-you-drop
 
 The students and colleges are made up. The results are estimates, not financial advice.
-The voiceover is AI-generated with Kokoro. Claude Code wrote the code, from instructions I planned with Claude. The tool itself uses no AI.
+The voiceover is AI-generated with Kokoro. Claude Code wrote the code, from instructions Prince planned with Claude. The tool itself uses no AI.
 Made by Prince Pandey for Cosmo Hacks 2026.
 ```
 

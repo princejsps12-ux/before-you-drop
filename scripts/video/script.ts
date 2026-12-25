@@ -2,14 +2,14 @@
  * The video script. The captions, docs/VIDEO_SCRIPT.md and the recording all read this one list,
  * so the words, the times and the pictures cannot disagree.
  */
-export interface Line { id: string; text: string }
+/** `seconds` replaces the usual reading time, when a line needs more room. */
+export interface Line { id: string; text: string; seconds?: number }
 export interface Scene { id: string; title: string; screen: string; lines: Line[] }
 export interface Cue extends Line { scene: string; from: number; to: number }
 
 export const SCENES: Scene[] = [
   { id: 'title', title: 'Hello', screen: 'Title card: name, division, project', lines: [
-    { id: 'hello', text: 'Hi, I’m Prince Pandey, competing in the College/University division.' },
-    { id: 'name', text: 'This is Before You Drop.' },
+    { id: 'hello', text: 'This is Before You Drop, by Prince Pandey, in the College/University division.', seconds: 6.3 },
   ] },
   { id: 'problem', title: 'The problem', screen: 'Fact card with its source, then the first page of the live site', lines: [
     { id: 'fact', text: 'In a study of one Texas college district, two out of three students dropped a class.' },
@@ -18,7 +18,7 @@ export const SCENES: Scene[] = [
   { id: 'click', title: 'Nina clicks Drop', screen: 'Live site with the real extension on. The mouse clicks Drop on Chemistry', lines: [
     { id: 'nina', text: 'This is Nina. Nina is made up, but the federal aid rules are real.' },
     { id: 'drop', text: 'Nina is failing Chemistry, and clicks Drop.' },
-    { id: 'pause', text: 'My browser extension pauses the click. Nothing is dropped yet.' },
+    { id: 'pause', text: 'The browser extension pauses the click. Nothing is dropped yet.' },
   ] },
   { id: 'price', title: '$2,515 or $240', screen: 'The panel. Zoom on $2,515, the two bars, then the best option', lines: [
     { id: 'total', text: 'Dropping today could cost $2,515.' },
@@ -49,12 +49,12 @@ export const SCENES: Scene[] = [
     { id: 'tests', text: '166 unit tests and 113 browser tests pass. Some use official government examples.' },
   ] },
   { id: 'ai', title: 'How AI was used', screen: 'AI card', lines: [
-    { id: 'claude', text: 'Claude Code wrote the code, from instructions I planned with Claude.' },
+    { id: 'claude', text: 'Claude Code wrote the code, from instructions Prince planned with Claude.' },
     { id: 'noai', text: 'But the tool itself uses no AI. Fixed rules do the maths.' },
   ] },
   { id: 'limits', title: 'Limits', screen: 'Limits card', lines: [
-    { id: 'estimate', text: 'It is an estimate, not financial advice. It works only on my demo site.' },
-    { id: 'people', text: 'Six people tried it, three of them studying in the US, and I fixed what confused them.' },
+    { id: 'estimate', text: 'It is an estimate, not financial advice. It works only on the demo site.' },
+    { id: 'people', text: 'Six people tried it, three of them studying in the US, and Prince fixed what confused them.' },
     { id: 'unchecked', text: 'No aid expert has checked it yet.' },
   ] },
   { id: 'close', title: 'The last line', screen: 'The panel again, zoom on “Drop anyway”, then the closing card with the link', lines: [
@@ -87,7 +87,7 @@ export function cues(): Cue[] {
   return SCENES.flatMap((scene) => {
     const list = scene.lines.map((line) => {
       const from = at;
-      const to = from + Math.max(1.6, spokenWords(line.text) / PACE);
+      const to = from + (line.seconds ?? Math.max(1.6, spokenWords(line.text) / PACE));
       at = to + GAP;
       return { ...line, scene: scene.id, from: round(from), to: round(to) };
     });

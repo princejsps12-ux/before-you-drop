@@ -7,7 +7,7 @@
  * After that, `npm run voice -- --file <the file it prints>` joins the voice to the video. Needs uv and ffmpeg.
  */
 import { spawnSync } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { cues } from './script.ts';
 
@@ -46,6 +46,7 @@ function run(program: string, args: string[], input = ''): string {
 }
 const kokoro = (task: 'say' | 'listen', jobs: object[]): Record<string, string>[] =>
   run('uv', ['run', '--quiet', path.join(import.meta.dirname, 'kokoro_say.py'), task], JSON.stringify(jobs)).trim().split('\n').map((line) => JSON.parse(line) as Record<string, string>);
+const note = (file: string): string => file.replace(/\.wav$/, '.txt');
 const seconds = (file: string): number => Number(run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]));
 
 if (import.meta.main) {
@@ -54,9 +55,15 @@ if (import.meta.main) {
   mkdirSync(path.join(folder, 'lines'), { recursive: true });
 
   const lines = cues().map((cue) => ({ ...cue, say: spoken(cue.text), raw: path.join(folder, 'lines', `${voice}-${cue.id}-raw.wav`), file: path.join(folder, 'lines', `${voice}-${cue.id}.wav`) }));
-  kokoro('say', lines.map(({ say, raw }) => ({ voice, file: raw, text: Object.entries(SOUNDS).reduce((text, [word, sound]) => text.replaceAll(word, sound), say) })));
+  // A line with the same words as last time is kept, so only changed lines are made again.
+  const changed = lines.filter(({ say, file }) => !existsSync(file) || !existsSync(note(file)) || readFileSync(note(file), 'utf8') !== say);
+  console.log(`Made again: ${changed.map(({ id }) => id).join(', ') || 'nothing'}`);
+  if (changed.length > 0) kokoro('say', changed.map(({ say, raw }) => ({ voice, file: raw, text: Object.entries(SOUNDS).reduce((text, [word, sound]) => text.replaceAll(word, sound), say) })));
   const trim = 'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03';
-  for (const { raw, file } of lines) run('ffmpeg', ['-v', 'error', '-y', '-i', raw, '-af', `${trim},areverse,${trim},areverse`, '-ar', '48000', '-ac', '1', file]);
+  for (const { raw, file, say } of changed) {
+    run('ffmpeg', ['-v', 'error', '-y', '-i', raw, '-af', `${trim},areverse,${trim},areverse`, '-ar', '48000', '-ac', '1', file]);
+    writeFileSync(note(file), say);
+  }
 
   const heard = kokoro('listen', lines.map(({ file }) => ({ file })));
   let free = 0;
