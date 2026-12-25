@@ -270,9 +270,11 @@ const TAKES: { name: string; from: number; film: (t: Take) => Promise<void> }[] 
     await t.until(cue('noai').from - 0.1);
     await t.card(CARDS.ai(true));
     await t.until(cue('estimate').from - 0.3);
-    await t.card(CARDS.limits(false));
+    await t.card(CARDS.limits(0));
+    await t.until(cue('people').from - 0.1);
+    await t.card(CARDS.limits(1));
     await t.until(cue('unchecked').from - 0.1);
-    await t.card(CARDS.limits(true));
+    await t.card(CARDS.limits(2));
   } },
   { name: 'close', from: cue('anyway').from - 0.3, film: async (t) => {
     await openNina(t.page);

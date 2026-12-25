@@ -54,7 +54,8 @@ export const SCENES: Scene[] = [
   ] },
   { id: 'limits', title: 'Limits', screen: 'Limits card', lines: [
     { id: 'estimate', text: 'It is an estimate, not financial advice. It works only on my demo site.' },
-    { id: 'unchecked', text: 'No aid expert and no real student has checked it yet.' },
+    { id: 'people', text: 'Six people tried it, three of them studying in the US, and I fixed what confused them.' },
+    { id: 'unchecked', text: 'No aid expert has checked it yet.' },
   ] },
   { id: 'close', title: 'The last line', screen: 'The panel again, zoom on “Drop anyway”, then the closing card with the link', lines: [
     { id: 'anyway', text: 'Nina can still drop anyway. The student decides.' },
@@ -67,7 +68,7 @@ const PACE = 2.5;
 const GAP = 0.3;
 const SCENE_GAP = 0.35;
 const START = 0.8;
-const END_HOLD = 2.4;
+const END_HOLD = 1.4;
 
 /** "$2,515" is one word on paper but six in the mouth. */
 export function spokenWords(text: string): number {

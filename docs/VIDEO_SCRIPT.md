@@ -1,6 +1,6 @@
 # Video script
 
-The video is **2 minutes 45 seconds** long. The rule is 2 to 3 minutes. The words are written to be said slowly, about 150 words a minute.
+The video is **2 minutes 49 seconds** long. The rule is 2 to 3 minutes. The words are written to be said slowly, about 150 words a minute.
 
 ## The script
 
@@ -17,8 +17,8 @@ The video is **2 minutes 45 seconds** long. The rule is 2 to 3 minutes. The word
 | 1:45 to 1:51 | **The email.** The email to the aid office, slow scroll | Then the tool writes an email to the aid office, with the questions to ask. |
 | 1:52 to 2:13 | **How it works.** Architecture card, then the test numbers | How does it work? A rules engine prices every choice.<br>A solver checks them all. For Nina, that is 1,403 options.<br>The website and the extension share the same code.<br>166 unit tests and 113 browser tests pass. Some use official government examples. |
 | 2:14 to 2:23 | **How AI was used.** AI card | Claude Code wrote the code, from my written instructions.<br>But the tool itself uses no AI. Fixed rules do the maths. |
-| 2:23 to 2:34 | **Limits.** Limits card | It is an estimate, not financial advice. It works only on my demo site.<br>No aid expert and no real student has checked it yet. |
-| 2:34 to 2:42 | **The last line.** The panel again, zoom on “Drop anyway”, then the closing card with the link | Nina can still drop anyway. The student decides.<br>But before you drop a class, know the price. Thank you. |
+| 2:23 to 2:39 | **Limits.** Limits card | It is an estimate, not financial advice. It works only on my demo site.<br>Six people tried it, three of them studying in the US, and I fixed what confused them.<br>No aid expert has checked it yet. |
+| 2:40 to 2:48 | **The last line.** The panel again, zoom on “Drop anyway”, then the closing card with the link | Nina can still drop anyway. The student decides.<br>But before you drop a class, know the price. Thank you. |
 <!-- end -->
 
 The words and times come from [`scripts/video/script.ts`](../scripts/video/script.ts). The captions use the same file.
@@ -92,7 +92,7 @@ You do not need to press record and play at the same moment. The command finds y
 
 ## If something changes before you submit
 
-The video says "No aid expert and no real student has checked it yet." If someone does check it, that line is no longer true. Change it in `scripts/video/script.ts`, film again with `npm run video`, and then record your voice.
+The video says "No aid expert has checked it yet." If an aid expert does check it, that line is no longer true. The number of people and the number of tests can change too. Change the line in `scripts/video/script.ts`, film again with `npm run video`, and then record your voice.
 
 ## How it was filmed
 
