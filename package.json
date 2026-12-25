@@ -1,6 +1,6 @@
 {
   "name": "before-you-drop",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "Shows a US college student what dropping a class really costs in aid, and finds the cheapest alternative.",
   "license": "MIT",
