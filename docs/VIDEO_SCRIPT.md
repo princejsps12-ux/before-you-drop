@@ -25,7 +25,7 @@ The words and times come from [`scripts/video/script.ts`](../scripts/video/scrip
 
 ## What is certain, and what is only a risk
 
-Know this table before you record. A judge may ask.
+Know this table well. A judge may ask.
 
 | Amount | Certain or a risk? |
 |---|---|
@@ -39,60 +39,46 @@ Know this table before you record. A judge may ask.
 
 Nina, the college and the scholarship are made up. The Pell rule is real.
 
-## How to say the numbers
+## The voice
 
-| You see | Say |
-|---|---|
-| $2,515 | two thousand, five hundred and fifteen dollars |
-| $1,285 | one thousand, two hundred and eighty-five dollars |
-| $1,230 | one thousand, two hundred and thirty dollars |
-| $1,740 | one thousand, seven hundred and forty dollars |
-| $1,600 | one thousand, six hundred dollars |
-| 1,403 | one thousand, four hundred and three |
-| 166 | one hundred and sixty-six |
-| 113 | one hundred and thirteen |
-| Pell | like "bell", with a P |
+The voice is AI-made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), with its American English voice "Heart". It runs on your computer. It needs no account and costs nothing. The licences are in [AI_USE.md](AI_USE.md).
 
-## Record your voice
-
-You need about 15 minutes.
-
-1. Go to a quiet room. Close the windows and switch off the fan.
-2. Open `before-you-drop-silent.mp4`. It is in `~/Projects/before-you-drop-submission/video`.
-3. Practise two times. Play the video and read each caption aloud when it appears.
-4. Open the **Voice Memos** app and press record.
-5. Play the video from the start, and read the captions aloud again. Keep the microphone about 20 cm from your mouth.
-6. Press stop. Drag the recording from Voice Memos into the same `video` folder. Name it `voice.m4a`.
-7. Open Terminal and run these two commands:
+To make it again, you need [uv](https://docs.astral.sh/uv/) and [ffmpeg](https://ffmpeg.org). Run these two commands:
 
 ```bash
-cd ~/Projects/before-you-drop
+npm run voiceover -- af_heart
 ```
 
 ```bash
-npm run voice
+npm run voice -- --file ../before-you-drop-submission/voice/voiceover-af_heart.wav
 ```
 
-8. Watch `before-you-drop-final.mp4` from start to end, with sound. This is the video for Devpost.
+- **The first command** speaks each line at normal speed and starts it with its caption. Numbers are written as words first. Then Whisper, a speech-to-text tool, listens to every line, and the command shows each line that it heard differently.
+- **The second command** joins the voice to the silent video. The result is `before-you-drop-final.mp4`, the video for Devpost.
 
-You do not need to press record and play at the same moment. The command finds your first word and puts it under the first caption. It also makes your voice evenly loud.
-
-**If something is wrong**
-
-- **You made a mistake while reading.** Record again from the start. It takes three minutes.
-- **The voice starts too early or too late.** Listen for the second when you say "Hi", and run `npm run voice -- --start 3.2` with your number.
-- **Your file has another name or ending.** Type `npm run voice -- --file`, a space, and then drag the file into the Terminal window.
-- **You talk more slowly than the captions.** That is fine. The last picture waits for you. The command stops if you talk past 2:58.
+You can use your own voice too. Save a recording as `voice.m4a` in the `video` folder and run `npm run voice`. Then change the sentences about the voice in this file, in AI_USE.md, in DEVPOST.md and on YouTube.
 
 ## Put it on YouTube
 
-1. Upload `before-you-drop-final.mp4`. Choose **Public**, so every judge can open it.
+1. Upload `before-you-drop-final.mp4`. Choose **Public**, so every judge can open it. Use the title "Before You Drop" and this description:
+
+```text
+See what dropping a class could cost in financial aid, before you click Drop. Then see the cheapest option.
+
+Live demo: https://before-you-drop.vercel.app
+Code: https://github.com/princejsps12-ux/before-you-drop
+
+The students and colleges are made up. The results are estimates, not financial advice.
+The voiceover is AI-generated with Kokoro. Claude Code wrote the code, from instructions I planned with Claude. The tool itself uses no AI.
+Made by Prince Pandey for Cosmo Hacks 2026.
+```
+
 2. Add `before-you-drop.srt` as English subtitles. The captions are already in the picture, but this file also helps screen readers and translation.
 3. Open the link in a private browser window. If it plays there, judges can see it.
 
 ## If something changes before you submit
 
-The video says "No aid expert has checked it yet." If an aid expert does check it, that line is no longer true. The number of people and the number of tests can change too. Change the line in `scripts/video/script.ts`, film again with `npm run video`, and then record your voice.
+The video says "No aid expert has checked it yet." If an aid expert does check it, that line is no longer true. The number of people and the number of tests can change too. Change the line in `scripts/video/script.ts`, film again with `npm run video`, and then make the voice again.
 
 ## How it was filmed
 
@@ -101,4 +87,4 @@ The video says "No aid expert has checked it yet." If an aid expert does check i
 - The site, the panel and the numbers are real. The GradBuddy amounts are its live answer.
 - A program moves the mouse. The zooms, captions and cards are added afterwards.
 - The program takes a picture of the page for each frame, so loading looks shorter than it is.
-- There is no music and no AI voice.
+- There is no music. The voice is AI-made with Kokoro.

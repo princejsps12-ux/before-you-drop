@@ -2,7 +2,7 @@
  * Joins a voice recording to the silent video.
  *
  *   npm run voice                      uses ../before-you-drop-submission/video/voice.m4a
- *   npm run voice -- --file other.m4a  uses another recording
+ *   npm run voice -- --file other.m4a  uses another recording, or the file from `npm run voiceover`
  *   npm run voice -- --start 3.2       says when "Hi" begins in the recording, in seconds
  *
  * It finds the first word by itself, puts it under the first caption, makes the voice evenly loud,

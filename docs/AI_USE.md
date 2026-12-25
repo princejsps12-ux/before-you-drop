@@ -29,7 +29,20 @@ Prince also used Claude to explore and compare ideas, plan the work and write th
 - wrote the video script and the Devpost text, filmed the live site with a program, and made the captions, cards and pictures
 - made the Git commits, which name the AI as co-author
 
-**The voice in the video** is Prince's own.
+**The voice in the video** is AI-made with Kokoro-82M, a free speech model that ran on Prince's computer. It is not Prince's voice.
+
+The licences were read on 25 December 2026, before anything was installed. All of them allow commercial use:
+
+| Part | Licence | Link |
+|---|---|---|
+| Kokoro-82M, the model | Apache 2.0 | [Model page](https://huggingface.co/hexgrad/Kokoro-82M) |
+| Its voices, in the same repository | Apache 2.0 | [Voice list](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md) |
+| `kokoro`, the package | Apache 2.0 | [Licence](https://github.com/hexgrad/kokoro/blob/main/LICENSE) |
+| `misaki`, which turns text into sounds | Apache 2.0 | [Licence](https://github.com/hexgrad/misaki/blob/main/LICENSE) |
+| `espeak-ng`, a helper for unknown words | GPL 3.0. It covers the program, which is not part of this project | [Licence](https://github.com/espeak-ng/espeak-ng/blob/master/COPYING) |
+| Whisper, which checked the spoken words | MIT | [Licence](https://github.com/openai/whisper/blob/main/LICENSE) |
+
+The makers of Kokoro say that part of its training audio came from other companies' speech tools. They do not say which voice used it.
 
 **The personal answers** are in [DEVPOST.md](DEVPOST.md). In Prince's words: "The personal answers are my own. Claude edited them for clarity."
 

@@ -10,9 +10,9 @@ This list follows the official [rules](https://cosmohacks.com/rules.html), [judg
 - [ ] **Devpost.** Join the event, and set your division and your country. This is needed for prizes.
 - [ ] **Discord.** Join it too. The final submission details will be posted there.
 - [x] **Questions.** Your five personal answers are in [DEVPOST.md](DEVPOST.md). If you change one on Devpost, change it here too, because judges can read it.
-- [ ] **Voice.** Record it with the steps in [VIDEO_SCRIPT.md](VIDEO_SCRIPT.md#record-your-voice). Run `npm run voice`.
+- [x] **Voice.** It is AI-made with Kokoro. [VIDEO_SCRIPT.md](VIDEO_SCRIPT.md#the-voice) shows how to make it again.
 - [ ] **Final video.** Watch it once from start to end, with sound.
-- [ ] **YouTube.** Upload it as Public. Open the link in a private browser window. Judges must be able to open it.
+- [ ] **YouTube.** Upload it as Public, with the description in [VIDEO_SCRIPT.md](VIDEO_SCRIPT.md#put-it-on-youtube). Open the link in a private browser window. Judges must be able to open it.
 - [ ] **Form.** Paste the text, the links and the six pictures. Choose the GradBuddy track if the form asks.
 - [ ] **One project.** You may be in only one team, with one final submission. You are solo.
 - [ ] **Explain it.** Judges may ask about the code, the design and the AI. Read [EXPLAIN.md](EXPLAIN.md) and practise its 10 hardest questions aloud.
@@ -28,7 +28,7 @@ This list follows the official [rules](https://cosmohacks.com/rules.html), [judg
 | Your own work, and permission for outside material | The code has an MIT license. The fonts have an open license. Sources, libraries and GradBuddy are credited in the README. There is no music |
 | One public GitHub repository with the code | [github.com/princejsps12-ux/before-you-drop](https://github.com/princejsps12-ux/before-you-drop) |
 | README: what it does, how to run it, what works, credits, live link | [README](../README.md), with its steps tested from a fresh copy |
-| Demo video of 2 to 3 minutes: the idea, how it was built, how it works | 2 minutes 49 seconds. It still needs your voice |
+| Demo video of 2 to 3 minutes: the idea, how it was built, how it works | 2 minutes 49 seconds, with voice and captions |
 | Your division at the start of the video | It is the first sentence |
 | Say which AI tools were used, and how they helped | [AI_USE.md](AI_USE.md), the README, the Devpost text and the video |
 | Problem, users, what was built, tools and team | All in the Devpost text |

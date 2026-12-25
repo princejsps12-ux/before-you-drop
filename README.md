@@ -125,7 +125,7 @@ The product uses no AI. It was built with Claude Code, from instructions that th
 - Rules: [Federal Student Aid Handbook](https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027), [eCFR](https://www.ecfr.gov/current/title-34) and [studentaid.gov](https://studentaid.gov)
 - Debt estimates: [GradBuddy](https://gradbuddy.io)
 - Fonts: [Archivo](https://github.com/Omnibus-Type/Archivo) and [Public Sans](https://github.com/uswds/public-sans), both under the SIL Open Font License
-- Built with Next.js, React, esbuild, Vitest and Playwright. The video also uses sharp and ffmpeg
+- Built with Next.js, React, esbuild, Vitest and Playwright. The video also uses sharp and ffmpeg. Its voice is AI-made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M)
 
 More to read: [every rule and its source](docs/RULES.md), [the project in simple English](docs/EXPLAIN.md), [the debt estimate](docs/GRADBUDDY.md), [the self-review](docs/REVIEW.md), [the video script](docs/VIDEO_SCRIPT.md).
 

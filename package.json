@@ -24,6 +24,7 @@
     "test:e2e": "playwright test",
     "check": "npm run typecheck && npm run lint && npm test",
     "video": "npm run release -w @before-you-drop/extension && node scripts/video/record.ts",
+    "voiceover": "node scripts/video/voiceover.ts",
     "voice": "node scripts/video/voice.ts",
     "gallery": "node scripts/gallery.ts"
   },
