@@ -6,6 +6,8 @@
 
 **[Try it live: before-you-drop.vercel.app](https://before-you-drop.vercel.app)**. Click **See Nina's story**: five steps, under a minute, nothing to install.
 
+**[Watch the video](https://youtu.be/f-2_2RLVH_o)** (2 minutes 49 seconds, with captions).
+
 ![Nina's story: her classes, the Drop button, the cost of $2,515, the best option at $240, and the email to the aid office](docs/images/story.gif)
 
 Built for Cosmo Hacks 2026 (solo, College+ division). The students and colleges are made up. The federal rules are real.

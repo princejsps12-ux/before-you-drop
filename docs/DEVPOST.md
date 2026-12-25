@@ -2,9 +2,8 @@
 
 How to use this page:
 
-1. Paste your YouTube link beside **Video** below. It is the only thing still missing.
-2. Copy the short fields one by one. Copy the long text in one piece.
-3. Check that no square brackets with your name are left before you submit.
+1. Copy the short fields one by one. Copy the long text in one piece.
+2. After you paste, open every link once.
 
 ## Short fields
 
@@ -20,7 +19,7 @@ How to use this page:
 - Code: https://github.com/princejsps12-ux/before-you-drop
 - Browser extension: https://github.com/princejsps12-ux/before-you-drop/releases/latest
 
-**Video:** [PRINCE: Paste your YouTube link here.]
+**Video:** https://youtu.be/f-2_2RLVH_o
 
 **Division:** College/University (the official name is College+)
 
