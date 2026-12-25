@@ -65,6 +65,14 @@ test('see all options opens the results page', async ({ page }) => {
   await expect(page).toHaveURL(/results\?drop=chem$/);
 });
 
+test('the panel leads to the ready-made email on the same site', async ({ page }) => {
+  const p = await openPanel(page);
+  await expect(p).toContainText('Next: ask your aid office before you decide.');
+  await p.getByRole('link', { name: 'Open the ready-made email' }).click();
+  await expect(page).toHaveURL('http://localhost:3000/students/nina/results?drop=chem#email');
+  await expect(page.getByRole('heading', { name: 'Email your aid office' })).toBeInViewport();
+});
+
 test('sends and stores nothing', async ({ page }) => {
   await page.goto('/students/nina');
   await page.waitForLoadState('networkidle');

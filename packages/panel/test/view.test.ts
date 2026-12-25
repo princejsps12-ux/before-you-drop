@@ -1,6 +1,7 @@
 import { cost, FICTIONAL_STUDENTS, solve, type Scenario } from '@before-you-drop/engine';
 import { describe, expect, it } from 'vitest';
 import { borrowingLine, headingFor, viewForDrop, viewOf } from '../src/view.ts';
+import { WORDS } from '../src/words.ts';
 
 const { nina, maya, jordan, sam } = FICTIONAL_STUDENTS;
 
@@ -10,6 +11,10 @@ describe('panel text', () => {
     expect(v).toMatchObject({ what: 'Chemistry', total: '$2,515', cashCents: 1285_00, riskCents: 1230_00, bestIs: 'other' });
     expect(v.risks).toHaveLength(2);
     expect(v.best).toMatchObject({ heading: 'Swap Chemistry for Psychology (late start) today', total: '$240', saving: 'About $2,275 less than your first idea' });
+  });
+  it('explains the hard aid words, each in 40 words or fewer', () => {
+    expect(WORDS.map((w) => w.word)).toEqual(['Credits', 'Pell Grant', 'Census date', 'W', 'Aid warning']);
+    for (const { meaning } of WORDS) expect(meaning.split(' ').length).toBeLessThanOrEqual(40);
   });
   it('keeps loans out of the total', () => {
     expect(viewForDrop(jordan, 'calculus').loans).toContain('$780 less');

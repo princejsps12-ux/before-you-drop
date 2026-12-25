@@ -1,6 +1,7 @@
 import { isMadeUp, usd, type Option } from '@before-you-drop/engine';
 import { PANEL_CSS } from './styles.ts';
 import type { DropView, Reason } from './view.ts';
+import { NEXT_LINK, NEXT_STEP, WORDS, WORDS_TITLE } from './words.ts';
 
 export interface PanelSettings {
   /** Gets the focus back when the panel closes. */
@@ -12,6 +13,8 @@ export interface PanelSettings {
   onClose: () => void;
   /** Leave out if the page has no results page. */
   onSeeAll?: () => void;
+  /** Address of the ready-made email. Leave out if the page has none. */
+  emailHref?: string;
 }
 
 export interface Panel {
@@ -54,7 +57,7 @@ function costBlock(v: DropView, borrowing: HTMLElement): HTMLElement {
   return h(
     'div',
     { class: 'cost' },
-    h('p', { class: 'total' }, v.total),
+    h('p', { class: 'totalline' }, h('strong', { class: 'total' }, v.total), h('span', {}, 'Estimated')),
     bar.childElementCount > 0 ? bar : null,
     h(
       'dl',
@@ -83,14 +86,19 @@ function bestBlock(v: DropView, choose: (option: Option) => void): HTMLElement {
   );
 }
 
-function content(v: DropView, borrowing: HTMLElement, choose: (option: Option) => void): HTMLElement[] {
+const nextStep = (emailHref: string | undefined): HTMLElement =>
+  h('p', { class: 'next' }, h('strong', {}, NEXT_STEP), ...(emailHref === undefined ? [] : [' ', h('a', { href: emailHref }, NEXT_LINK)]));
+
+function content(v: DropView, borrowing: HTMLElement, emailHref: string | undefined, choose: (option: Option) => void): HTMLElement[] {
   const details = (title: string, items: HTMLElement[], open = false): HTMLElement | null =>
     items.length === 0 ? null : h('details', open ? { open: '' } : {}, h('summary', {}, title), h('ul', { class: 'reasons' }, ...items));
   const parts = [
     costBlock(v, borrowing),
     v.problem === '' ? null : h('p', { class: 'problem' }, v.problem),
     bestBlock(v, choose),
+    nextStep(emailHref),
     h('section', {}, h('h3', {}, 'Why it costs this much'), v.reasons.length === 0 ? h('p', {}, 'No rule takes money away for this step today.') : h('ul', { class: 'reasons' }, ...v.reasons.map(reasonItem)), v.loans === '' ? null : h('p', { class: 'note' }, v.loans)),
+    details(WORDS_TITLE, WORDS.map(({ word, meaning }) => h('li', {}, h('strong', {}, word), h('span', {}, meaning)))),
     v.risks.length === 0 ? null : h('section', {}, h('h3', {}, 'What the risk assumes'), h('ul', { class: 'reasons' }, ...v.risks.map((r) => h('li', {}, h('strong', {}, `${r.amount} at risk`), h('span', {}, r.assumption))))),
     v.questions.length === 0
       ? null
@@ -147,7 +155,7 @@ export function openPanel(settings: PanelSettings): Panel {
     try {
       const view = settings.load();
       title.textContent = `Dropping ${view.what} today could cost you`;
-      body.replaceChildren(...content(view, borrowing, (option) => { finish(() => { settings.onChoose(option); }); }));
+      body.replaceChildren(...content(view, borrowing, settings.emailHref, (option) => { finish(() => { settings.onChoose(option); }); }));
     } catch {
       title.textContent = 'We could not work out the cost';
       body.replaceChildren(h('p', { class: 'problem' }, 'Some details are missing or do not fit together, so we show no number instead of a wrong one. Check the student details, or ask your financial aid office. You can still drop the class.'));

@@ -14,7 +14,8 @@ import { DebtEstimate } from './DebtEstimate.tsx';
 import { OptionsTable } from './OptionsTable.tsx';
 import { PriceByDate } from './PriceByDate.tsx';
 import { StoryGuide } from './StoryGuide.tsx';
-import { CostSplit, SourceLink } from './parts.tsx';
+import { Words } from './Words.tsx';
+import { CostSplit, Crumb, SourceLink } from './parts.tsx';
 
 function trySolve(scenario: Scenario): Solution | string[] {
   try {
@@ -107,7 +108,7 @@ export function Results({ id, drop, story }: { id: StudentId; drop: string[] | n
   );
   const top = (
     <>
-      <p className="crumb"><Link href={`/students/${id}`}>Back to {scenario.student.name}’s classes</Link></p>
+      {story ? <p className="crumb"><Link href={`/students/${id}`}>Back to {scenario.student.name}’s classes</Link></p> : <Crumb href={`/students/${id}`}>Back to {scenario.student.name}’s classes</Crumb>}
       <h1>Every option and what it could cost</h1>
       <p>{scenario.student.name}, {scenario.school.name}. Today is {dateInWords(today)}.</p>
     </>
@@ -150,6 +151,8 @@ export function Results({ id, drop, story }: { id: StudentId; drop: string[] | n
         )}
         {!best && <article id="best" className="card"><h2>No option fits all your limits</h2><p>Relax a limit in the student’s details, or talk to your financial aid office.</p></article>}
       </div>
+
+      <Words />
 
       {questions.length > 0 && (
         <section className="ask" aria-labelledby="ask">

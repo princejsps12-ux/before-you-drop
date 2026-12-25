@@ -30,6 +30,12 @@ describe('tuition refund by date', () => {
     expect(change({ plan: flat, creditsBefore: 15 })).toBe(0);
     expect(change({ plan: flat, creditsBefore: 12 })).toBe(-dollars(1400));
   });
+  it('says beside every refund that colleges differ, and only there', () => {
+    const reason = (extra: Partial<TuitionChange>): string => tuitionChange({ plan: perCredit, schedule, date: '2026-09-10', creditsBefore: 12, creditsDropped: 3, creditsAdded: 0, source, ...extra }).reason;
+    expect(reason({})).toBe('Your bill falls by $300. The school refunds 50% on Sep 10, 2026. Refund rules and dates differ by college.');
+    for (const refund of [{ creditsAdded: 3 }, { date: '2026-09-19' }]) expect(reason(refund)).toContain('Refund rules and dates differ by college.');
+    expect(reason({ plan: flat, creditsBefore: 15 })).not.toContain('Refund');
+  });
   it('a swap costs nothing at 100% refund, and the full price of the new class at 0%', () => {
     expect(change({ creditsAdded: 3 })).toBe(0);
     expect(change({ creditsAdded: 3, date: '2026-09-19' })).toBe(dollars(600));
@@ -49,6 +55,12 @@ describe('scholarship minimum credits', () => {
   it('is safe at 12 credits and lost at 11', () => {
     expect(scholarshipLoss(award, 12, '2026-09-10')).toMatchObject({ amountCents: 0, nextTermCents: 0 });
     expect(scholarshipLoss(award, 11, '2026-09-10')).toMatchObject({ amountCents: dollars(500), nextTermCents: dollars(700) });
+  });
+  it('says that falling below the minimum is the reason, not the drop itself', () => {
+    const lost = scholarshipLoss(award, 9, '2026-09-10').reason;
+    expect(lost).toContain('This scholarship (Test award) needs 12 credits. Dropping leaves you with 9.');
+    expect(lost).toContain('If you stay at 12 credits or more, dropping a class does not cost you this scholarship.');
+    expect(scholarshipLoss(award, 13, '2026-09-10').reason).toBe('This scholarship (Test award) is safe. It needs 12 credits, and you would have 13.');
   });
   it('is lost on the check date and safe the day after', () => {
     expect(scholarshipLoss(award, 9, '2026-09-21').amountCents).toBe(dollars(500));

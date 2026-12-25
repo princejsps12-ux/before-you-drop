@@ -1,4 +1,12 @@
 import { isMadeUp, usd, type Outcome, type Source } from '@before-you-drop/engine';
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { STORY_START } from '../lib/story.ts';
+
+/** The way back, and the way to the guided story for someone who is new here. */
+export function Crumb({ href, children }: { href: string; children: ReactNode }) {
+  return <div className="crumb"><Link href={href}>{children}</Link><Link className="button" href={STORY_START}>See Nina’s story</Link></div>;
+}
 
 /** Solid = lost now, by the rules. Striped = only a risk. The same marks are used everywhere. */
 export function CostBar({ outcome, scale }: { outcome: Outcome; scale?: number }) {

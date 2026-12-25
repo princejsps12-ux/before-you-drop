@@ -31,12 +31,13 @@ export interface GuardSettings {
   enabled?: () => boolean;
 }
 
-/** Opens the results page of the same site. Any other address is ignored. */
-function goToResults(path: string, classId: string): void {
+/** Address of the results page for one class. Empty for any other site, so the panel never leads away. */
+function resultsHref(path: string | null | undefined, classId: string): string {
+  if (!path) return '';
   const url = new URL(path, location.origin);
-  if (url.origin !== location.origin) return;
+  if (url.origin !== location.origin) return '';
   url.searchParams.set('drop', classId);
-  location.assign(url.href);
+  return url.href;
 }
 
 /**
@@ -69,7 +70,7 @@ export function guardDropButtons({ owner, enabled = () => true }: GuardSettings)
 
     try {
       const page = document.querySelector(`[${SCENARIO_ATTRIBUTE}]`);
-      const results = page?.getAttribute(RESULTS_ATTRIBUTE);
+      const results = resultsHref(page?.getAttribute(RESULTS_ATTRIBUTE), classId);
       const onBorrowing = (e: Event): void => { if (e instanceof CustomEvent) panel.showBorrowing(borrowingLine(e.detail, classId)); };
       const panel = openPanel({
         opener: button,
@@ -80,7 +81,7 @@ export function guardDropButtons({ owner, enabled = () => true }: GuardSettings)
           document.removeEventListener(BORROWING_EVENT, onBorrowing);
           document.dispatchEvent(new CustomEvent(CLOSE_EVENT));
         },
-        ...(results ? { onSeeAll: () => { goToResults(results, classId); } } : {}),
+        ...(results === '' ? {} : { onSeeAll: () => { location.assign(results); }, emailHref: `${results}#email` }),
       });
       document.addEventListener(BORROWING_EVENT, onBorrowing);
       document.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: classId }));

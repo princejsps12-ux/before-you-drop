@@ -41,6 +41,9 @@ export interface TuitionChange {
   source: Source;
 }
 
+/** Said beside every refund, because a student may know another college's rules. */
+const REFUNDS_DIFFER = 'Refund rules and dates differ by college.';
+
 /**
  * Change in the tuition bill. Positive = the student pays more, negative = money back.
  * The school keeps the non-refunded share of the dropped credits.
@@ -57,11 +60,11 @@ export function tuitionChange(change: TuitionChange): RuleResult {
   const when = niceDate(change.date);
   let reason: string;
   if (amountCents < 0) {
-    reason = `Your bill falls by ${usd(-amountCents)}. The school refunds ${percent}% on ${when}.`;
+    reason = `Your bill falls by ${usd(-amountCents)}. The school refunds ${percent}% on ${when}. ${REFUNDS_DIFFER}`;
   } else if (amountCents > 0) {
-    reason = `Your bill rises by ${usd(amountCents)} for the added class. The school refunds ${percent}% of what you drop on ${when}.`;
+    reason = `Your bill rises by ${usd(amountCents)} for the added class. The school refunds ${percent}% of what you drop on ${when}. ${REFUNDS_DIFFER}`;
   } else if (percent === 0) {
-    reason = `No refund. The school's refund period is over by ${when}.`;
+    reason = `No refund. The school's refund period is over by ${when}. ${REFUNDS_DIFFER}`;
   } else {
     reason = 'Your bill stays the same because the price does not change with this number of credits.';
   }

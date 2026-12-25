@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { dropButton, expectAccessible, expectNoSideScroll, openPanel, panel } from './helpers.ts';
 
 test('the first page names the product and has one main button', async ({ page }) => {
@@ -55,6 +55,65 @@ test('a better option on a later date becomes a plan, and nothing is dropped', a
   await expect(page.getByRole('status')).toContainText('Nothing is dropped yet. Your plan: drop Chemistry on Sep 15, 2026');
   await expect(dropButton(page, 'Chemistry')).toBeVisible();
 });
+
+test('the panel says "Estimated" right beside the big number', async ({ page }) => {
+  const p = await openPanel(page);
+  const total = await p.getByText('$2,515', { exact: true }).boundingBox();
+  const label = await p.getByText('Estimated', { exact: true }).boundingBox();
+  if (!total || !label) throw new Error('The number or its label is not drawn');
+  expect(label.x).toBeGreaterThan(total.x + total.width - 1);
+  expect(label.y).toBeGreaterThan(total.y);
+  expect(label.y + label.height).toBeLessThan(total.y + total.height + 1);
+});
+
+test('the panel says why the scholarship is lost, and that refunds differ', async ({ page }) => {
+  const p = await openPanel(page);
+  await expect(p).toContainText('needs 12 credits. Dropping leaves you with 9.');
+  await expect(p).toContainText('If you stay at 12 credits or more, dropping a class does not cost you this scholarship.');
+  await expect(p.getByRole('listitem').filter({ hasText: '$240 back' })).toContainText('Refund rules and dates differ by college.');
+});
+
+test('the hard words open by tap and by keyboard, in the panel and on the pages', async ({ page, hasTouch }) => {
+  const meaning = 'Money from the US government for students with financial need.';
+  const words = (inside: Page | Locator) => ({ title: inside.getByText('What these words mean'), text: inside.getByText(meaning) });
+  const press = (target: Locator) => (hasTouch ? target.tap() : target.click());
+  const p = words(await openPanel(page));
+  await expect(p.text).toBeHidden();
+  await p.title.focus();
+  await page.keyboard.press('Enter');
+  await expect(p.text).toBeVisible();
+  await expectAccessible(page);
+  for (const path of ['/students/nina', '/students/nina/results']) {
+    await page.goto(path);
+    const here = words(page);
+    await press(here.title);
+    await expect(here.text).toBeVisible();
+    await press(here.title);
+    await expect(here.text).toBeHidden();
+  }
+});
+
+test('newcomers get a line about credits and an easy way to the story', async ({ page }) => {
+  await page.goto('/students/maya');
+  await expect(page.getByText('New to US credits? 12 credits is usually full-time, about 4 classes.')).toBeVisible();
+  for (const path of ['/students/maya', '/students/maya/results']) {
+    await page.goto(path);
+    await expect(page.getByRole('link', { name: 'See Nina’s story' })).toBeInViewport({ ratio: 1 });
+  }
+  await page.getByRole('link', { name: 'See Nina’s story' }).click();
+  await expect(page.getByRole('region', { name: 'Nina’s story' })).toContainText('Step 1 of 5');
+});
+
+for (const choice of ['Choose this option', 'Drop anyway']) {
+  test(`after "${choice}", the next step is the aid office, with the email ready`, async ({ page }) => {
+    const p = await openPanel(page);
+    await p.getByRole('button', { name: choice }).click();
+    await expect(page.getByRole('status')).toContainText('Next: ask your aid office before you decide.');
+    await page.getByRole('status').getByRole('link', { name: 'Open the ready-made email' }).click();
+    await expect(page.getByRole('heading', { name: 'Email your aid office' })).toBeInViewport();
+    await expect(page.getByLabel('Message')).toHaveValue(/drop Chemistry/);
+  });
+}
 
 test('drop anyway always works', async ({ page }) => {
   const p = await openPanel(page);

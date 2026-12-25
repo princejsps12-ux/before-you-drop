@@ -27,21 +27,22 @@ export function scholarshipLoss(
   changedOn: IsoDate,
 ): ScholarshipResult {
   const { name, minCredits, checkedOn, source } = scholarship;
+  const which = `This scholarship (${name})`;
   if (credits >= minCredits) {
-    return { amountCents: 0, nextTermCents: 0, source, reason: `${name} is safe: you still have at least ${minCredits} credits.` };
+    return { amountCents: 0, nextTermCents: 0, source, reason: `${which} is safe. It needs ${minCredits} credits, and you would have ${credits}.` };
   }
   if (checkedOn !== null && changedOn > checkedOn) {
     return {
       amountCents: 0,
       nextTermCents: 0,
       source,
-      reason: `${name} is safe: credits were checked on ${niceDate(checkedOn)}, before this change.`,
+      reason: `${which} is safe: credits were checked on ${niceDate(checkedOn)}, before this change.`,
     };
   }
   return {
     amountCents: scholarship.thisTermCents,
     nextTermCents: scholarship.nextTermCents,
     source,
-    reason: `${name} needs ${minCredits} credits and you would have ${credits}. You lose ${usd(scholarship.thisTermCents)} this term, and ${usd(scholarship.nextTermCents)} next term is at risk.`,
+    reason: `${which} needs ${minCredits} credits. Dropping leaves you with ${credits}. You lose ${usd(scholarship.thisTermCents)} this term, and ${usd(scholarship.nextTermCents)} next term is at risk. If you stay at ${minCredits} credits or more, dropping a class does not cost you this scholarship.`,
   };
 }

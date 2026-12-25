@@ -30,6 +30,7 @@ h2 { margin-top: .75rem; font: 700 1.375rem/1.2 'Archivo Variable', 'Public Sans
 h3 { font: 700 1.0625rem/1.3 'Archivo Variable', 'Public Sans Variable', system-ui, sans-serif; }
 .body { flex: 1 1 auto; overflow-y: auto; padding: 1.125rem 1.5rem 1.5rem; display: grid; gap: 1.375rem; align-content: start; }
 .loading { padding: 2.5rem 0; color: var(--soft); }
+.totalline { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; font-weight: 600; }
 .total { font: 800 clamp(3rem, 14vw, 4.25rem)/1 'Archivo Variable', 'Public Sans Variable', system-ui, sans-serif; letter-spacing: -.02em; }
 .bar { display: flex; gap: 2px; height: .75rem; margin-top: .875rem; }
 .bar span { min-width: .5rem; border-radius: 2px; }
@@ -41,7 +42,7 @@ dd { font-size: 1.25rem; font-weight: 700; }
 .key { width: .75rem; height: .75rem; border-radius: 2px; flex: none; }
 .borrowing { min-height: 3em; margin-top: .75rem; font-size: .9375rem; }
 .borrowing span { color: var(--soft); }
-.condition { border-left: 4px solid var(--signal); padding-left: .75rem; }
+.next, .condition { border-left: 4px solid var(--signal); padding-left: .75rem; }
 .best { border: 2px solid var(--gain); border-radius: 8px; padding: 1rem 1.125rem; display: grid; gap: .5rem; }
 .tag { font-size: .875rem; font-weight: 700; color: var(--gain); }
 .best h3 { font-size: 1.25rem; }

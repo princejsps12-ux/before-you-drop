@@ -1,7 +1,7 @@
 'use client';
 
 import { dateInWords, joinNames, niceDate, type Option } from '@before-you-drop/engine';
-import { BORROWING_EVENT, CHOOSE_EVENT, DROP_ATTRIBUTE, guardDropButtons, RESULTS_ATTRIBUTE, SCENARIO_ATTRIBUTE } from '@before-you-drop/panel';
+import { BORROWING_EVENT, CHOOSE_EVENT, DROP_ATTRIBUTE, guardDropButtons, NEXT_LINK, NEXT_STEP, RESULTS_ATTRIBUTE, SCENARIO_ATTRIBUTE } from '@before-you-drop/panel';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -15,6 +15,8 @@ import { STORY, STORY_EMAIL, type StoryStep } from '../lib/story.ts';
 import { useExtension } from '../lib/useExtension.ts';
 import { DetailsForm, TodayField } from './DetailsForm.tsx';
 import { StoryPath } from './StoryPath.tsx';
+import { Words } from './Words.tsx';
+import { Crumb } from './parts.tsx';
 
 /** `story` turns the page into the guided path. The page, the panel and the numbers stay the same. */
 export function MyClasses({ id, story }: { id: StudentId; story?: StoryStep[] }) {
@@ -72,7 +74,7 @@ export function MyClasses({ id, story }: { id: StudentId; story?: StoryStep[] })
   const changed = done.dropIds.length > 0 || planned !== null;
   return (
     <div {...{ [SCENARIO_ATTRIBUTE]: JSON.stringify(scenarioWithIdea(portal, [])), [RESULTS_ATTRIBUTE]: `/students/${id}/results` }}>
-      {!inStory && <p className="crumb"><Link href="/">All students</Link></p>}
+      {!inStory && <Crumb href="/">All students</Crumb>}
       <div className="headline">
         <div>
           <h1>{student.name}</h1>
@@ -106,10 +108,10 @@ export function MyClasses({ id, story }: { id: StudentId; story?: StoryStep[] })
         {planned && <p><strong>Nothing is dropped yet.</strong> Your plan: {planned.kind === 'withdraw' ? 'withdraw from every class' : `drop ${joinNames(planned.dropIds.map(nameOf))}`}{planned.addIds.length > 0 && ` and join ${joinNames(planned.addIds.map(nameOf))}`} on {niceDate(planned.date)}. Keep going to class until then.</p>}
         {notice !== '' && !changed && <p><strong>{notice}</strong></p>}
         {changed && (
-          <p className="row">
-            <button type="button" className="button" onClick={() => { portal.undo(); setNotice('Undone. Every class is back.'); }}>Undo</button>
-            <Link href={`/students/${id}/results${planned ? `?drop=${planned.dropIds.join(',')}` : ''}#email`}>Write to the aid office</Link>
-          </p>
+          <>
+            <p><strong>{NEXT_STEP}</strong> <Link href={`/students/${id}/results${planned ? `?drop=${planned.dropIds.join(',')}` : ''}#email`}>{NEXT_LINK}</Link></p>
+            <p className="row"><button type="button" className="button" onClick={() => { portal.undo(); setNotice('Undone. Every class is back.'); }}>Undo</button></p>
+          </>
         )}
       </div>
 
@@ -118,6 +120,7 @@ export function MyClasses({ id, story }: { id: StudentId; story?: StoryStep[] })
           <h2 id="classes">My classes</h2>
           <p><strong>{credits} credits</strong>{credits < school.fullTimeCredits && <> (full-time is {school.fullTimeCredits})</>}</p>
         </div>
+        <p className="small">New to US credits? {school.fullTimeCredits} credits is usually full-time, about {Math.round(school.fullTimeCredits / 3)} classes.</p>
         {enrolled.length === 0 ? (
           <p className="empty">You have no classes left this term. Undo to start again.</p>
         ) : (
@@ -138,6 +141,7 @@ export function MyClasses({ id, story }: { id: StudentId; story?: StoryStep[] })
         )}
         {!inStory && <p><Link href={`/students/${id}/results`}>See every option and its cost</Link></p>}
       </section>
+      <Words />
 
       {story
         ? <StoryPath steps={story} portal={portal} panel={panel} />
